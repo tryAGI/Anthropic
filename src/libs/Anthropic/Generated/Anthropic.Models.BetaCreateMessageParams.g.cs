@@ -61,10 +61,17 @@ namespace Anthropic
         public required global::System.Collections.Generic.IList<global::Anthropic.BetaInputMessageUnion> Messages { get; set; }
 
         /// <summary>
+        /// Declares which organization is billed for this request. `{"type": "billing_policy", "bill_to": "user_profile"}` bills the customer behind the user profile named in the `anthropic-user-profile-id` header, instead of your organization. If that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you. Omit the field, or send `"bill_to": "self"` (the default), to be billed as usual.<br/>
+        /// Message Batches does not currently support billing the customer behind a user profile. In a batch, omit the field or send `"bill_to": "self"`. A request in a batch that sets `"bill_to": "user_profile"` gets an `errored` result with an `invalid_request_error`, nobody is billed for it, and the batch's other requests run as usual.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("billing_policy")]
+        public global::Anthropic.BetaBillingPolicy? BillingPolicy { get; set; }
+
+        /// <summary>
         /// Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cache_control")]
-        public global::Anthropic.CacheControlVariant115? CacheControl { get; set; }
+        public global::Anthropic.CacheControlVariant124? CacheControl { get; set; }
 
         /// <summary>
         /// Compaction configuration.<br/>
@@ -132,7 +139,7 @@ namespace Anthropic
 
         /// <summary>
         /// The maximum number of tokens to generate before stopping.<br/>
-        /// Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.<br/>
+        /// Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.<br/>
         /// Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response.<br/>
         /// Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details.
         /// </summary>
@@ -176,7 +183,7 @@ namespace Anthropic
 
         /// <summary>
         /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.<br/>
-        /// Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.
+        /// Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("speed")]
         public global::Anthropic.BetaSpeed? Speed { get; set; }
@@ -332,9 +339,13 @@ namespace Anthropic
         /// </param>
         /// <param name="maxTokens">
         /// The maximum number of tokens to generate before stopping.<br/>
-        /// Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.<br/>
+        /// Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.<br/>
         /// Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response.<br/>
         /// Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details.
+        /// </param>
+        /// <param name="billingPolicy">
+        /// Declares which organization is billed for this request. `{"type": "billing_policy", "bill_to": "user_profile"}` bills the customer behind the user profile named in the `anthropic-user-profile-id` header, instead of your organization. If that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you. Omit the field, or send `"bill_to": "self"` (the default), to be billed as usual.<br/>
+        /// Message Batches does not currently support billing the customer behind a user profile. In a batch, omit the field or send `"bill_to": "self"`. A request in a batch that sets `"bill_to": "user_profile"` gets an `errored` result with an `invalid_request_error`, nobody is billed for it, and the batch's other requests run as usual.
         /// </param>
         /// <param name="cacheControl">
         /// Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
@@ -394,7 +405,7 @@ namespace Anthropic
         /// </param>
         /// <param name="speed">
         /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.<br/>
-        /// Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.
+        /// Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.
         /// </param>
         /// <param name="stopSequences">
         /// Custom text sequences that will cause the model to stop generating.<br/>
@@ -479,7 +490,8 @@ namespace Anthropic
             global::Anthropic.Model model,
             global::System.Collections.Generic.IList<global::Anthropic.BetaInputMessageUnion> messages,
             int maxTokens,
-            global::Anthropic.CacheControlVariant115? cacheControl,
+            global::Anthropic.BetaBillingPolicy? billingPolicy,
+            global::Anthropic.CacheControlVariant124? cacheControl,
             global::Anthropic.BetaCompactionConfig? compaction,
             global::Anthropic.AnyOf<global::Anthropic.BetaContainerParams, string>? container,
             global::Anthropic.BetaContextManagementConfig? contextManagement,
@@ -502,6 +514,7 @@ namespace Anthropic
         {
             this.Model = model;
             this.Messages = messages ?? throw new global::System.ArgumentNullException(nameof(messages));
+            this.BillingPolicy = billingPolicy;
             this.CacheControl = cacheControl;
             this.Compaction = compaction;
             this.Container = container;

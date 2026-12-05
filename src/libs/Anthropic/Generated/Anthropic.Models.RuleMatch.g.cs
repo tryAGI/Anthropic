@@ -7,7 +7,9 @@ namespace Anthropic
     /// Does the incoming JWT qualify?<br/>
     /// All populated fields must pass; omitted fields are skipped. At least one<br/>
     /// of `subject_prefix` (other than a wildcard-only value like `*`), `claims`,<br/>
-    /// or `condition` is required; `audience` alone is not sufficient.
+    /// or `condition` is required; `audience` alone is not sufficient, and neither<br/>
+    /// is an `iss` entry in `claims` that equals the issuer's own `issuer_url`,<br/>
+    /// which narrows nothing.
     /// </summary>
     public sealed partial class RuleMatch
     {
