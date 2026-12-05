@@ -11,7 +11,7 @@ namespace Anthropic
     public readonly partial struct Model : global::System.IEquatable<Model>
     {
         /// <summary>
-        /// Frontier intelligence for ambitious work in coding, enterprise workflows, and the sciences
+        /// Built for the most ambitious work in coding, enterprise workflows, and the sciences
         /// </summary>
 #if NET6_0_OR_GREATER
         public string? ModelVariant1 { get; init; }
@@ -48,7 +48,7 @@ namespace Anthropic
             : throw new global::System.InvalidOperationException($"Expected union variant 'ModelVariant1' but the value was {ToString()}.");
 
         /// <summary>
-        /// Frontier intelligence for cybersecurity and life sciences research, available through verification programs
+        /// Built for the most demanding cybersecurity and life sciences research, available through verification programs
         /// </summary>
 #if NET6_0_OR_GREATER
         public string? ModelVariant2 { get; init; }
@@ -751,7 +751,7 @@ namespace Anthropic
             : throw new global::System.InvalidOperationException($"Expected union variant 'ModelVariant20' but the value was {ToString()}.");
 
         /// <summary>
-        /// High-performance model for agents and coding
+        ///
         /// </summary>
 #if NET6_0_OR_GREATER
         public string? ModelVariant21 { get; init; }
@@ -786,80 +786,6 @@ namespace Anthropic
         public string PickModelVariant21() => ModelVariant21 is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ModelVariant21' but the value was {ToString()}.");
-
-        /// <summary>
-        /// High-performance model for agents and coding
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public string? ModelVariant22 { get; init; }
-#else
-        public string? ModelVariant22 { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ModelVariant22))]
-#endif
-        public bool IsModelVariant22 => ModelVariant22 != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickModelVariant22(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out string? value)
-        {
-            value = ModelVariant22;
-            return IsModelVariant22;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public string PickModelVariant22() => ModelVariant22 is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ModelVariant22' but the value was {ToString()}.");
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public string? ModelVariant23 { get; init; }
-#else
-        public string? ModelVariant23 { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ModelVariant23))]
-#endif
-        public bool IsModelVariant23 => ModelVariant23 != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickModelVariant23(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out string? value)
-        {
-            value = ModelVariant23;
-            return IsModelVariant23;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public string PickModelVariant23() => ModelVariant23 is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ModelVariant23' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -907,9 +833,7 @@ namespace Anthropic
             string? modelVariant18,
             string? modelVariant19,
             string? modelVariant20,
-            string? modelVariant21,
-            string? modelVariant22,
-            string? modelVariant23
+            string? modelVariant21
             )
         {
             ModelVariant1 = modelVariant1;
@@ -933,16 +857,12 @@ namespace Anthropic
             ModelVariant19 = modelVariant19;
             ModelVariant20 = modelVariant20;
             ModelVariant21 = modelVariant21;
-            ModelVariant22 = modelVariant22;
-            ModelVariant23 = modelVariant23;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            ModelVariant23 as object ??
-            ModelVariant22 as object ??
             ModelVariant21 as object ??
             ModelVariant20 as object ??
             ModelVariant19 as object ??
@@ -990,9 +910,7 @@ namespace Anthropic
             ModelVariant18?.ToString() ??
             ModelVariant19?.ToString() ??
             ModelVariant20?.ToString() ??
-            ModelVariant21?.ToString() ??
-            ModelVariant22?.ToString() ??
-            ModelVariant23?.ToString()
+            ModelVariant21?.ToString()
             ;
 
         /// <summary>
@@ -1000,7 +918,7 @@ namespace Anthropic
         /// </summary>
         public bool Validate()
         {
-            return IsModelVariant1 || IsModelVariant2 || IsModelVariant3 || IsModelVariant4 || IsModelVariant5 || IsModelVariant6 || IsModelVariant7 || IsModelVariant8 || IsModelVariant9 || IsModelVariant10 || IsModelVariant11 || IsModelVariant12 || IsModelVariant13 || IsModelVariant14 || IsModelVariant15 || IsModelVariant16 || IsModelVariant17 || IsModelVariant18 || IsModelVariant19 || IsModelVariant20 || IsModelVariant21 || IsModelVariant22 || IsModelVariant23;
+            return IsModelVariant1 || IsModelVariant2 || IsModelVariant3 || IsModelVariant4 || IsModelVariant5 || IsModelVariant6 || IsModelVariant7 || IsModelVariant8 || IsModelVariant9 || IsModelVariant10 || IsModelVariant11 || IsModelVariant12 || IsModelVariant13 || IsModelVariant14 || IsModelVariant15 || IsModelVariant16 || IsModelVariant17 || IsModelVariant18 || IsModelVariant19 || IsModelVariant20 || IsModelVariant21;
         }
 
         /// <summary>
@@ -1028,8 +946,6 @@ namespace Anthropic
             global::System.Func<string, TResult>? modelVariant19 = null,
             global::System.Func<string, TResult>? modelVariant20 = null,
             global::System.Func<string, TResult>? modelVariant21 = null,
-            global::System.Func<string, TResult>? modelVariant22 = null,
-            global::System.Func<string, TResult>? modelVariant23 = null,
             bool validate = true)
         {
             if (validate)
@@ -1121,14 +1037,6 @@ namespace Anthropic
             {
                 return modelVariant21(__value20);
             }
-            else if (ModelVariant22 is { } __value21 && modelVariant22 != null)
-            {
-                return modelVariant22(__value21);
-            }
-            else if (ModelVariant23 is { } __value22 && modelVariant23 != null)
-            {
-                return modelVariant23(__value22);
-            }
 
             return default(TResult);
         }
@@ -1178,10 +1086,6 @@ namespace Anthropic
             global::System.Action<string>? modelVariant20 = null,
 
             global::System.Action<string>? modelVariant21 = null,
-
-            global::System.Action<string>? modelVariant22 = null,
-
-            global::System.Action<string>? modelVariant23 = null,
             bool validate = true)
         {
             if (validate)
@@ -1272,14 +1176,6 @@ namespace Anthropic
             else if (ModelVariant21 is { } __value20)
             {
                 modelVariant21?.Invoke(__value20);
-            }
-            else if (ModelVariant22 is { } __value21)
-            {
-                modelVariant22?.Invoke(__value21);
-            }
-            else if (ModelVariant23 is { } __value22)
-            {
-                modelVariant23?.Invoke(__value22);
             }
         }
 
@@ -1308,8 +1204,6 @@ namespace Anthropic
             global::System.Action<string>? modelVariant19 = null,
             global::System.Action<string>? modelVariant20 = null,
             global::System.Action<string>? modelVariant21 = null,
-            global::System.Action<string>? modelVariant22 = null,
-            global::System.Action<string>? modelVariant23 = null,
             bool validate = true)
         {
             if (validate)
@@ -1400,14 +1294,6 @@ namespace Anthropic
             else if (ModelVariant21 is { } __value20)
             {
                 modelVariant21?.Invoke(__value20);
-            }
-            else if (ModelVariant22 is { } __value21)
-            {
-                modelVariant22?.Invoke(__value21);
-            }
-            else if (ModelVariant23 is { } __value22)
-            {
-                modelVariant23?.Invoke(__value22);
             }
         }
 
@@ -1460,10 +1346,6 @@ namespace Anthropic
                 typeof(string),
                 ModelVariant21,
                 typeof(string),
-                ModelVariant22,
-                typeof(string),
-                ModelVariant23,
-                typeof(string),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1500,9 +1382,7 @@ namespace Anthropic
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(ModelVariant18, other.ModelVariant18) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(ModelVariant19, other.ModelVariant19) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(ModelVariant20, other.ModelVariant20) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(ModelVariant21, other.ModelVariant21) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(ModelVariant22, other.ModelVariant22) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(ModelVariant23, other.ModelVariant23)
+                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(ModelVariant21, other.ModelVariant21)
                 ;
         }
 
