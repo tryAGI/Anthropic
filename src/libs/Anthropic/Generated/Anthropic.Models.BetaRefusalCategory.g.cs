@@ -193,6 +193,43 @@ namespace Anthropic
         public string PickBetaRefusalCategoryVariant5() => BetaRefusalCategoryVariant5 is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'BetaRefusalCategoryVariant5' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public string? BetaRefusalCategoryVariant6 { get; init; }
+#else
+        public string? BetaRefusalCategoryVariant6 { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(BetaRefusalCategoryVariant6))]
+#endif
+        public bool IsBetaRefusalCategoryVariant6 => BetaRefusalCategoryVariant6 != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickBetaRefusalCategoryVariant6(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out string? value)
+        {
+            value = BetaRefusalCategoryVariant6;
+            return IsBetaRefusalCategoryVariant6;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public string PickBetaRefusalCategoryVariant6() => BetaRefusalCategoryVariant6 is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'BetaRefusalCategoryVariant6' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -224,7 +261,8 @@ namespace Anthropic
             string? betaRefusalCategoryVariant2,
             string? betaRefusalCategoryVariant3,
             string? betaRefusalCategoryVariant4,
-            string? betaRefusalCategoryVariant5
+            string? betaRefusalCategoryVariant5,
+            string? betaRefusalCategoryVariant6
             )
         {
             BetaRefusalCategoryVariant1 = betaRefusalCategoryVariant1;
@@ -232,12 +270,14 @@ namespace Anthropic
             BetaRefusalCategoryVariant3 = betaRefusalCategoryVariant3;
             BetaRefusalCategoryVariant4 = betaRefusalCategoryVariant4;
             BetaRefusalCategoryVariant5 = betaRefusalCategoryVariant5;
+            BetaRefusalCategoryVariant6 = betaRefusalCategoryVariant6;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            BetaRefusalCategoryVariant6 as object ??
             BetaRefusalCategoryVariant5 as object ??
             BetaRefusalCategoryVariant4 as object ??
             BetaRefusalCategoryVariant3 as object ??
@@ -253,7 +293,8 @@ namespace Anthropic
             BetaRefusalCategoryVariant2?.ToString() ??
             BetaRefusalCategoryVariant3?.ToString() ??
             BetaRefusalCategoryVariant4?.ToString() ??
-            BetaRefusalCategoryVariant5?.ToString()
+            BetaRefusalCategoryVariant5?.ToString() ??
+            BetaRefusalCategoryVariant6?.ToString()
             ;
 
         /// <summary>
@@ -261,7 +302,7 @@ namespace Anthropic
         /// </summary>
         public bool Validate()
         {
-            return IsBetaRefusalCategoryVariant1 || IsBetaRefusalCategoryVariant2 || IsBetaRefusalCategoryVariant3 || IsBetaRefusalCategoryVariant4 || IsBetaRefusalCategoryVariant5;
+            return IsBetaRefusalCategoryVariant1 || IsBetaRefusalCategoryVariant2 || IsBetaRefusalCategoryVariant3 || IsBetaRefusalCategoryVariant4 || IsBetaRefusalCategoryVariant5 || IsBetaRefusalCategoryVariant6;
         }
 
         /// <summary>
@@ -273,6 +314,7 @@ namespace Anthropic
             global::System.Func<string, TResult>? betaRefusalCategoryVariant3 = null,
             global::System.Func<string, TResult>? betaRefusalCategoryVariant4 = null,
             global::System.Func<string, TResult>? betaRefusalCategoryVariant5 = null,
+            global::System.Func<string, TResult>? betaRefusalCategoryVariant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -300,6 +342,10 @@ namespace Anthropic
             {
                 return betaRefusalCategoryVariant5(__value4);
             }
+            else if (BetaRefusalCategoryVariant6 is { } __value5 && betaRefusalCategoryVariant6 != null)
+            {
+                return betaRefusalCategoryVariant6(__value5);
+            }
 
             return default(TResult);
         }
@@ -317,6 +363,8 @@ namespace Anthropic
             global::System.Action<string>? betaRefusalCategoryVariant4 = null,
 
             global::System.Action<string>? betaRefusalCategoryVariant5 = null,
+
+            global::System.Action<string>? betaRefusalCategoryVariant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -343,6 +391,10 @@ namespace Anthropic
             else if (BetaRefusalCategoryVariant5 is { } __value4)
             {
                 betaRefusalCategoryVariant5?.Invoke(__value4);
+            }
+            else if (BetaRefusalCategoryVariant6 is { } __value5)
+            {
+                betaRefusalCategoryVariant6?.Invoke(__value5);
             }
         }
 
@@ -355,6 +407,7 @@ namespace Anthropic
             global::System.Action<string>? betaRefusalCategoryVariant3 = null,
             global::System.Action<string>? betaRefusalCategoryVariant4 = null,
             global::System.Action<string>? betaRefusalCategoryVariant5 = null,
+            global::System.Action<string>? betaRefusalCategoryVariant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -381,6 +434,10 @@ namespace Anthropic
             else if (BetaRefusalCategoryVariant5 is { } __value4)
             {
                 betaRefusalCategoryVariant5?.Invoke(__value4);
+            }
+            else if (BetaRefusalCategoryVariant6 is { } __value5)
+            {
+                betaRefusalCategoryVariant6?.Invoke(__value5);
             }
         }
 
@@ -400,6 +457,8 @@ namespace Anthropic
                 BetaRefusalCategoryVariant4,
                 typeof(string),
                 BetaRefusalCategoryVariant5,
+                typeof(string),
+                BetaRefusalCategoryVariant6,
                 typeof(string),
             };
             const int offset = unchecked((int)2166136261);
@@ -421,7 +480,8 @@ namespace Anthropic
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaRefusalCategoryVariant2, other.BetaRefusalCategoryVariant2) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaRefusalCategoryVariant3, other.BetaRefusalCategoryVariant3) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaRefusalCategoryVariant4, other.BetaRefusalCategoryVariant4) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaRefusalCategoryVariant5, other.BetaRefusalCategoryVariant5)
+                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaRefusalCategoryVariant5, other.BetaRefusalCategoryVariant5) &&
+                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaRefusalCategoryVariant6, other.BetaRefusalCategoryVariant6)
                 ;
         }
 

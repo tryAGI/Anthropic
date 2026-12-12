@@ -27,6 +27,10 @@ namespace Anthropic
         /// <summary>
         ///
         /// </summary>
+        ClaudeProjectId,
+        /// <summary>
+        ///
+        /// </summary>
         ClaudeTagCategory,
         /// <summary>
         ///
@@ -114,6 +118,7 @@ namespace Anthropic
                 BetaAnalyticsCostGroupBy.ActorType => "actor_type",
                 BetaAnalyticsCostGroupBy.AgentId => "agent_id",
                 BetaAnalyticsCostGroupBy.ApiKeyId => "api_key_id",
+                BetaAnalyticsCostGroupBy.ClaudeProjectId => "claude_project_id",
                 BetaAnalyticsCostGroupBy.ClaudeTagCategory => "claude_tag_category",
                 BetaAnalyticsCostGroupBy.ClaudeTagUserId => "claude_tag_user_id",
                 BetaAnalyticsCostGroupBy.ContextWindow => "context_window",
@@ -146,6 +151,7 @@ namespace Anthropic
                 "actor_type" => BetaAnalyticsCostGroupBy.ActorType,
                 "agent_id" => BetaAnalyticsCostGroupBy.AgentId,
                 "api_key_id" => BetaAnalyticsCostGroupBy.ApiKeyId,
+                "claude_project_id" => BetaAnalyticsCostGroupBy.ClaudeProjectId,
                 "claude_tag_category" => BetaAnalyticsCostGroupBy.ClaudeTagCategory,
                 "claude_tag_user_id" => BetaAnalyticsCostGroupBy.ClaudeTagUserId,
                 "context_window" => BetaAnalyticsCostGroupBy.ContextWindow,

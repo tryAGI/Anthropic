@@ -9,7 +9,7 @@ namespace Anthropic
         internal static readonly global::Anthropic.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::Anthropic.SourceGenerationContextMetadataScope>[] {
-                    static () => global::Anthropic.SourceGenerationContextComponent_05BF36C073875770.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_0FA44676F66690DD.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_9044DA0ABFD499DF.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_C63581A64FDCCC41.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_CEFDB79C18521E9C.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_E8026A12978134C5.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_FC0ACBA26C044EC8.MetadataScope,
+                    static () => global::Anthropic.SourceGenerationContextComponent_05BF36C073875770.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_0FA44676F66690DD.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_9044DA0ABFD499DF.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_C63581A64FDCCC41.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_CEFDB79C18521E9C.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_DE9539B28D62B7E6.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_E8026A12978134C5.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_FC0ACBA26C044EC8.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -31,7 +31,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.BetaManagedAgentsCreateDeploymentParams))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0069.Create_BetaManagedAgentsCreateDeploymentParams(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0105.Create_BetaManagedAgentsCreateDeploymentParams(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

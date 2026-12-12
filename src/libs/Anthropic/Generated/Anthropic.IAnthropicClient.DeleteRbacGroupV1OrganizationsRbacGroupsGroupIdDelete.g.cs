@@ -6,7 +6,7 @@ namespace Anthropic
     {
         /// <summary>
         /// Delete RBAC Group<br/>
-        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.<br/>
+        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.<br/>
         /// The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <param name="rbacGroupId">
@@ -26,7 +26,7 @@ namespace Anthropic
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete RBAC Group<br/>
-        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.<br/>
+        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.<br/>
         /// The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <param name="rbacGroupId">

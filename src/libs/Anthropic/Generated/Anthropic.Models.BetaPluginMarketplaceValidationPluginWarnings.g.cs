@@ -16,7 +16,7 @@ namespace Anthropic
         public required string Name { get; set; }
 
         /// <summary>
-        /// The parts of the plugin a synchronization would leave out.
+        /// The plugin's warnings.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -35,7 +35,7 @@ namespace Anthropic
         /// The plugin's name, as its entry in marketplace.json declares it.
         /// </param>
         /// <param name="warnings">
-        /// The parts of the plugin a synchronization would leave out.
+        /// The plugin's warnings.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

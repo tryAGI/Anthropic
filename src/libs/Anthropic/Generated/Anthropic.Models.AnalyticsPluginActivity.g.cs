@@ -34,14 +34,14 @@ namespace Anthropic
         public required global::Anthropic.AnalyticsPluginCoworkMetrics CoworkMetrics { get; set; }
 
         /// <summary>
-        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_user_count")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required int DistinctUserCount { get; set; }
 
         /// <summary>
-        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("install_count")]
         public int? InstallCount { get; set; }
@@ -106,7 +106,7 @@ namespace Anthropic
         /// Cowork activity metrics for a single plugin on a given day.
         /// </param>
         /// <param name="distinctUserCount">
-        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </param>
         /// <param name="invocationCount">
         /// Number of plugin invocations on the requested day
@@ -118,7 +118,7 @@ namespace Anthropic
         /// Plugin use recorded while members had Chat and Cowork unified (Cowork's features inside claude.ai chat) turned on. A count is null in date-range mode where it cannot be computed. Omitted from the response where Chat and Cowork unified is not available.
         /// </param>
         /// <param name="installCount">
-        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </param>
         /// <param name="pluginId">
         /// Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.

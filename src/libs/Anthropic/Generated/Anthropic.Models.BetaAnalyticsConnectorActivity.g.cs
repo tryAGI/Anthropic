@@ -49,7 +49,7 @@ namespace Anthropic
         public required global::Anthropic.BetaAnalyticsConnectorCoworkMetrics CoworkMetrics { get; set; }
 
         /// <summary>
-        /// Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_user_count")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -138,7 +138,7 @@ namespace Anthropic
         /// Cowork activity metrics for a single connector on a given day.
         /// </param>
         /// <param name="distinctUserCount">
-        /// Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </param>
         /// <param name="officeMetrics">
         /// Office Agent activity metrics for a single connector on a given day, broken out by Office product.

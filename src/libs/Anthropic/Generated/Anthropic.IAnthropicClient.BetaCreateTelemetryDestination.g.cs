@@ -8,7 +8,7 @@ namespace Anthropic
         /// Create a Telemetry Destination<br/>
         /// Register an OpenTelemetry destination for the organization.<br/>
         /// The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -32,7 +32,7 @@ namespace Anthropic
         /// Create a Telemetry Destination<br/>
         /// Register an OpenTelemetry destination for the organization.<br/>
         /// The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -56,7 +56,7 @@ namespace Anthropic
         /// Create a Telemetry Destination<br/>
         /// Register an OpenTelemetry destination for the organization.<br/>
         /// The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>

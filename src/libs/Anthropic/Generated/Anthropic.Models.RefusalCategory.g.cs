@@ -193,6 +193,43 @@ namespace Anthropic
         public string PickRefusalCategoryVariant5() => RefusalCategoryVariant5 is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'RefusalCategoryVariant5' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public string? RefusalCategoryVariant6 { get; init; }
+#else
+        public string? RefusalCategoryVariant6 { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(RefusalCategoryVariant6))]
+#endif
+        public bool IsRefusalCategoryVariant6 => RefusalCategoryVariant6 != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickRefusalCategoryVariant6(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out string? value)
+        {
+            value = RefusalCategoryVariant6;
+            return IsRefusalCategoryVariant6;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public string PickRefusalCategoryVariant6() => RefusalCategoryVariant6 is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'RefusalCategoryVariant6' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -224,7 +261,8 @@ namespace Anthropic
             string? refusalCategoryVariant2,
             string? refusalCategoryVariant3,
             string? refusalCategoryVariant4,
-            string? refusalCategoryVariant5
+            string? refusalCategoryVariant5,
+            string? refusalCategoryVariant6
             )
         {
             RefusalCategoryVariant1 = refusalCategoryVariant1;
@@ -232,12 +270,14 @@ namespace Anthropic
             RefusalCategoryVariant3 = refusalCategoryVariant3;
             RefusalCategoryVariant4 = refusalCategoryVariant4;
             RefusalCategoryVariant5 = refusalCategoryVariant5;
+            RefusalCategoryVariant6 = refusalCategoryVariant6;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            RefusalCategoryVariant6 as object ??
             RefusalCategoryVariant5 as object ??
             RefusalCategoryVariant4 as object ??
             RefusalCategoryVariant3 as object ??
@@ -253,7 +293,8 @@ namespace Anthropic
             RefusalCategoryVariant2?.ToString() ??
             RefusalCategoryVariant3?.ToString() ??
             RefusalCategoryVariant4?.ToString() ??
-            RefusalCategoryVariant5?.ToString()
+            RefusalCategoryVariant5?.ToString() ??
+            RefusalCategoryVariant6?.ToString()
             ;
 
         /// <summary>
@@ -261,7 +302,7 @@ namespace Anthropic
         /// </summary>
         public bool Validate()
         {
-            return IsRefusalCategoryVariant1 || IsRefusalCategoryVariant2 || IsRefusalCategoryVariant3 || IsRefusalCategoryVariant4 || IsRefusalCategoryVariant5;
+            return IsRefusalCategoryVariant1 || IsRefusalCategoryVariant2 || IsRefusalCategoryVariant3 || IsRefusalCategoryVariant4 || IsRefusalCategoryVariant5 || IsRefusalCategoryVariant6;
         }
 
         /// <summary>
@@ -273,6 +314,7 @@ namespace Anthropic
             global::System.Func<string, TResult>? refusalCategoryVariant3 = null,
             global::System.Func<string, TResult>? refusalCategoryVariant4 = null,
             global::System.Func<string, TResult>? refusalCategoryVariant5 = null,
+            global::System.Func<string, TResult>? refusalCategoryVariant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -300,6 +342,10 @@ namespace Anthropic
             {
                 return refusalCategoryVariant5(__value4);
             }
+            else if (RefusalCategoryVariant6 is { } __value5 && refusalCategoryVariant6 != null)
+            {
+                return refusalCategoryVariant6(__value5);
+            }
 
             return default(TResult);
         }
@@ -317,6 +363,8 @@ namespace Anthropic
             global::System.Action<string>? refusalCategoryVariant4 = null,
 
             global::System.Action<string>? refusalCategoryVariant5 = null,
+
+            global::System.Action<string>? refusalCategoryVariant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -343,6 +391,10 @@ namespace Anthropic
             else if (RefusalCategoryVariant5 is { } __value4)
             {
                 refusalCategoryVariant5?.Invoke(__value4);
+            }
+            else if (RefusalCategoryVariant6 is { } __value5)
+            {
+                refusalCategoryVariant6?.Invoke(__value5);
             }
         }
 
@@ -355,6 +407,7 @@ namespace Anthropic
             global::System.Action<string>? refusalCategoryVariant3 = null,
             global::System.Action<string>? refusalCategoryVariant4 = null,
             global::System.Action<string>? refusalCategoryVariant5 = null,
+            global::System.Action<string>? refusalCategoryVariant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -381,6 +434,10 @@ namespace Anthropic
             else if (RefusalCategoryVariant5 is { } __value4)
             {
                 refusalCategoryVariant5?.Invoke(__value4);
+            }
+            else if (RefusalCategoryVariant6 is { } __value5)
+            {
+                refusalCategoryVariant6?.Invoke(__value5);
             }
         }
 
@@ -400,6 +457,8 @@ namespace Anthropic
                 RefusalCategoryVariant4,
                 typeof(string),
                 RefusalCategoryVariant5,
+                typeof(string),
+                RefusalCategoryVariant6,
                 typeof(string),
             };
             const int offset = unchecked((int)2166136261);
@@ -421,7 +480,8 @@ namespace Anthropic
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(RefusalCategoryVariant2, other.RefusalCategoryVariant2) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(RefusalCategoryVariant3, other.RefusalCategoryVariant3) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(RefusalCategoryVariant4, other.RefusalCategoryVariant4) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(RefusalCategoryVariant5, other.RefusalCategoryVariant5)
+                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(RefusalCategoryVariant5, other.RefusalCategoryVariant5) &&
+                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(RefusalCategoryVariant6, other.RefusalCategoryVariant6)
                 ;
         }
 

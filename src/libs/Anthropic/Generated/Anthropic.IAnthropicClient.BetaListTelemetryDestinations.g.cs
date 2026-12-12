@@ -7,7 +7,7 @@ namespace Anthropic
         /// <summary>
         /// List Telemetry Destinations<br/>
         /// List the organization's destinations, newest first, optionally only those that cover given workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing) to learn more about destinations.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -33,7 +33,7 @@ namespace Anthropic
         /// <summary>
         /// List Telemetry Destinations<br/>
         /// List the organization's destinations, newest first, optionally only those that cover given workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing) to learn more about destinations.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
