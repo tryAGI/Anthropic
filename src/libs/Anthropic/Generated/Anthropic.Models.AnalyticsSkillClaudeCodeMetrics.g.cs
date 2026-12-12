@@ -9,7 +9,7 @@ namespace Anthropic
     public sealed partial class AnalyticsSkillClaudeCodeMetrics
     {
         /// <summary>
-        /// Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_session_skill_used_count")]
         public int? DistinctSessionSkillUsedCount { get; set; }
@@ -24,7 +24,7 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="AnalyticsSkillClaudeCodeMetrics" /> class.
         /// </summary>
         /// <param name="distinctSessionSkillUsedCount">
-        /// Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

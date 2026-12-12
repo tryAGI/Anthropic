@@ -8,7 +8,7 @@ namespace Anthropic
         /// List Telemetry Destination Workspaces<br/>
         /// List the workspaces on a destination's workspace list, newest entry first.<br/>
         /// A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -35,7 +35,7 @@ namespace Anthropic
         /// List Telemetry Destination Workspaces<br/>
         /// List the workspaces on a destination's workspace list, newest entry first.<br/>
         /// A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>

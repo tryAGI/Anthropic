@@ -16,13 +16,13 @@ namespace Anthropic
         public required int DistinctProjectsCreatedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Claude Design projects the user worked in. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_projects_used_count")]
         public int? DistinctProjectsUsedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct Claude Design sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Claude Design sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_session_count")]
         public int? DistinctSessionCount { get; set; }
@@ -50,10 +50,10 @@ namespace Anthropic
         /// Number of messages sent in Claude Design sessions
         /// </param>
         /// <param name="distinctProjectsUsedCount">
-        /// Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Claude Design projects the user worked in. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctSessionCount">
-        /// Number of distinct Claude Design sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Claude Design sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

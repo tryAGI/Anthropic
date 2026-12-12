@@ -9,6 +9,13 @@ namespace Anthropic
     public sealed partial class ModelCapabilities
     {
         /// <summary>
+        /// Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("async_tools")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::Anthropic.CapabilitySupport AsyncTools { get; set; }
+
+        /// <summary>
         /// Whether the model supports the Batch API.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("batch")]
@@ -87,6 +94,9 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelCapabilities" /> class.
         /// </summary>
+        /// <param name="asyncTools">
+        /// Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+        /// </param>
         /// <param name="batch">
         /// Whether the model supports the Batch API.
         /// </param>
@@ -121,6 +131,7 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ModelCapabilities(
+            global::Anthropic.CapabilitySupport asyncTools,
             global::Anthropic.CapabilitySupport batch,
             global::Anthropic.CapabilitySupport citations,
             global::Anthropic.CapabilitySupport codeExecution,
@@ -132,6 +143,7 @@ namespace Anthropic
             global::Anthropic.CapabilitySupport structuredOutputs,
             global::Anthropic.ThinkingCapability thinking)
         {
+            this.AsyncTools = asyncTools ?? throw new global::System.ArgumentNullException(nameof(asyncTools));
             this.Batch = batch ?? throw new global::System.ArgumentNullException(nameof(batch));
             this.Citations = citations ?? throw new global::System.ArgumentNullException(nameof(citations));
             this.CodeExecution = codeExecution ?? throw new global::System.ArgumentNullException(nameof(codeExecution));

@@ -27,7 +27,7 @@ namespace Anthropic
         public int? DistinctConversationCount { get; set; }
 
         /// <summary>
-        /// Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_user_count")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -82,7 +82,7 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="AnalyticsProjectActivity" /> class.
         /// </summary>
         /// <param name="distinctUserCount">
-        /// Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </param>
         /// <param name="messageCount">
         /// Number of messages sent in the project on the requested day

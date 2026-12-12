@@ -10,8 +10,8 @@ namespace Anthropic
         /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
         /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
         /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
-        /// synchronization would skip and why, and which plugins would synchronize only in<br/>
-        /// part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
         /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
         /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
         /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
@@ -40,8 +40,8 @@ namespace Anthropic
         /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
         /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
         /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
-        /// synchronization would skip and why, and which plugins would synchronize only in<br/>
-        /// part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
         /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
         /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
         /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
@@ -70,8 +70,8 @@ namespace Anthropic
         /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
         /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
         /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
-        /// synchronization would skip and why, and which plugins would synchronize only in<br/>
-        /// part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
         /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
         /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
         /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
@@ -106,8 +106,8 @@ namespace Anthropic
         /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
         /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
         /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
-        /// synchronization would skip and why, and which plugins would synchronize only in<br/>
-        /// part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
         /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
         /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
         /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
@@ -141,8 +141,8 @@ namespace Anthropic
         /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
         /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
         /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
-        /// synchronization would skip and why, and which plugins would synchronize only in<br/>
-        /// part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
         /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
         /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
         /// report notes that it will be checked when the marketplace actually synchronizes.<br/>

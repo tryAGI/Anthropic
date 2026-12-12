@@ -62,6 +62,13 @@ namespace Anthropic
         public global::Anthropic.BetaManagedAgentsBudget? Budget { get; set; }
 
         /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with `enabled`, session creation fails with an error if the model does not support async tools.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("async_tools")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaManagedAgentsSessionAsyncToolsParamsJsonConverter))]
+        public global::Anthropic.BetaManagedAgentsSessionAsyncToolsParams? AsyncTools { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -94,6 +101,9 @@ namespace Anthropic
         /// <param name="budget">
         /// Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run — the agent's model and each callable agent's model — must have a public list price, or the request is rejected with reason `model_not_budgetable`.
         /// </param>
+        /// <param name="asyncTools">
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with `enabled`, session creation fails with an error if the model does not support async tools.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -105,7 +115,8 @@ namespace Anthropic
             global::System.Collections.Generic.IList<global::Anthropic.BetaManagedAgentsSessionResourceParams>? resources,
             global::System.Collections.Generic.IList<string>? vaultIds,
             global::System.Collections.Generic.IList<global::Anthropic.BetaManagedAgentsSessionInitialEventParams>? initialEvents,
-            global::Anthropic.BetaManagedAgentsBudget? budget)
+            global::Anthropic.BetaManagedAgentsBudget? budget,
+            global::Anthropic.BetaManagedAgentsSessionAsyncToolsParams? asyncTools)
         {
             this.Agent = agent;
             this.EnvironmentId = environmentId ?? throw new global::System.ArgumentNullException(nameof(environmentId));
@@ -115,6 +126,7 @@ namespace Anthropic
             this.VaultIds = vaultIds;
             this.InitialEvents = initialEvents;
             this.Budget = budget;
+            this.AsyncTools = asyncTools;
         }
 
         /// <summary>

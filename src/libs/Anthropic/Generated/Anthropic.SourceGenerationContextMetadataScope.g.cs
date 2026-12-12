@@ -13,67 +13,67 @@ namespace Anthropic
             {
                 if (type == typeof(string))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0331.Create_String(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0414.Create_String(options);
                 }
                 if (type == typeof(object))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0261.Create_Object(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0331.Create_Object(options);
                 }
                 if (type == typeof(bool))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0166.Create_Boolean(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0222.Create_Boolean(options);
                 }
                 if (type == typeof(byte))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0172.Create_Byte(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0227.Create_Byte(options);
                 }
                 if (type == typeof(int))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0199.Create_Int32(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0255.Create_Int32(options);
                 }
                 if (type == typeof(long))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0199.Create_Int64(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0255.Create_Int64(options);
                 }
                 if (type == typeof(double))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0193.Create_Double(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0249.Create_Double(options);
                 }
                 if (type == typeof(byte[]))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0172.Create_ByteArray(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0227.Create_ByteArray(options);
                 }
                 if (type == typeof(global::System.DateTime))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0191.Create_DateTime(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0247.Create_DateTime(options);
                 }
                 if (type == typeof(global::System.Guid))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0198.Create_Guid(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0254.Create_Guid(options);
                 }
                 if (type == typeof(global::System.Text.Json.JsonElement))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0199.Create_JsonElement(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0256.Create_JsonElement(options);
                 }
                 if (type == typeof(global::System.Text.Json.JsonElement?))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0250.Create_NullableJsonElement(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0318.Create_NullableJsonElement(options);
                 }
                 if (type == typeof(global::System.Collections.Generic.Dictionary<string, string>))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0329.Create_SourceGenerationContextMetadataType_FC0ACBA26C044EC8(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0411.Create_SourceGenerationContextMetadataType_FC0ACBA26C044EC8(options);
                 }
                 if (type == typeof(global::System.Collections.Generic.Dictionary<string, object>))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0305.Create_SourceGenerationContextMetadataType_8219E7AD6AEFA4B4(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0381.Create_SourceGenerationContextMetadataType_8219E7AD6AEFA4B4(options);
                 }
                 if (type == typeof(global::System.Collections.Generic.IDictionary<string, object>))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0302.Create_SourceGenerationContextMetadataType_7024F6984ED20EB8(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0377.Create_SourceGenerationContextMetadataType_7024F6984ED20EB8(options);
                 }
                 if (type == typeof(global::System.Collections.Generic.List<object>))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0308.Create_SourceGenerationContextMetadataType_92E1ACA86984772C(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0385.Create_SourceGenerationContextMetadataType_92E1ACA86984772C(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

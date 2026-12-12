@@ -12,7 +12,7 @@ namespace Anthropic
         /// <summary>
         ///
         /// </summary>
-        public global::Anthropic.BetaRequestToolRemovalBlockCacheControlVariant1DiscriminatorType? Type { get; }
+        public global::Anthropic.BetaAdvisorTool20260301CacheControlVariant1DiscriminatorType? Type { get; }
 
         /// <summary>
         ///
@@ -77,7 +77,7 @@ namespace Anthropic
         ///
         /// </summary>
         public CacheControlVariant134(
-            global::Anthropic.BetaRequestToolRemovalBlockCacheControlVariant1DiscriminatorType? type,
+            global::Anthropic.BetaAdvisorTool20260301CacheControlVariant1DiscriminatorType? type,
             global::Anthropic.BetaCacheControlEphemeral? ephemeral
             )
         {

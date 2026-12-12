@@ -11,12 +11,6 @@ namespace Anthropic
     public sealed partial class BetaCreateUserProfileRequest
     {
         /// <summary>
-        /// Platform's own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("external_id")]
-        public string? ExternalId { get; set; }
-
-        /// <summary>
         /// Optional for all profiles. Real-world name of the entity this profile represents (company or individual); for a company the platform resells Claude access to (`access_type` `passthrough`), that company's name where known. Maximum 255 characters.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -30,10 +24,10 @@ namespace Anthropic
         public global::Anthropic.BetaUserProfileAccessType? AccessType { get; set; }
 
         /// <summary>
-        /// When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
+        /// Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("external_user_onboarded_at")]
-        public global::System.DateTime? ExternalUserOnboardedAt { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("policy_attestations")]
+        public object? PolicyAttestations { get; set; }
 
         /// <summary>
         /// Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead.
@@ -56,17 +50,14 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaCreateUserProfileRequest" /> class.
         /// </summary>
-        /// <param name="externalId">
-        /// Platform's own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-        /// </param>
         /// <param name="name">
         /// Optional for all profiles. Real-world name of the entity this profile represents (company or individual); for a company the platform resells Claude access to (`access_type` `passthrough`), that company's name where known. Maximum 255 characters.
         /// </param>
         /// <param name="accessType">
         /// How the platform uses the API for this entity. `application` (default): the profile represents an individual end-user of the platform's product. `passthrough`: the profile identifies a company the platform resells Claude access to.
         /// </param>
-        /// <param name="externalUserOnboardedAt">
-        /// When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
+        /// <param name="policyAttestations">
+        /// Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
         /// </param>
         /// <param name="externalUserDetails">
         /// Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead.
@@ -78,17 +69,15 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaCreateUserProfileRequest(
-            string? externalId,
             string? name,
             global::Anthropic.BetaUserProfileAccessType? accessType,
-            global::System.DateTime? externalUserOnboardedAt,
+            object? policyAttestations,
             global::Anthropic.BetaUserProfileExternalUserDetailsParams? externalUserDetails,
             global::System.Collections.Generic.Dictionary<string, string>? metadata)
         {
-            this.ExternalId = externalId;
             this.Name = name;
             this.AccessType = accessType;
-            this.ExternalUserOnboardedAt = externalUserOnboardedAt;
+            this.PolicyAttestations = policyAttestations;
             this.ExternalUserDetails = externalUserDetails;
             this.Metadata = metadata;
         }

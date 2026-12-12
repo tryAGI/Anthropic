@@ -35,7 +35,7 @@ namespace Anthropic
         public required global::System.Collections.Generic.IList<global::Anthropic.BetaPluginMarketplaceValidationPluginError> PluginErrors { get; set; }
 
         /// <summary>
-        /// One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+        /// One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("plugin_warnings")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -82,7 +82,7 @@ namespace Anthropic
         /// One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json.
         /// </param>
         /// <param name="pluginWarnings">
-        /// One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+        /// One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
         /// </param>
         /// <param name="totalPluginCount">
         /// How many plugins marketplace.json declares; 0 when it could not be read.

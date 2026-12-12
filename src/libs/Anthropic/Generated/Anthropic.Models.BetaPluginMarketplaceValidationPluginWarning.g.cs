@@ -16,7 +16,7 @@ namespace Anthropic
         public required string ErrorCode { get; set; }
 
         /// <summary>
-        /// What would be left out, and why.
+        /// What the warning is about, such as what would be left out and why.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("message")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -35,7 +35,7 @@ namespace Anthropic
         /// A stable identifier for the kind of warning.
         /// </param>
         /// <param name="message">
-        /// What would be left out, and why.
+        /// What the warning is about, such as what would be left out and why.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

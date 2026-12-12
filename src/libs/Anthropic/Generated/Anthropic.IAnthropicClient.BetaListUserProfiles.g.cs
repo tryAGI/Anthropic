@@ -5,7 +5,9 @@ namespace Anthropic
     public partial interface IAnthropicClient
     {
         /// <summary>
-        /// List User Profiles
+        /// List User Profiles<br/>
+        /// List the user profiles in your organization, newest first by default.<br/>
+        /// See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/user-profiles) for how to set up and manage profiles.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -22,6 +24,7 @@ namespace Anthropic
         /// <param name="orderBy">
         /// Sort field for listing user profiles: `created_at` (default) or `name` (case-insensitive; profiles without a name sort last).
         /// </param>
+        /// <param name="enforcementStatus"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -33,11 +36,14 @@ namespace Anthropic
             string? page = default,
             global::Anthropic.BetaUserProfileListOrder? order = default,
             global::Anthropic.BetaUserProfileListOrderBy? orderBy = default,
+            global::System.Collections.Generic.IList<global::Anthropic.BetaUserProfileEnforcementStatus>? enforcementStatus = default,
             string? anthropicWorkspaceId = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// List User Profiles
+        /// List User Profiles<br/>
+        /// List the user profiles in your organization, newest first by default.<br/>
+        /// See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/user-profiles) for how to set up and manage profiles.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -54,6 +60,7 @@ namespace Anthropic
         /// <param name="orderBy">
         /// Sort field for listing user profiles: `created_at` (default) or `name` (case-insensitive; profiles without a name sort last).
         /// </param>
+        /// <param name="enforcementStatus"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -65,6 +72,7 @@ namespace Anthropic
             string? page = default,
             global::Anthropic.BetaUserProfileListOrder? order = default,
             global::Anthropic.BetaUserProfileListOrderBy? orderBy = default,
+            global::System.Collections.Generic.IList<global::Anthropic.BetaUserProfileEnforcementStatus>? enforcementStatus = default,
             string? anthropicWorkspaceId = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -86,6 +94,7 @@ namespace Anthropic
         /// <param name="orderBy">
         /// Sort field for listing user profiles: `created_at` (default) or `name` (case-insensitive; profiles without a name sort last).
         /// </param>
+        /// <param name="enforcementStatus"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
@@ -95,6 +104,7 @@ namespace Anthropic
             int? limit = default,
             global::Anthropic.BetaUserProfileListOrder? order = default,
             global::Anthropic.BetaUserProfileListOrderBy? orderBy = default,
+            global::System.Collections.Generic.IList<global::Anthropic.BetaUserProfileEnforcementStatus>? enforcementStatus = default,
             string? anthropicWorkspaceId = default,
             string? page = null,
             global::System.Threading.CancellationToken cancellationToken = default);
