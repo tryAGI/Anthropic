@@ -18,9 +18,9 @@ namespace Anthropic
         /// <summary>
         /// ID of the deleted destination (`tdst_...`).
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("id")]
+        [global::System.Text.Json.Serialization.JsonPropertyName("telemetry_destination_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string Id { get; set; }
+        public required string TelemetryDestinationId { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -31,7 +31,7 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaDeletedTelemetryDestination" /> class.
         /// </summary>
-        /// <param name="id">
+        /// <param name="telemetryDestinationId">
         /// ID of the deleted destination (`tdst_...`).
         /// </param>
         /// <param name="type"></param>
@@ -39,11 +39,11 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaDeletedTelemetryDestination(
-            string id,
+            string telemetryDestinationId,
             string type = "telemetry_destination_deleted")
         {
             this.Type = type;
-            this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.TelemetryDestinationId = telemetryDestinationId ?? throw new global::System.ArgumentNullException(nameof(telemetryDestinationId));
         }
 
         /// <summary>
@@ -57,11 +57,11 @@ namespace Anthropic
         /// Creates a new <see cref="BetaDeletedTelemetryDestination"/> from its single non-const required field,
         /// hardcoding any const discriminator fields.
         /// </summary>
-        public static BetaDeletedTelemetryDestination FromId(string id)
+        public static BetaDeletedTelemetryDestination FromTelemetryDestinationId(string telemetryDestinationId)
         {
             return new BetaDeletedTelemetryDestination
             {
-                Id = id,
+                TelemetryDestinationId = telemetryDestinationId,
             };
         }
 

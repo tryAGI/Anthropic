@@ -1,0 +1,184 @@
+#nullable enable
+
+namespace Anthropic
+{
+    public partial interface IAnthropicClient
+    {
+        /// <summary>
+        /// Validate Plugin Marketplace Archive<br/>
+        /// Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace<br/>
+        /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
+        /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
+        /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
+        /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
+        /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
+        /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
+        /// Nothing is recorded on the Compliance API activity feed.<br/>
+        /// For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content)<br/>
+        /// in the Plugins API guide.<br/>
+        /// **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.<br/>
+        /// **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
+        /// </param>
+        /// <param name="request"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::Anthropic.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.PluginMarketplaceValidationReport> ValidatePluginMarketplaceArchiveV1OrganizationsPluginMarketplacesValidateArchivePostAsync(
+
+            global::Anthropic.ValidatePluginMarketplaceArchiveV1OrganizationsPluginMarketplacesValidateArchivePostRequest request,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Validate Plugin Marketplace Archive<br/>
+        /// Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace<br/>
+        /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
+        /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
+        /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
+        /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
+        /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
+        /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
+        /// Nothing is recorded on the Compliance API activity feed.<br/>
+        /// For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content)<br/>
+        /// in the Plugins API guide.<br/>
+        /// **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.<br/>
+        /// **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
+        /// </param>
+        /// <param name="request"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::Anthropic.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.AutoSDKHttpResponse<global::Anthropic.PluginMarketplaceValidationReport>> ValidatePluginMarketplaceArchiveV1OrganizationsPluginMarketplacesValidateArchivePostAsResponseAsync(
+
+            global::Anthropic.ValidatePluginMarketplaceArchiveV1OrganizationsPluginMarketplacesValidateArchivePostRequest request,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Validate Plugin Marketplace Archive<br/>
+        /// Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace<br/>
+        /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
+        /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
+        /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
+        /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
+        /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
+        /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
+        /// Nothing is recorded on the Compliance API activity feed.<br/>
+        /// For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content)<br/>
+        /// in the Plugins API guide.<br/>
+        /// **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.<br/>
+        /// **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
+        /// </param>
+        /// <param name="archive">
+        /// A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413.
+        /// </param>
+        /// <param name="archivename">
+        /// A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413.
+        /// </param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::System.InvalidOperationException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.PluginMarketplaceValidationReport> ValidatePluginMarketplaceArchiveV1OrganizationsPluginMarketplacesValidateArchivePostAsync(
+            byte[] archive,
+            string archivename,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Validate Plugin Marketplace Archive<br/>
+        /// Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace<br/>
+        /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
+        /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
+        /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
+        /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
+        /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
+        /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
+        /// Nothing is recorded on the Compliance API activity feed.<br/>
+        /// For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content)<br/>
+        /// in the Plugins API guide.<br/>
+        /// **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.<br/>
+        /// **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
+        /// </param>
+        /// <param name="archive">
+        /// A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413.
+        /// </param>
+        /// <param name="archivename">
+        /// A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413.
+        /// </param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::Anthropic.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.PluginMarketplaceValidationReport> ValidatePluginMarketplaceArchiveV1OrganizationsPluginMarketplacesValidateArchivePostAsync(
+            global::System.IO.Stream archive,
+            string archivename,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Validate Plugin Marketplace Archive<br/>
+        /// Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace<br/>
+        /// directory, would synchronize into claude.ai, without connecting or storing it.<br/>
+        /// To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.<br/>
+        /// The report says whether `marketplace.json` is well-formed, which plugins a<br/>
+        /// synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.<br/>
+        /// Plugin sources outside the marketplace<br/>
+        /// are fetched anonymously from GitHub, so a private one is reported as not found or as<br/>
+        /// needing a GitHub sign-in; a source on any other host is not fetched here, and the<br/>
+        /// report notes that it will be checked when the marketplace actually synchronizes.<br/>
+        /// Nothing is recorded on the Compliance API activity feed.<br/>
+        /// For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content)<br/>
+        /// in the Plugins API guide.<br/>
+        /// **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.<br/>
+        /// **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
+        /// </param>
+        /// <param name="archive">
+        /// A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413.
+        /// </param>
+        /// <param name="archivename">
+        /// A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413.
+        /// </param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::Anthropic.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.AutoSDKHttpResponse<global::Anthropic.PluginMarketplaceValidationReport>> ValidatePluginMarketplaceArchiveV1OrganizationsPluginMarketplacesValidateArchivePostAsResponseAsync(
+            global::System.IO.Stream archive,
+            string archivename,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+    }
+}

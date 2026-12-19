@@ -9,7 +9,7 @@ namespace Anthropic
         internal static readonly global::Anthropic.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::Anthropic.SourceGenerationContextMetadataScope>[] {
-                    static () => global::Anthropic.SourceGenerationContextComponent_7B4E8150991840CD.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_C929031D387C5578.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_E2B733B8F49BB23F.MetadataScope,
+                    static () => global::Anthropic.SourceGenerationContextComponent_2C47B3ABBE86D09F.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_3C232B70355E27A9.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_3DEBE903888F4568.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_40E44957FFE75B6A.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -32,7 +32,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.CreatedByVariant1))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0191.Create_CreatedByVariant1(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0249.Create_CreatedByVariant1(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

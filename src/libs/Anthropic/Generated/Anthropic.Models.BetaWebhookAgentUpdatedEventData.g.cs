@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -16,11 +18,18 @@ namespace Anthropic
         public string Type { get; set; } = "agent.updated";
 
         /// <summary>
-        /// ID of the agent that triggered the event.
+        /// ID of the resource named by the prefix of `type`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the agent that triggered the event.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("agent_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string AgentId { get; set; }
 
         /// <summary>
         ///
@@ -46,6 +55,9 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaWebhookAgentUpdatedEventData" /> class.
         /// </summary>
         /// <param name="id">
+        /// ID of the resource named by the prefix of `type`.
+        /// </param>
+        /// <param name="agentId">
         /// ID of the agent that triggered the event.
         /// </param>
         /// <param name="organizationId"></param>
@@ -56,12 +68,14 @@ namespace Anthropic
 #endif
         public BetaWebhookAgentUpdatedEventData(
             string id,
+            string agentId,
             string organizationId,
             string workspaceId,
             string type = "agent.updated")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.AgentId = agentId ?? throw new global::System.ArgumentNullException(nameof(agentId));
             this.OrganizationId = organizationId ?? throw new global::System.ArgumentNullException(nameof(organizationId));
             this.WorkspaceId = workspaceId ?? throw new global::System.ArgumentNullException(nameof(workspaceId));
         }

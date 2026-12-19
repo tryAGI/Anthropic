@@ -37,6 +37,18 @@ namespace Anthropic
         public required string Id { get; set; }
 
         /// <summary>
+        /// Type of the API key.<br/>
+        /// - `"user"` or `"service_account"`: acts as the user or service account in `principal`.<br/>
+        /// - `"legacy_workspace"`: has a Workspace and no `principal`.<br/>
+        /// - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.<br/>
+        /// No type will ever need more data, because `principal` and `scope` hold it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("key_type")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaApiKeyTypeJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::Anthropic.BetaApiKeyType KeyType { get; set; }
+
+        /// <summary>
         /// Name of the API key.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -56,7 +68,7 @@ namespace Anthropic
         public global::Anthropic.PrincipalVariant1? Principal { get; set; }
 
         /// <summary>
-        /// Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+        /// Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("scope")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.ScopeJsonConverter))]
@@ -95,11 +107,18 @@ namespace Anthropic
         /// <param name="id">
         /// ID of the API key.
         /// </param>
+        /// <param name="keyType">
+        /// Type of the API key.<br/>
+        /// - `"user"` or `"service_account"`: acts as the user or service account in `principal`.<br/>
+        /// - `"legacy_workspace"`: has a Workspace and no `principal`.<br/>
+        /// - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.<br/>
+        /// No type will ever need more data, because `principal` and `scope` hold it.
+        /// </param>
         /// <param name="name">
         /// Name of the API key.
         /// </param>
         /// <param name="scope">
-        /// Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+        /// Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
         /// </param>
         /// <param name="status">
         /// Status of the API key.
@@ -129,6 +148,7 @@ namespace Anthropic
         public BetaApiKey(
             global::System.DateTime createdAt,
             string id,
+            global::Anthropic.BetaApiKeyType keyType,
             string name,
             global::Anthropic.Scope scope,
             global::Anthropic.BetaApiKeyStatus status,
@@ -142,6 +162,7 @@ namespace Anthropic
             this.CreatedBy = createdBy;
             this.ExpiresAt = expiresAt;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.KeyType = keyType;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.PartialKeyHint = partialKeyHint;
             this.Principal = principal;

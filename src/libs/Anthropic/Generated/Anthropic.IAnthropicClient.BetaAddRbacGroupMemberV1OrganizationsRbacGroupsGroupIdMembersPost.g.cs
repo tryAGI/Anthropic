@@ -6,7 +6,7 @@ namespace Anthropic
     {
         /// <summary>
         /// Add RBAC Group Member<br/>
-        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.<br/>
+        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.<br/>
         /// The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <param name="rbacGroupId">
@@ -29,7 +29,7 @@ namespace Anthropic
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add RBAC Group Member<br/>
-        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.<br/>
+        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.<br/>
         /// The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <param name="rbacGroupId">
@@ -52,7 +52,7 @@ namespace Anthropic
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add RBAC Group Member<br/>
-        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.<br/>
+        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.<br/>
         /// The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <param name="rbacGroupId">

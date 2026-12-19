@@ -17,7 +17,8 @@ namespace Anthropic
         /// `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then<br/>
         /// send it again.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="pluginId">
         /// ID of the Plugin (prefixed `plugin_`).
@@ -26,7 +27,11 @@ namespace Anthropic
         /// The target whose setting is written: the literal `organization` for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed `rbac_group_`) for that group's own setting. Writing the `organization` target stops the Plugin from inheriting its marketplace's default, even when the value written equals that default.
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -35,9 +40,10 @@ namespace Anthropic
         global::System.Threading.Tasks.Task<global::Anthropic.BetaPluginInstallationSetting> BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostAsync(
             string pluginId,
             string target,
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
 
             global::Anthropic.BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequest request,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -53,7 +59,8 @@ namespace Anthropic
         /// `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then<br/>
         /// send it again.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="pluginId">
         /// ID of the Plugin (prefixed `plugin_`).
@@ -62,7 +69,11 @@ namespace Anthropic
         /// The target whose setting is written: the literal `organization` for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed `rbac_group_`) for that group's own setting. Writing the `organization` target stops the Plugin from inheriting its marketplace's default, even when the value written equals that default.
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -71,9 +82,10 @@ namespace Anthropic
         global::System.Threading.Tasks.Task<global::Anthropic.AutoSDKHttpResponse<global::Anthropic.BetaPluginInstallationSetting>> BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostAsResponseAsync(
             string pluginId,
             string target,
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
 
             global::Anthropic.BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequest request,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -89,7 +101,8 @@ namespace Anthropic
         /// `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then<br/>
         /// send it again.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="pluginId">
         /// ID of the Plugin (prefixed `plugin_`).
@@ -98,7 +111,11 @@ namespace Anthropic
         /// The target whose setting is written: the literal `organization` for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed `rbac_group_`) for that group's own setting. Writing the `organization` target stops the Plugin from inheriting its marketplace's default, even when the value written equals that default.
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="installationPreference">
         /// The installation setting the target is to hold for this Plugin: one of `required`, `auto_install`, `available`, `not_available`.
@@ -109,8 +126,9 @@ namespace Anthropic
         global::System.Threading.Tasks.Task<global::Anthropic.BetaPluginInstallationSetting> BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostAsync(
             string pluginId,
             string target,
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
-            global::Anthropic.BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequestInstallationPreference installationPreference,
+            global::Anthropic.BetaPluginInstallationPreference installationPreference,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

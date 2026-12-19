@@ -766,7 +766,7 @@ namespace Anthropic
         /// instead be a reference to a tool defined earlier in ``messages``, or a<br/>
         /// ``tool_definition`` object that carries an inline tool definition in<br/>
         /// ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset``<br/>
-        /// definition also requires the ``mcp-client-2026-09-15`` beta. The tool is<br/>
+        /// definition also requires ``mcp-client-2026-09-15`` or a later MCP beta. The tool is<br/>
         /// offered to the model from this point in the conversation onward.
         /// </summary>
 #if NET6_0_OR_GREATER

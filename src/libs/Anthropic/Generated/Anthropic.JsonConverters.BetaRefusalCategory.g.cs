@@ -83,6 +83,17 @@ namespace Anthropic.JsonConverters
                     }
                 }
             }
+            var __score5 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(string), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score5++;
+                    }
+                }
+            }
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -90,12 +101,14 @@ namespace Anthropic.JsonConverters
             if (__score2 > __bestScore) { __bestScore = __score2; __bestIndex = 2; }
             if (__score3 > __bestScore) { __bestScore = __score3; __bestIndex = 3; }
             if (__score4 > __bestScore) { __bestScore = __score4; __bestIndex = 4; }
+            if (__score5 > __bestScore) { __bestScore = __score5; __bestIndex = 5; }
 
             string? betaRefusalCategoryVariant1 = default;
             string? betaRefusalCategoryVariant2 = default;
             string? betaRefusalCategoryVariant3 = default;
             string? betaRefusalCategoryVariant4 = default;
             string? betaRefusalCategoryVariant5 = default;
+            string? betaRefusalCategoryVariant6 = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -202,9 +215,30 @@ namespace Anthropic.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+
+                else if (__bestIndex == 5)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(string), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<string> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(string).Name}");
+                        betaRefusalCategoryVariant6 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null)
+            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null && betaRefusalCategoryVariant6 == null)
             {
                 try
                 {
@@ -225,7 +259,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null)
+            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null && betaRefusalCategoryVariant6 == null)
             {
                 try
                 {
@@ -246,7 +280,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null)
+            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null && betaRefusalCategoryVariant6 == null)
             {
                 try
                 {
@@ -267,7 +301,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null)
+            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null && betaRefusalCategoryVariant6 == null)
             {
                 try
                 {
@@ -288,7 +322,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null)
+            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null && betaRefusalCategoryVariant6 == null)
             {
                 try
                 {
@@ -296,6 +330,27 @@ namespace Anthropic.JsonConverters
                     var typeInfo = typeInfoResolver.GetTypeInfo(typeof(string), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<string> ??
                                    throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(string).Name}");
                     betaRefusalCategoryVariant5 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (betaRefusalCategoryVariant1 == null && betaRefusalCategoryVariant2 == null && betaRefusalCategoryVariant3 == null && betaRefusalCategoryVariant4 == null && betaRefusalCategoryVariant5 == null && betaRefusalCategoryVariant6 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(string), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<string> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(string).Name}");
+                    betaRefusalCategoryVariant6 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                 }
                 catch (global::System.Text.Json.JsonException)
                 {
@@ -318,7 +373,9 @@ namespace Anthropic.JsonConverters
 
                 betaRefusalCategoryVariant4,
 
-                betaRefusalCategoryVariant5
+                betaRefusalCategoryVariant5,
+
+                betaRefusalCategoryVariant6
                 );
 
             return __value;
@@ -363,6 +420,12 @@ namespace Anthropic.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(string), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<string?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(string).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickBetaRefusalCategoryVariant5(), typeInfo);
+            }
+            else if (value.IsBetaRefusalCategoryVariant6)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(string), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<string?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(string).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickBetaRefusalCategoryVariant6(), typeInfo);
             }
         }
     }

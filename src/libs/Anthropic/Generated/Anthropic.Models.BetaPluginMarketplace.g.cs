@@ -19,7 +19,7 @@ namespace Anthropic
         /// Organization plugin marketplace: the organization-wide setting every Plugin in it with no setting of its own gets. Null for a member's personal plugin marketplace. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("default_installation_preference")]
-        public global::Anthropic.BetaPluginMarketplaceDefaultInstallationPreference? DefaultInstallationPreference { get; set; }
+        public global::Anthropic.BetaPluginInstallationPreference? DefaultInstallationPreference { get; set; }
 
         /// <summary>
         /// The plugin marketplace's ID, prefixed `marketplace_`.
@@ -51,9 +51,9 @@ namespace Anthropic
         /// The organization, or the member whose personal plugin marketplace it is.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("owner")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.Owner2JsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaPluginOwnerJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.Owner2 Owner { get; set; }
+        public required global::Anthropic.BetaPluginOwner Owner { get; set; }
 
         /// <summary>
         /// Where the plugin marketplace's Plugins come from: `manual` when they are uploaded; `github`, `gitlab` or `public_git` when they are synchronized from the Git repository the owner connected, into which nothing can be uploaded; `directory` is Anthropic's own catalog, which this API does not list. A value this API does not yet name is returned as stored.
@@ -124,9 +124,9 @@ namespace Anthropic
             global::System.DateTime createdAt,
             string id,
             string name,
-            global::Anthropic.Owner2 owner,
+            global::Anthropic.BetaPluginOwner owner,
             global::Anthropic.BetaPluginMarketplaceSource source,
-            global::Anthropic.BetaPluginMarketplaceDefaultInstallationPreference? defaultInstallationPreference,
+            global::Anthropic.BetaPluginInstallationPreference? defaultInstallationPreference,
             global::System.DateTime? lastSyncEndedAt,
             string? lastSyncReadSha,
             global::Anthropic.BetaPluginMarketplaceSyncStatus? syncStatus,

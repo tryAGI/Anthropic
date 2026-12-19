@@ -23,11 +23,31 @@ namespace Anthropic
         /// <summary>
         ///
         /// </summary>
+        FileNotFoundError,
+        /// <summary>
+        ///
+        /// </summary>
+        ImageDimensionsTooLargeError,
+        /// <summary>
+        ///
+        /// </summary>
         McpAuthenticationFailedError,
         /// <summary>
         ///
         /// </summary>
         McpConnectionFailedError,
+        /// <summary>
+        ///
+        /// </summary>
+        MediaDownloadFailedError,
+        /// <summary>
+        ///
+        /// </summary>
+        MediaProcessingFailedError,
+        /// <summary>
+        ///
+        /// </summary>
+        MediaRejectedError,
         /// <summary>
         ///
         /// </summary>
@@ -85,8 +105,13 @@ namespace Anthropic
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.BillingError => "billing_error",
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.CompactionLimitReachedError => "compaction_limit_reached_error",
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.CredentialHostUnreachableError => "credential_host_unreachable_error",
+                BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.FileNotFoundError => "file_not_found_error",
+                BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ImageDimensionsTooLargeError => "image_dimensions_too_large_error",
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.McpAuthenticationFailedError => "mcp_authentication_failed_error",
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.McpConnectionFailedError => "mcp_connection_failed_error",
+                BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaDownloadFailedError => "media_download_failed_error",
+                BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaProcessingFailedError => "media_processing_failed_error",
+                BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaRejectedError => "media_rejected_error",
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ModelOverloadedError => "model_overloaded_error",
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ModelRateLimitedError => "model_rate_limited_error",
                 BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ModelRequestFailedError => "model_request_failed_error",
@@ -110,8 +135,13 @@ namespace Anthropic
                 "billing_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.BillingError,
                 "compaction_limit_reached_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.CompactionLimitReachedError,
                 "credential_host_unreachable_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.CredentialHostUnreachableError,
+                "file_not_found_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.FileNotFoundError,
+                "image_dimensions_too_large_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ImageDimensionsTooLargeError,
                 "mcp_authentication_failed_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.McpAuthenticationFailedError,
                 "mcp_connection_failed_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.McpConnectionFailedError,
+                "media_download_failed_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaDownloadFailedError,
+                "media_processing_failed_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaProcessingFailedError,
+                "media_rejected_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaRejectedError,
                 "model_overloaded_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ModelOverloadedError,
                 "model_rate_limited_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ModelRateLimitedError,
                 "model_request_failed_error" => BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ModelRequestFailedError,

@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -8,6 +10,13 @@ namespace Anthropic
     /// </summary>
     public sealed partial class DeleteExternalKeyResponse
     {
+        /// <summary>
+        /// ID of the deleted External Key.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("external_key_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string ExternalKeyId { get; set; }
+
         /// <summary>
         /// ID of the deleted External Key.
         /// </summary>
@@ -31,6 +40,9 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteExternalKeyResponse" /> class.
         /// </summary>
+        /// <param name="externalKeyId">
+        /// ID of the deleted External Key.
+        /// </param>
         /// <param name="id">
         /// ID of the deleted External Key.
         /// </param>
@@ -41,9 +53,11 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public DeleteExternalKeyResponse(
+            string externalKeyId,
             string id,
             string type = "external_key_deleted")
         {
+            this.ExternalKeyId = externalKeyId ?? throw new global::System.ArgumentNullException(nameof(externalKeyId));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;
         }
@@ -53,18 +67,6 @@ namespace Anthropic
         /// </summary>
         public DeleteExternalKeyResponse()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="DeleteExternalKeyResponse"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static DeleteExternalKeyResponse FromId(string id)
-        {
-            return new DeleteExternalKeyResponse
-            {
-                Id = id,
-            };
         }
 
     }

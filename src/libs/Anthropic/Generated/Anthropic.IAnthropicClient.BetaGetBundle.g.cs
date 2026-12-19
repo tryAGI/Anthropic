@@ -6,7 +6,7 @@ namespace Anthropic
     {
         /// <summary>
         /// Get Bundle<br/>
-        /// Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+        /// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -27,7 +27,7 @@ namespace Anthropic
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Bundle<br/>
-        /// Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+        /// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
