@@ -7,14 +7,14 @@ namespace Anthropic
         /// <summary>
         /// List Telemetry Destinations<br/>
         /// List the organization's destinations, newest first, optionally only those that cover given workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing) to learn more about destinations.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
         /// </param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
@@ -33,14 +33,14 @@ namespace Anthropic
         /// <summary>
         /// List Telemetry Destinations<br/>
         /// List the organization's destinations, newest first, optionally only those that cover given workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing) to learn more about destinations.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
         /// </param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
@@ -65,7 +65,7 @@ namespace Anthropic
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
         /// </param>
         /// <param name="limit"></param>
         /// <param name="workspaceIds"></param>

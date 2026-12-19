@@ -14,13 +14,11 @@ namespace Anthropic
         /// activity feed returns them once it is enabled again. `state` reflects<br/>
         /// whether the Compliance API is enabled.<br/>
         /// A request that sets `state` to its current value succeeds and leaves the<br/>
-        /// resource unchanged. A `disabled` request stays in effect until a later<br/>
-        /// `enabled` request or the organization's next provisioning action that<br/>
-        /// enables Access Transparency: enabling Access Transparency also enables<br/>
-        /// the Compliance API, which serves its activity events, so such<br/>
-        /// provisioning (including re-runs) re-enables the Compliance API even<br/>
-        /// after a `disabled` request. Automated provisioning never disables<br/>
-        /// compliance settings.
+        /// resource unchanged. Automated provisioning never disables compliance<br/>
+        /// settings.<br/>
+        /// A `disabled` request that would turn the Compliance API off can be refused<br/>
+        /// with a 400 error (`error_code` `compliance_api_in_use`) if the organization<br/>
+        /// has a feature that requires it. The error message says which feature.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -46,13 +44,11 @@ namespace Anthropic
         /// activity feed returns them once it is enabled again. `state` reflects<br/>
         /// whether the Compliance API is enabled.<br/>
         /// A request that sets `state` to its current value succeeds and leaves the<br/>
-        /// resource unchanged. A `disabled` request stays in effect until a later<br/>
-        /// `enabled` request or the organization's next provisioning action that<br/>
-        /// enables Access Transparency: enabling Access Transparency also enables<br/>
-        /// the Compliance API, which serves its activity events, so such<br/>
-        /// provisioning (including re-runs) re-enables the Compliance API even<br/>
-        /// after a `disabled` request. Automated provisioning never disables<br/>
-        /// compliance settings.
+        /// resource unchanged. Automated provisioning never disables compliance<br/>
+        /// settings.<br/>
+        /// A `disabled` request that would turn the Compliance API off can be refused<br/>
+        /// with a 400 error (`error_code` `compliance_api_in_use`) if the organization<br/>
+        /// has a feature that requires it. The error message says which feature.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
@@ -78,13 +74,11 @@ namespace Anthropic
         /// activity feed returns them once it is enabled again. `state` reflects<br/>
         /// whether the Compliance API is enabled.<br/>
         /// A request that sets `state` to its current value succeeds and leaves the<br/>
-        /// resource unchanged. A `disabled` request stays in effect until a later<br/>
-        /// `enabled` request or the organization's next provisioning action that<br/>
-        /// enables Access Transparency: enabling Access Transparency also enables<br/>
-        /// the Compliance API, which serves its activity events, so such<br/>
-        /// provisioning (including re-runs) re-enables the Compliance API even<br/>
-        /// after a `disabled` request. Automated provisioning never disables<br/>
-        /// compliance settings.
+        /// resource unchanged. Automated provisioning never disables compliance<br/>
+        /// settings.<br/>
+        /// A `disabled` request that would turn the Compliance API off can be refused<br/>
+        /// with a 400 error (`error_code` `compliance_api_in_use`) if the organization<br/>
+        /// has a feature that requires it. The error message says which feature.
         /// </summary>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>

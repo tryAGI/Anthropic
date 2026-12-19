@@ -37,25 +37,25 @@ namespace Anthropic
         public required int DispatchTurnCount { get; set; }
 
         /// <summary>
-        /// Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct connectors used in Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_connectors_used_count")]
         public int? DistinctConnectorsUsedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_plugins_used_count")]
         public int? DistinctPluginsUsedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_session_count")]
         public int? DistinctSessionCount { get; set; }
 
         /// <summary>
-        /// Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct skills used in Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_skills_used_count")]
         public int? DistinctSkillsUsedCount { get; set; }
@@ -98,7 +98,7 @@ namespace Anthropic
         public int? PluginsUsedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("sessions_with_file_edits_count")]
         public int? SessionsWithFileEditsCount { get; set; }
@@ -144,16 +144,16 @@ namespace Anthropic
         /// Total number of skill invocations in Cowork sessions
         /// </param>
         /// <param name="distinctConnectorsUsedCount">
-        /// Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct connectors used in Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctPluginsUsedCount">
-        /// Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctSessionCount">
-        /// Number of distinct Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctSkillsUsedCount">
-        /// Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct skills used in Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="editToolCount">
         /// Number of successful Edit tool calls in Cowork sessions. Null while the file-edit metrics are not enabled for this organization.
@@ -171,7 +171,7 @@ namespace Anthropic
         /// Total number of plugin invocations in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization.
         /// </param>
         /// <param name="sessionsWithFileEditsCount">
-        /// Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="writeToolCount">
         /// Number of successful Write tool calls in Cowork sessions. Null while the file-edit metrics are not enabled for this organization.

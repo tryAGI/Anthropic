@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -14,6 +16,13 @@ namespace Anthropic
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the Message Batch.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("message_batch_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string MessageBatchId { get; set; }
 
         /// <summary>
         /// Deleted object type.<br/>
@@ -36,6 +45,9 @@ namespace Anthropic
         /// <param name="id">
         /// ID of the Message Batch.
         /// </param>
+        /// <param name="messageBatchId">
+        /// ID of the Message Batch.
+        /// </param>
         /// <param name="type">
         /// Deleted object type.<br/>
         /// For Message Batches, this is always `"message_batch_deleted"`.<br/>
@@ -46,9 +58,11 @@ namespace Anthropic
 #endif
         public DeleteMessageBatchResponse(
             string id,
+            string messageBatchId,
             string type = "message_batch_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.MessageBatchId = messageBatchId ?? throw new global::System.ArgumentNullException(nameof(messageBatchId));
             this.Type = type;
         }
 
@@ -57,18 +71,6 @@ namespace Anthropic
         /// </summary>
         public DeleteMessageBatchResponse()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="DeleteMessageBatchResponse"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static DeleteMessageBatchResponse FromId(string id)
-        {
-            return new DeleteMessageBatchResponse
-            {
-                Id = id,
-            };
         }
 
     }

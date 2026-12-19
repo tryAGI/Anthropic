@@ -70,6 +70,13 @@ namespace Anthropic
         public global::Anthropic.BetaManagedAgentsBudget? Budget { get; set; }
 
         /// <summary>
+        /// Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("async_tools")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaManagedAgentsSessionAsyncToolsParamsJsonConverter))]
+        public global::Anthropic.BetaManagedAgentsSessionAsyncToolsParams? AsyncTools { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -108,6 +115,9 @@ namespace Anthropic
         /// <param name="budget">
         /// Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created afterwards are uncapped). The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
         /// </param>
+        /// <param name="asyncTools">
+        /// Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -121,7 +131,8 @@ namespace Anthropic
             global::System.Collections.Generic.IList<global::Anthropic.BetaManagedAgentsSessionResourceParams>? resources,
             object? metadata,
             global::Anthropic.BetaManagedAgentsScheduleParams? schedule,
-            global::Anthropic.BetaManagedAgentsBudget? budget)
+            global::Anthropic.BetaManagedAgentsBudget? budget,
+            global::Anthropic.BetaManagedAgentsSessionAsyncToolsParams? asyncTools)
         {
             this.Name = name;
             this.Description = description;
@@ -133,6 +144,7 @@ namespace Anthropic
             this.Metadata = metadata;
             this.Schedule = schedule;
             this.Budget = budget;
+            this.AsyncTools = asyncTools;
         }
 
         /// <summary>

@@ -17,7 +17,7 @@ namespace Anthropic
 
         /// <summary>
         /// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.<br/>
-        /// When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+        /// When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("endpoint_url")]
         public string? EndpointUrl { get; set; }
@@ -54,7 +54,7 @@ namespace Anthropic
         /// </param>
         /// <param name="endpointUrl">
         /// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.<br/>
-        /// When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+        /// When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
         /// </param>
         /// <param name="maxContentBytes">
         /// The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.<br/>

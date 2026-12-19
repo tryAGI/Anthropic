@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -15,6 +17,13 @@ namespace Anthropic
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the deleted Skill Version.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("skill_version_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string SkillVersionId { get; set; }
 
         /// <summary>
         /// Deleted object type.<br/>
@@ -38,6 +47,9 @@ namespace Anthropic
         /// Unique identifier for this Skill Version. The id addresses the version in<br/>
         /// paths and pins it in references.
         /// </param>
+        /// <param name="skillVersionId">
+        /// ID of the deleted Skill Version.
+        /// </param>
         /// <param name="type">
         /// Deleted object type.<br/>
         /// For Skill Versions, this is always `"skill_version_deleted"`.<br/>
@@ -48,9 +60,11 @@ namespace Anthropic
 #endif
         public BetaDeletedSkillVersion(
             string id,
+            string skillVersionId,
             string type = "skill_version_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.SkillVersionId = skillVersionId ?? throw new global::System.ArgumentNullException(nameof(skillVersionId));
             this.Type = type;
         }
 
@@ -59,18 +73,6 @@ namespace Anthropic
         /// </summary>
         public BetaDeletedSkillVersion()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaDeletedSkillVersion"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaDeletedSkillVersion FromId(string id)
-        {
-            return new BetaDeletedSkillVersion
-            {
-                Id = id,
-            };
         }
 
     }

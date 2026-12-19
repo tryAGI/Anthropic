@@ -34,14 +34,14 @@ namespace Anthropic
         public required global::Anthropic.AnalyticsPluginCoworkMetrics CoworkMetrics { get; set; }
 
         /// <summary>
-        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_user_count")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required int DistinctUserCount { get; set; }
 
         /// <summary>
-        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("install_count")]
         public int? InstallCount { get; set; }
@@ -54,7 +54,13 @@ namespace Anthropic
         public required int InvocationCount { get; set; }
 
         /// <summary>
-        /// Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+        /// ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("organization_plugin_id")]
+        public string? OrganizationPluginId { get; set; }
+
+        /// <summary>
+        /// Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("plugin_id")]
         public string? PluginId { get; set; }
@@ -71,6 +77,12 @@ namespace Anthropic
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("product")]
         public string? Product { get; set; }
+
+        /// <summary>
+        /// Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("qualified_plugin_name")]
+        public string? QualifiedPluginName { get; set; }
 
         /// <summary>
         /// Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`.
@@ -106,7 +118,7 @@ namespace Anthropic
         /// Cowork activity metrics for a single plugin on a given day.
         /// </param>
         /// <param name="distinctUserCount">
-        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
         /// </param>
         /// <param name="invocationCount">
         /// Number of plugin invocations on the requested day
@@ -118,13 +130,19 @@ namespace Anthropic
         /// Plugin use recorded while members had Chat and Cowork unified (Cowork's features inside claude.ai chat) turned on. A count is null in date-range mode where it cannot be computed. Omitted from the response where Chat and Cowork unified is not available.
         /// </param>
         /// <param name="installCount">
-        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+        /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
+        /// </param>
+        /// <param name="organizationPluginId">
+        /// ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead.
         /// </param>
         /// <param name="pluginId">
-        /// Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+        /// Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
         /// </param>
         /// <param name="product">
         /// Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost &amp; Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`.
+        /// </param>
+        /// <param name="qualifiedPluginName">
+        /// Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
         /// </param>
         /// <param name="rbacGroupId">
         /// Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`.
@@ -146,8 +164,10 @@ namespace Anthropic
             string pluginName,
             global::Anthropic.AnalyticsPluginChatCoworkUnifiedMetrics? chatCoworkUnifiedMetrics,
             int? installCount,
+            string? organizationPluginId,
             string? pluginId,
             string? product,
+            string? qualifiedPluginName,
             string? rbacGroupId,
             string? rbacGroupName,
             string? userId)
@@ -158,9 +178,11 @@ namespace Anthropic
             this.DistinctUserCount = distinctUserCount;
             this.InstallCount = installCount;
             this.InvocationCount = invocationCount;
+            this.OrganizationPluginId = organizationPluginId;
             this.PluginId = pluginId;
             this.PluginName = pluginName ?? throw new global::System.ArgumentNullException(nameof(pluginName));
             this.Product = product;
+            this.QualifiedPluginName = qualifiedPluginName;
             this.RbacGroupId = rbacGroupId;
             this.RbacGroupName = rbacGroupName;
             this.UserId = userId;

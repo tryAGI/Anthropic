@@ -13,7 +13,7 @@ namespace Anthropic
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
         /// </param>
         /// <param name="destinationId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -34,7 +34,7 @@ namespace Anthropic
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
         /// </param>
         /// <param name="destinationId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

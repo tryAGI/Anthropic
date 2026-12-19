@@ -19,10 +19,9 @@ namespace Anthropic
         /// returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it,<br/>
         /// that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's<br/>
         /// library marketplace is also refused with a 409 when one of its skills has the name of<br/>
-        /// an organization skill (a skill an administrator uploaded for the whole organization<br/>
-        /// in claude.ai): `error_code` `skill_name_taken`, with that name in<br/>
-        /// `details.skill_name`; rename the skill, or remove the organization skill in<br/>
-        /// claude.ai. A 503 with `error_code`<br/>
+        /// an organization skill that this API does not list: `error_code`<br/>
+        /// `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or<br/>
+        /// remove the organization skill in claude.ai. A 503 with `error_code`<br/>
         /// `registration_pending` means the Plugin and its version were stored (their IDs are<br/>
         /// in `details`) but are not yet usable in claude.ai: do not retry the create (the<br/>
         /// retry would return `plugin_name_taken`); create a version on the stored Plugin<br/>
@@ -30,19 +29,25 @@ namespace Anthropic
         /// For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin)<br/>
         /// in the Plugins API guide.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
         global::System.Threading.Tasks.Task<global::Anthropic.BetaPlugin> BetaCreatePluginV1OrganizationsPluginsPostAsync(
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
 
             global::Anthropic.BetaCreatePluginV1OrganizationsPluginsPostRequest request,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -60,10 +65,9 @@ namespace Anthropic
         /// returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it,<br/>
         /// that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's<br/>
         /// library marketplace is also refused with a 409 when one of its skills has the name of<br/>
-        /// an organization skill (a skill an administrator uploaded for the whole organization<br/>
-        /// in claude.ai): `error_code` `skill_name_taken`, with that name in<br/>
-        /// `details.skill_name`; rename the skill, or remove the organization skill in<br/>
-        /// claude.ai. A 503 with `error_code`<br/>
+        /// an organization skill that this API does not list: `error_code`<br/>
+        /// `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or<br/>
+        /// remove the organization skill in claude.ai. A 503 with `error_code`<br/>
         /// `registration_pending` means the Plugin and its version were stored (their IDs are<br/>
         /// in `details`) but are not yet usable in claude.ai: do not retry the create (the<br/>
         /// retry would return `plugin_name_taken`); create a version on the stored Plugin<br/>
@@ -71,19 +75,25 @@ namespace Anthropic
         /// For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin)<br/>
         /// in the Plugins API guide.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
         global::System.Threading.Tasks.Task<global::Anthropic.AutoSDKHttpResponse<global::Anthropic.BetaPlugin>> BetaCreatePluginV1OrganizationsPluginsPostAsResponseAsync(
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
 
             global::Anthropic.BetaCreatePluginV1OrganizationsPluginsPostRequest request,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -101,10 +111,9 @@ namespace Anthropic
         /// returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it,<br/>
         /// that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's<br/>
         /// library marketplace is also refused with a 409 when one of its skills has the name of<br/>
-        /// an organization skill (a skill an administrator uploaded for the whole organization<br/>
-        /// in claude.ai): `error_code` `skill_name_taken`, with that name in<br/>
-        /// `details.skill_name`; rename the skill, or remove the organization skill in<br/>
-        /// claude.ai. A 503 with `error_code`<br/>
+        /// an organization skill that this API does not list: `error_code`<br/>
+        /// `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or<br/>
+        /// remove the organization skill in claude.ai. A 503 with `error_code`<br/>
         /// `registration_pending` means the Plugin and its version were stored (their IDs are<br/>
         /// in `details`) but are not yet usable in claude.ai: do not retry the create (the<br/>
         /// retry would return `plugin_name_taken`); create a version on the stored Plugin<br/>
@@ -112,10 +121,15 @@ namespace Anthropic
         /// For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin)<br/>
         /// in the Plugins API guide.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="files">
         /// The version's files: one part per file, the part's filename being the file's path within the Plugin (for example `skills/review-pr/SKILL.md`), or a single `.zip` or `.plugin` archive holding them all. On the wire each part is named `files[]`, and a part named plain `files` is not read; with cURL, `-F 'files[]=@SKILL.md;filename=skills/review-pr/SKILL.md'`. The files must include the manifest, `.claude-plugin/plugin.json`.
@@ -130,8 +144,9 @@ namespace Anthropic
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::Anthropic.BetaPlugin> BetaCreatePluginV1OrganizationsPluginsPostAsync(
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
             global::System.Collections.Generic.IList<byte[]> files,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             string? marketplaceId = default,
             string? releaseNotes = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
@@ -152,10 +167,9 @@ namespace Anthropic
         /// returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it,<br/>
         /// that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's<br/>
         /// library marketplace is also refused with a 409 when one of its skills has the name of<br/>
-        /// an organization skill (a skill an administrator uploaded for the whole organization<br/>
-        /// in claude.ai): `error_code` `skill_name_taken`, with that name in<br/>
-        /// `details.skill_name`; rename the skill, or remove the organization skill in<br/>
-        /// claude.ai. A 503 with `error_code`<br/>
+        /// an organization skill that this API does not list: `error_code`<br/>
+        /// `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or<br/>
+        /// remove the organization skill in claude.ai. A 503 with `error_code`<br/>
         /// `registration_pending` means the Plugin and its version were stored (their IDs are<br/>
         /// in `details`) but are not yet usable in claude.ai: do not retry the create (the<br/>
         /// retry would return `plugin_name_taken`); create a version on the stored Plugin<br/>
@@ -163,10 +177,15 @@ namespace Anthropic
         /// For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin)<br/>
         /// in the Plugins API guide.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="files">
         /// The version's files: one part per file, the part's filename being the file's path within the Plugin (for example `skills/review-pr/SKILL.md`), or a single `.zip` or `.plugin` archive holding them all. On the wire each part is named `files[]`, and a part named plain `files` is not read; with cURL, `-F 'files[]=@SKILL.md;filename=skills/review-pr/SKILL.md'`. The files must include the manifest, `.claude-plugin/plugin.json`.
@@ -184,8 +203,9 @@ namespace Anthropic
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
         global::System.Threading.Tasks.Task<global::Anthropic.BetaPlugin> BetaCreatePluginV1OrganizationsPluginsPostAsync(
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
             global::System.Collections.Generic.IReadOnlyList<global::System.IO.Stream> files,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             global::System.Collections.Generic.IReadOnlyList<string>? filesFileNames = default,
             string? marketplaceId = default,
             string? releaseNotes = default,
@@ -206,10 +226,9 @@ namespace Anthropic
         /// returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it,<br/>
         /// that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's<br/>
         /// library marketplace is also refused with a 409 when one of its skills has the name of<br/>
-        /// an organization skill (a skill an administrator uploaded for the whole organization<br/>
-        /// in claude.ai): `error_code` `skill_name_taken`, with that name in<br/>
-        /// `details.skill_name`; rename the skill, or remove the organization skill in<br/>
-        /// claude.ai. A 503 with `error_code`<br/>
+        /// an organization skill that this API does not list: `error_code`<br/>
+        /// `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or<br/>
+        /// remove the organization skill in claude.ai. A 503 with `error_code`<br/>
         /// `registration_pending` means the Plugin and its version were stored (their IDs are<br/>
         /// in `details`) but are not yet usable in claude.ai: do not retry the create (the<br/>
         /// retry would return `plugin_name_taken`); create a version on the stored Plugin<br/>
@@ -217,10 +236,15 @@ namespace Anthropic
         /// For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin)<br/>
         /// in the Plugins API guide.<br/>
         /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
-        /// Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
         /// </summary>
         /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+        /// Optional header to specify the beta version(s) you want to use.
+        /// </param>
+        /// <param name="anthropicVersion">
+        /// The version of the Claude API you want to use.<br/>
+        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         /// </param>
         /// <param name="files">
         /// The version's files: one part per file, the part's filename being the file's path within the Plugin (for example `skills/review-pr/SKILL.md`), or a single `.zip` or `.plugin` archive holding them all. On the wire each part is named `files[]`, and a part named plain `files` is not read; with cURL, `-F 'files[]=@SKILL.md;filename=skills/review-pr/SKILL.md'`. The files must include the manifest, `.claude-plugin/plugin.json`.
@@ -238,8 +262,9 @@ namespace Anthropic
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
         global::System.Threading.Tasks.Task<global::Anthropic.AutoSDKHttpResponse<global::Anthropic.BetaPlugin>> BetaCreatePluginV1OrganizationsPluginsPostAsResponseAsync(
-            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta> anthropicBeta,
             global::System.Collections.Generic.IReadOnlyList<global::System.IO.Stream> files,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
+            string? anthropicVersion = default,
             global::System.Collections.Generic.IReadOnlyList<string>? filesFileNames = default,
             string? marketplaceId = default,
             string? releaseNotes = default,

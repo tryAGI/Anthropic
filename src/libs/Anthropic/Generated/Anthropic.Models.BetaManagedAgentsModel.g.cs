@@ -11,7 +11,7 @@ namespace Anthropic
     public readonly partial struct BetaManagedAgentsModel : global::System.IEquatable<BetaManagedAgentsModel>
     {
         /// <summary>
-        /// Frontier intelligence for ambitious work in coding, enterprise workflows, and the sciences
+        /// Built for the most ambitious work in coding, enterprise workflows, and the sciences
         /// </summary>
 #if NET6_0_OR_GREATER
         public string? BetaManagedAgentsModelVariant1 { get; init; }
@@ -603,7 +603,7 @@ namespace Anthropic
             : throw new global::System.InvalidOperationException($"Expected union variant 'BetaManagedAgentsModelVariant16' but the value was {ToString()}.");
 
         /// <summary>
-        /// High-performance model for agents and coding
+        ///
         /// </summary>
 #if NET6_0_OR_GREATER
         public string? BetaManagedAgentsModelVariant17 { get; init; }
@@ -638,80 +638,6 @@ namespace Anthropic
         public string PickBetaManagedAgentsModelVariant17() => BetaManagedAgentsModelVariant17 is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'BetaManagedAgentsModelVariant17' but the value was {ToString()}.");
-
-        /// <summary>
-        /// High-performance model for agents and coding
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public string? BetaManagedAgentsModelVariant18 { get; init; }
-#else
-        public string? BetaManagedAgentsModelVariant18 { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(BetaManagedAgentsModelVariant18))]
-#endif
-        public bool IsBetaManagedAgentsModelVariant18 => BetaManagedAgentsModelVariant18 != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickBetaManagedAgentsModelVariant18(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out string? value)
-        {
-            value = BetaManagedAgentsModelVariant18;
-            return IsBetaManagedAgentsModelVariant18;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public string PickBetaManagedAgentsModelVariant18() => BetaManagedAgentsModelVariant18 is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'BetaManagedAgentsModelVariant18' but the value was {ToString()}.");
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public string? BetaManagedAgentsModelVariant19 { get; init; }
-#else
-        public string? BetaManagedAgentsModelVariant19 { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(BetaManagedAgentsModelVariant19))]
-#endif
-        public bool IsBetaManagedAgentsModelVariant19 => BetaManagedAgentsModelVariant19 != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickBetaManagedAgentsModelVariant19(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out string? value)
-        {
-            value = BetaManagedAgentsModelVariant19;
-            return IsBetaManagedAgentsModelVariant19;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public string PickBetaManagedAgentsModelVariant19() => BetaManagedAgentsModelVariant19 is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'BetaManagedAgentsModelVariant19' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -755,9 +681,7 @@ namespace Anthropic
             string? betaManagedAgentsModelVariant14,
             string? betaManagedAgentsModelVariant15,
             string? betaManagedAgentsModelVariant16,
-            string? betaManagedAgentsModelVariant17,
-            string? betaManagedAgentsModelVariant18,
-            string? betaManagedAgentsModelVariant19
+            string? betaManagedAgentsModelVariant17
             )
         {
             BetaManagedAgentsModelVariant1 = betaManagedAgentsModelVariant1;
@@ -777,16 +701,12 @@ namespace Anthropic
             BetaManagedAgentsModelVariant15 = betaManagedAgentsModelVariant15;
             BetaManagedAgentsModelVariant16 = betaManagedAgentsModelVariant16;
             BetaManagedAgentsModelVariant17 = betaManagedAgentsModelVariant17;
-            BetaManagedAgentsModelVariant18 = betaManagedAgentsModelVariant18;
-            BetaManagedAgentsModelVariant19 = betaManagedAgentsModelVariant19;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            BetaManagedAgentsModelVariant19 as object ??
-            BetaManagedAgentsModelVariant18 as object ??
             BetaManagedAgentsModelVariant17 as object ??
             BetaManagedAgentsModelVariant16 as object ??
             BetaManagedAgentsModelVariant15 as object ??
@@ -826,9 +746,7 @@ namespace Anthropic
             BetaManagedAgentsModelVariant14?.ToString() ??
             BetaManagedAgentsModelVariant15?.ToString() ??
             BetaManagedAgentsModelVariant16?.ToString() ??
-            BetaManagedAgentsModelVariant17?.ToString() ??
-            BetaManagedAgentsModelVariant18?.ToString() ??
-            BetaManagedAgentsModelVariant19?.ToString()
+            BetaManagedAgentsModelVariant17?.ToString()
             ;
 
         /// <summary>
@@ -836,7 +754,7 @@ namespace Anthropic
         /// </summary>
         public bool Validate()
         {
-            return IsBetaManagedAgentsModelVariant1 || IsBetaManagedAgentsModelVariant2 || IsBetaManagedAgentsModelVariant3 || IsBetaManagedAgentsModelVariant4 || IsBetaManagedAgentsModelVariant5 || IsBetaManagedAgentsModelVariant6 || IsBetaManagedAgentsModelVariant7 || IsBetaManagedAgentsModelVariant8 || IsBetaManagedAgentsModelVariant9 || IsBetaManagedAgentsModelVariant10 || IsBetaManagedAgentsModelVariant11 || IsBetaManagedAgentsModelVariant12 || IsBetaManagedAgentsModelVariant13 || IsBetaManagedAgentsModelVariant14 || IsBetaManagedAgentsModelVariant15 || IsBetaManagedAgentsModelVariant16 || IsBetaManagedAgentsModelVariant17 || IsBetaManagedAgentsModelVariant18 || IsBetaManagedAgentsModelVariant19;
+            return IsBetaManagedAgentsModelVariant1 || IsBetaManagedAgentsModelVariant2 || IsBetaManagedAgentsModelVariant3 || IsBetaManagedAgentsModelVariant4 || IsBetaManagedAgentsModelVariant5 || IsBetaManagedAgentsModelVariant6 || IsBetaManagedAgentsModelVariant7 || IsBetaManagedAgentsModelVariant8 || IsBetaManagedAgentsModelVariant9 || IsBetaManagedAgentsModelVariant10 || IsBetaManagedAgentsModelVariant11 || IsBetaManagedAgentsModelVariant12 || IsBetaManagedAgentsModelVariant13 || IsBetaManagedAgentsModelVariant14 || IsBetaManagedAgentsModelVariant15 || IsBetaManagedAgentsModelVariant16 || IsBetaManagedAgentsModelVariant17;
         }
 
         /// <summary>
@@ -860,8 +778,6 @@ namespace Anthropic
             global::System.Func<string, TResult>? betaManagedAgentsModelVariant15 = null,
             global::System.Func<string, TResult>? betaManagedAgentsModelVariant16 = null,
             global::System.Func<string, TResult>? betaManagedAgentsModelVariant17 = null,
-            global::System.Func<string, TResult>? betaManagedAgentsModelVariant18 = null,
-            global::System.Func<string, TResult>? betaManagedAgentsModelVariant19 = null,
             bool validate = true)
         {
             if (validate)
@@ -937,14 +853,6 @@ namespace Anthropic
             {
                 return betaManagedAgentsModelVariant17(__value16);
             }
-            else if (BetaManagedAgentsModelVariant18 is { } __value17 && betaManagedAgentsModelVariant18 != null)
-            {
-                return betaManagedAgentsModelVariant18(__value17);
-            }
-            else if (BetaManagedAgentsModelVariant19 is { } __value18 && betaManagedAgentsModelVariant19 != null)
-            {
-                return betaManagedAgentsModelVariant19(__value18);
-            }
 
             return default(TResult);
         }
@@ -986,10 +894,6 @@ namespace Anthropic
             global::System.Action<string>? betaManagedAgentsModelVariant16 = null,
 
             global::System.Action<string>? betaManagedAgentsModelVariant17 = null,
-
-            global::System.Action<string>? betaManagedAgentsModelVariant18 = null,
-
-            global::System.Action<string>? betaManagedAgentsModelVariant19 = null,
             bool validate = true)
         {
             if (validate)
@@ -1064,14 +968,6 @@ namespace Anthropic
             else if (BetaManagedAgentsModelVariant17 is { } __value16)
             {
                 betaManagedAgentsModelVariant17?.Invoke(__value16);
-            }
-            else if (BetaManagedAgentsModelVariant18 is { } __value17)
-            {
-                betaManagedAgentsModelVariant18?.Invoke(__value17);
-            }
-            else if (BetaManagedAgentsModelVariant19 is { } __value18)
-            {
-                betaManagedAgentsModelVariant19?.Invoke(__value18);
             }
         }
 
@@ -1096,8 +992,6 @@ namespace Anthropic
             global::System.Action<string>? betaManagedAgentsModelVariant15 = null,
             global::System.Action<string>? betaManagedAgentsModelVariant16 = null,
             global::System.Action<string>? betaManagedAgentsModelVariant17 = null,
-            global::System.Action<string>? betaManagedAgentsModelVariant18 = null,
-            global::System.Action<string>? betaManagedAgentsModelVariant19 = null,
             bool validate = true)
         {
             if (validate)
@@ -1172,14 +1066,6 @@ namespace Anthropic
             else if (BetaManagedAgentsModelVariant17 is { } __value16)
             {
                 betaManagedAgentsModelVariant17?.Invoke(__value16);
-            }
-            else if (BetaManagedAgentsModelVariant18 is { } __value17)
-            {
-                betaManagedAgentsModelVariant18?.Invoke(__value17);
-            }
-            else if (BetaManagedAgentsModelVariant19 is { } __value18)
-            {
-                betaManagedAgentsModelVariant19?.Invoke(__value18);
             }
         }
 
@@ -1224,10 +1110,6 @@ namespace Anthropic
                 typeof(string),
                 BetaManagedAgentsModelVariant17,
                 typeof(string),
-                BetaManagedAgentsModelVariant18,
-                typeof(string),
-                BetaManagedAgentsModelVariant19,
-                typeof(string),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1260,9 +1142,7 @@ namespace Anthropic
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaManagedAgentsModelVariant14, other.BetaManagedAgentsModelVariant14) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaManagedAgentsModelVariant15, other.BetaManagedAgentsModelVariant15) &&
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaManagedAgentsModelVariant16, other.BetaManagedAgentsModelVariant16) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaManagedAgentsModelVariant17, other.BetaManagedAgentsModelVariant17) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaManagedAgentsModelVariant18, other.BetaManagedAgentsModelVariant18) &&
-                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaManagedAgentsModelVariant19, other.BetaManagedAgentsModelVariant19)
+                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(BetaManagedAgentsModelVariant17, other.BetaManagedAgentsModelVariant17)
                 ;
         }
 

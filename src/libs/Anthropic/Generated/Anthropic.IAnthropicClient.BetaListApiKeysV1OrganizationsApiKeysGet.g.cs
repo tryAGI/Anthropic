@@ -27,6 +27,13 @@ namespace Anthropic
         /// <param name="createdByUserId">
         /// Filter by the ID of the User who created the object.
         /// </param>
+        /// <param name="keyTypes">
+        /// Filter by type of API key. Admin API keys are listed only if you ask for them.
+        /// </param>
+        /// <param name="principalIds">
+        /// Filter by the ID of the user or service account that the API key acts as.<br/>
+        /// An empty value matches the API keys that act as neither.
+        /// </param>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
@@ -41,6 +48,8 @@ namespace Anthropic
             global::Anthropic.BetaListApiKeysV1OrganizationsApiKeysGetStatus? status = default,
             string? workspaceId = default,
             string? createdByUserId = default,
+            global::System.Collections.Generic.IList<global::Anthropic.BetaApiKeyType>? keyTypes = default,
+            global::System.Collections.Generic.IList<string>? principalIds = default,
             string? anthropicVersion = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -67,6 +76,13 @@ namespace Anthropic
         /// <param name="createdByUserId">
         /// Filter by the ID of the User who created the object.
         /// </param>
+        /// <param name="keyTypes">
+        /// Filter by type of API key. Admin API keys are listed only if you ask for them.
+        /// </param>
+        /// <param name="principalIds">
+        /// Filter by the ID of the user or service account that the API key acts as.<br/>
+        /// An empty value matches the API keys that act as neither.
+        /// </param>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
@@ -81,6 +97,8 @@ namespace Anthropic
             global::Anthropic.BetaListApiKeysV1OrganizationsApiKeysGetStatus? status = default,
             string? workspaceId = default,
             string? createdByUserId = default,
+            global::System.Collections.Generic.IList<global::Anthropic.BetaApiKeyType>? keyTypes = default,
+            global::System.Collections.Generic.IList<string>? principalIds = default,
             string? anthropicVersion = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -105,6 +123,13 @@ namespace Anthropic
         /// <param name="createdByUserId">
         /// Filter by the ID of the User who created the object.
         /// </param>
+        /// <param name="keyTypes">
+        /// Filter by type of API key. Admin API keys are listed only if you ask for them.
+        /// </param>
+        /// <param name="principalIds">
+        /// Filter by the ID of the user or service account that the API key acts as.<br/>
+        /// An empty value matches the API keys that act as neither.
+        /// </param>
         /// <param name="anthropicVersion">
         /// The version of the Claude API you want to use.<br/>
         /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
@@ -117,6 +142,8 @@ namespace Anthropic
             global::Anthropic.BetaListApiKeysV1OrganizationsApiKeysGetStatus? status = default,
             string? workspaceId = default,
             string? createdByUserId = default,
+            global::System.Collections.Generic.IList<global::Anthropic.BetaApiKeyType>? keyTypes = default,
+            global::System.Collections.Generic.IList<string>? principalIds = default,
             string? anthropicVersion = default,
             string? afterId = null,
             global::System.Threading.CancellationToken cancellationToken = default);

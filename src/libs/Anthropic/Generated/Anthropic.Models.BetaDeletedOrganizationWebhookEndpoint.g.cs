@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -24,6 +26,13 @@ namespace Anthropic
         public string Type { get; set; } = "webhook_endpoint_deleted";
 
         /// <summary>
+        /// ID of the deleted webhook endpoint.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("webhook_endpoint_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string WebhookEndpointId { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -35,6 +44,9 @@ namespace Anthropic
         /// <param name="id">
         /// ID of the deleted webhook endpoint.
         /// </param>
+        /// <param name="webhookEndpointId">
+        /// ID of the deleted webhook endpoint.
+        /// </param>
         /// <param name="type">
         /// Always `webhook_endpoint_deleted`.<br/>
         /// Default Value: webhook_endpoint_deleted
@@ -44,10 +56,12 @@ namespace Anthropic
 #endif
         public BetaDeletedOrganizationWebhookEndpoint(
             string id,
+            string webhookEndpointId,
             string type = "webhook_endpoint_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;
+            this.WebhookEndpointId = webhookEndpointId ?? throw new global::System.ArgumentNullException(nameof(webhookEndpointId));
         }
 
         /// <summary>
@@ -55,18 +69,6 @@ namespace Anthropic
         /// </summary>
         public BetaDeletedOrganizationWebhookEndpoint()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaDeletedOrganizationWebhookEndpoint"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaDeletedOrganizationWebhookEndpoint FromId(string id)
-        {
-            return new BetaDeletedOrganizationWebhookEndpoint
-            {
-                Id = id,
-            };
         }
 
     }

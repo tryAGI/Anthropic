@@ -48,7 +48,7 @@ namespace Anthropic
         public string? Currency { get; set; }
 
         /// <summary>
-        /// Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
+        /// Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_user_count")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -78,6 +78,12 @@ namespace Anthropic
         [global::System.Text.Json.Serialization.JsonPropertyName("office_metrics")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::Anthropic.AnalyticsSkillOfficeMetrics OfficeMetrics { get; set; }
+
+        /// <summary>
+        /// ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("plugin_id")]
+        public string? PluginId { get; set; }
 
         /// <summary>
         /// Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost &amp; Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`.
@@ -141,7 +147,7 @@ namespace Anthropic
         /// Cowork activity metrics for a single skill on a given day.
         /// </param>
         /// <param name="distinctUserCount">
-        /// Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
+        /// Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
         /// </param>
         /// <param name="officeMetrics">
         /// Office Agent activity metrics for a single skill on a given day, broken out by Office product.
@@ -166,6 +172,9 @@ namespace Anthropic
         /// </param>
         /// <param name="invocationCount">
         /// Total number of times this skill was invoked on the requested day (the skill analog of plugin `invocation_count`). Unlike `distinct_user_count` — which answers '# of users' — this is the true '# of uses'. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Null when invocation reporting is not enabled for this organization. Sum across a date range for total uses in the window — date-range rollup mode (`starting_date`/`ending_date`) returns this sum directly.
+        /// </param>
+        /// <param name="pluginId">
+        /// ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins.
         /// </param>
         /// <param name="product">
         /// Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost &amp; Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`.
@@ -201,6 +210,7 @@ namespace Anthropic
             int? enableCount,
             string? estimatedOverageSpend,
             int? invocationCount,
+            string? pluginId,
             string? product,
             string? rbacGroupId,
             string? rbacGroupName,
@@ -219,6 +229,7 @@ namespace Anthropic
             this.EstimatedOverageSpend = estimatedOverageSpend;
             this.InvocationCount = invocationCount;
             this.OfficeMetrics = officeMetrics ?? throw new global::System.ArgumentNullException(nameof(officeMetrics));
+            this.PluginId = pluginId;
             this.Product = product;
             this.RbacGroupId = rbacGroupId;
             this.RbacGroupName = rbacGroupName;
