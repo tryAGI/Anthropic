@@ -22,10 +22,7 @@ namespace Anthropic
         /// manage rules whose `oauth_scope` is `workspace:developer` or<br/>
         /// `workspace:inference`; other scopes require a Console session.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -54,10 +51,7 @@ namespace Anthropic
         /// manage rules whose `oauth_scope` is `workspace:developer` or<br/>
         /// `workspace:inference`; other scopes require a Console session.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -86,10 +80,7 @@ namespace Anthropic
         /// manage rules whose `oauth_scope` is `workspace:developer` or<br/>
         /// `workspace:inference`; other scopes require a Console session.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="appliesToAllWorkspaces">
         /// When true, enable this rule for every workspace in the org (including workspaces created later).
         /// </param>
@@ -103,7 +94,7 @@ namespace Anthropic
         /// Tagged ID of the federation issuer.
         /// </param>
         /// <param name="match">
-        /// Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+        /// Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`.
         /// </param>
         /// <param name="name">
         /// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.

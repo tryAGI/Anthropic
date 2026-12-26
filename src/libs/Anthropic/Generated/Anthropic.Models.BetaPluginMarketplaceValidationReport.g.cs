@@ -22,7 +22,7 @@ namespace Anthropic
         public string? ManifestError { get; set; }
 
         /// <summary>
-        /// A stable identifier for `manifest_error`; null when that is.
+        /// A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("manifest_error_code")]
         public string? ManifestErrorCode { get; set; }
@@ -35,7 +35,7 @@ namespace Anthropic
         public required global::System.Collections.Generic.IList<global::Anthropic.BetaPluginMarketplaceValidationPluginError> PluginErrors { get; set; }
 
         /// <summary>
-        /// One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+        /// One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("plugin_warnings")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -82,7 +82,7 @@ namespace Anthropic
         /// One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json.
         /// </param>
         /// <param name="pluginWarnings">
-        /// One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+        /// One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
         /// </param>
         /// <param name="totalPluginCount">
         /// How many plugins marketplace.json declares; 0 when it could not be read.
@@ -97,7 +97,7 @@ namespace Anthropic
         /// Set when nothing could be validated: the repository or archive could not be read, or marketplace.json is missing, malformed or over a limit. Null otherwise.
         /// </param>
         /// <param name="manifestErrorCode">
-        /// A stable identifier for `manifest_error`; null when that is.
+        /// A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large.
         /// </param>
         /// <param name="ref">
         /// For a repository, the branch that was read by name: the one requested, or else the branch a synchronization of this repository is set to read. Null when no branch is named or set and the repository's default branch was read, for a request by commit SHA, and for an uploaded archive.

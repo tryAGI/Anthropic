@@ -8,13 +8,8 @@ namespace Anthropic
         /// Update Slack Channel<br/>
         /// Change the settings a Slack channel stores. The update is partial: a setting left out is unchanged, and a setting sent as null is cleared, so the channel inherits it. If any value is refused, no setting in the request is stored. A group direct message takes no settings and returns 400.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="id"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -32,13 +27,8 @@ namespace Anthropic
         /// Update Slack Channel<br/>
         /// Change the settings a Slack channel stores. The update is partial: a setting left out is unchanged, and a setting sent as null is cleared, so the channel inherits it. If any value is refused, no setting in the request is stored. A group direct message takes no settings and returns 400.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="id"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -56,13 +46,8 @@ namespace Anthropic
         /// Update Slack Channel<br/>
         /// Change the settings a Slack channel stores. The update is partial: a setting left out is unchanged, and a setting sent as null is cleared, so the channel inherits it. If any value is refused, no setting in the request is stored. A group direct message takes no settings and returns 400.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="id"></param>
         /// <param name="settings">
         /// The settings to change.

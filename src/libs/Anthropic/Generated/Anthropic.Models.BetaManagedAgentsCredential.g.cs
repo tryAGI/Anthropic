@@ -44,14 +44,14 @@ namespace Anthropic
         public required global::System.Collections.Generic.Dictionary<string, string> Metadata { get; set; }
 
         /// <summary>
-        /// A timestamp in RFC 3339 format
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.DateTime CreatedAt { get; set; }
 
         /// <summary>
-        /// A timestamp in RFC 3339 format
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("updated_at")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -89,12 +89,8 @@ namespace Anthropic
         /// <param name="metadata">
         /// Arbitrary key-value metadata attached to the credential.
         /// </param>
-        /// <param name="createdAt">
-        /// A timestamp in RFC 3339 format
-        /// </param>
-        /// <param name="updatedAt">
-        /// A timestamp in RFC 3339 format
-        /// </param>
+        /// <param name="createdAt"></param>
+        /// <param name="updatedAt"></param>
         /// <param name="auth">
         /// Authentication configuration for this credential.
         /// </param>

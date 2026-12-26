@@ -11,19 +11,10 @@ namespace Anthropic
         /// </summary>
         /// <param name="environmentId"></param>
         /// <param name="workId"></param>
-        /// <param name="desiredTtlSeconds">
-        /// Desired TTL in seconds
-        /// </param>
-        /// <param name="expectedLastHeartbeat">
-        /// Expected last_heartbeat for conditional update (optimistic concurrency). Use literal 'NO_HEARTBEAT' to claim an unclaimed lease (first heartbeat). For subsequent heartbeats, echo the server's previous last_heartbeat value exactly. Returns 412 Precondition Failed if the actual value doesn't match. The server does not compare the value when the work item is 'stopping' or 'stopped'.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="desiredTtlSeconds"></param>
+        /// <param name="expectedLastHeartbeat"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="authorization"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -45,19 +36,10 @@ namespace Anthropic
         /// </summary>
         /// <param name="environmentId"></param>
         /// <param name="workId"></param>
-        /// <param name="desiredTtlSeconds">
-        /// Desired TTL in seconds
-        /// </param>
-        /// <param name="expectedLastHeartbeat">
-        /// Expected last_heartbeat for conditional update (optimistic concurrency). Use literal 'NO_HEARTBEAT' to claim an unclaimed lease (first heartbeat). For subsequent heartbeats, echo the server's previous last_heartbeat value exactly. Returns 412 Precondition Failed if the actual value doesn't match. The server does not compare the value when the work item is 'stopping' or 'stopped'.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="desiredTtlSeconds"></param>
+        /// <param name="expectedLastHeartbeat"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="authorization"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

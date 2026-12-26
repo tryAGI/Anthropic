@@ -31,7 +31,7 @@ namespace Anthropic
         /// Who created the Plugin; null when no creator is recorded.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("created_by")]
-        public global::Anthropic.CreatedByVariant1? CreatedBy { get; set; }
+        public global::Anthropic.BetaPluginActor? CreatedBy { get; set; }
 
         /// <summary>
         /// The served version's description.
@@ -83,7 +83,7 @@ namespace Anthropic
         /// Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("organization_installation_preference")]
-        public global::Anthropic.BetaPluginOrganizationInstallationPreference? OrganizationInstallationPreference { get; set; }
+        public global::Anthropic.BetaPluginInstallationPreference? OrganizationInstallationPreference { get; set; }
 
         /// <summary>
         /// Organization-owned Plugin: true while it has no organization-wide setting of its own and `organization_installation_preference` is its plugin marketplace's default. Null for a member-owned Plugin.
@@ -95,14 +95,14 @@ namespace Anthropic
         /// Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("owner")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.OwnerJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaPluginOwnerJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.Owner Owner { get; set; }
+        public required global::Anthropic.BetaPluginOwner Owner { get; set; }
 
         /// <summary>
         /// How far the served version reaches, or `null` if it is not classified.<br/>
-        /// `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.<br/>
-        /// If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+        /// `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.<br/>
+        /// If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("reach")]
         public global::Anthropic.BetaPluginReach? Reach { get; set; }
@@ -198,8 +198,8 @@ namespace Anthropic
         /// </param>
         /// <param name="reach">
         /// How far the served version reaches, or `null` if it is not classified.<br/>
-        /// `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.<br/>
-        /// If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+        /// `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.<br/>
+        /// If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
         /// </param>
         /// <param name="type">
         /// Always `plugin`.<br/>
@@ -214,17 +214,17 @@ namespace Anthropic
             string latestVersionId,
             string marketplaceId,
             string name,
-            global::Anthropic.Owner owner,
+            global::Anthropic.BetaPluginOwner owner,
             string servedVersionId,
             bool servedVersionPinned,
             global::System.DateTime updatedAt,
             global::System.Collections.Generic.IList<global::Anthropic.BetaPluginComponent>? components,
             global::Anthropic.BetaPluginContentScan? contentScan,
-            global::Anthropic.CreatedByVariant1? createdBy,
+            global::Anthropic.BetaPluginActor? createdBy,
             string? description,
             string? displayName,
             string? manifestVersion,
-            global::Anthropic.BetaPluginOrganizationInstallationPreference? organizationInstallationPreference,
+            global::Anthropic.BetaPluginInstallationPreference? organizationInstallationPreference,
             bool? organizationInstallationPreferenceInherited,
             global::Anthropic.BetaPluginReach? reach,
             string type = "plugin")

@@ -7,13 +7,8 @@ namespace Anthropic
         /// <summary>
         /// Update Deployment
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="deploymentId"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="request"></param>
@@ -32,13 +27,8 @@ namespace Anthropic
         /// <summary>
         /// Update Deployment
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="deploymentId"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="request"></param>
@@ -57,13 +47,8 @@ namespace Anthropic
         /// <summary>
         /// Update Deployment
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="deploymentId"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="name">
@@ -96,6 +81,9 @@ namespace Anthropic
         /// <param name="budget">
         /// Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created afterwards are uncapped). The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
         /// </param>
+        /// <param name="asyncTools">
+        /// Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -114,6 +102,7 @@ namespace Anthropic
             object? metadata = default,
             global::Anthropic.BetaManagedAgentsScheduleParams? schedule = default,
             global::Anthropic.BetaManagedAgentsBudget? budget = default,
+            global::Anthropic.BetaManagedAgentsSessionAsyncToolsParams? asyncTools = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

@@ -4,7 +4,7 @@
 namespace Anthropic
 {
     /// <summary>
-    /// Fastest model for high-volume, real-time tasks
+    /// Built for the most ambitious work in coding, enterprise workflows, and the sciences
     /// </summary>
     public sealed partial class ModelVariant3
     {

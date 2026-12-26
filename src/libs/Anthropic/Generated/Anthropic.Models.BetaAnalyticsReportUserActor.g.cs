@@ -9,20 +9,20 @@ namespace Anthropic
     public sealed partial class BetaAnalyticsReportUserActor
     {
         /// <summary>
-        /// True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+        /// True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("deleted")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required bool Deleted { get; set; }
 
         /// <summary>
-        /// The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+        /// The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("email_address")]
         public string? EmailAddress { get; set; }
 
         /// <summary>
-        /// The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+        /// The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         public string? Name { get; set; }
@@ -51,16 +51,16 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaAnalyticsReportUserActor" /> class.
         /// </summary>
         /// <param name="deleted">
-        /// True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+        /// True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
         /// </param>
         /// <param name="userId">
         /// Tagged user ID.
         /// </param>
         /// <param name="emailAddress">
-        /// The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+        /// The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
         /// </param>
         /// <param name="name">
-        /// The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+        /// The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
         /// </param>
         /// <param name="type">
         /// Actor type. Always `"user_actor"`.

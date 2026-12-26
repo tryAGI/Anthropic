@@ -61,6 +61,12 @@ namespace Anthropic
         public required global::System.Collections.Generic.IList<global::Anthropic.BetaContentBlock> Content { get; set; }
 
         /// <summary>
+        /// The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("incomplete_content")]
+        public global::System.Collections.Generic.IList<global::Anthropic.BetaIncompleteContentBlock>? IncompleteContent { get; set; }
+
+        /// <summary>
         /// The model that will complete your prompt.<br/>
         /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
         /// </summary>
@@ -70,16 +76,17 @@ namespace Anthropic
         public required global::Anthropic.Model Model { get; set; }
 
         /// <summary>
-        /// The reason that we stopped.<br/>
-        /// This may be one the following values:<br/>
-        /// * `"end_turn"`: the model reached a natural stopping point<br/>
-        /// * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum<br/>
-        /// * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated<br/>
-        /// * `"tool_use"`: the model invoked one or more tools<br/>
-        /// * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.<br/>
-        /// * `"refusal"`: when streaming classifiers intervene to handle potential policy violations<br/>
-        /// * `"model_context_window_exceeded"`: we exceeded the model's context window<br/>
-        /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+        /// The reason the response stopped.<br/>
+        /// Possible values:<br/>
+        /// * `"end_turn"`: The model reached a natural stopping point.<br/>
+        /// * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.<br/>
+        /// * `"stop_sequence"`: The model generated one of your `stop_sequences`.<br/>
+        /// * `"tool_use"`: The model called one or more tools.<br/>
+        /// * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.<br/>
+        /// * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.<br/>
+        /// * `"model_context_window_exceeded"`: The model reached its context window limit.<br/>
+        /// * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.<br/>
+        /// This value is null only in the `message_start` event of a streaming response.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stop_reason")]
         public global::Anthropic.BetaStopReason? StopReason { get; set; }
@@ -98,7 +105,7 @@ namespace Anthropic
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stop_details")]
-        public global::Anthropic.BetaRefusalStopDetails? StopDetails { get; set; }
+        public global::Anthropic.BetaStopDetails? StopDetails { get; set; }
 
         /// <summary>
         /// Billing and rate-limit usage.<br/>
@@ -203,17 +210,21 @@ namespace Anthropic
         /// For example, `output_tokens` will be non-zero, even for an empty string response from Claude.<br/>
         /// Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
         /// </param>
+        /// <param name="incompleteContent">
+        /// The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+        /// </param>
         /// <param name="stopReason">
-        /// The reason that we stopped.<br/>
-        /// This may be one the following values:<br/>
-        /// * `"end_turn"`: the model reached a natural stopping point<br/>
-        /// * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum<br/>
-        /// * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated<br/>
-        /// * `"tool_use"`: the model invoked one or more tools<br/>
-        /// * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.<br/>
-        /// * `"refusal"`: when streaming classifiers intervene to handle potential policy violations<br/>
-        /// * `"model_context_window_exceeded"`: we exceeded the model's context window<br/>
-        /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+        /// The reason the response stopped.<br/>
+        /// Possible values:<br/>
+        /// * `"end_turn"`: The model reached a natural stopping point.<br/>
+        /// * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.<br/>
+        /// * `"stop_sequence"`: The model generated one of your `stop_sequences`.<br/>
+        /// * `"tool_use"`: The model called one or more tools.<br/>
+        /// * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.<br/>
+        /// * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.<br/>
+        /// * `"model_context_window_exceeded"`: The model reached its context window limit.<br/>
+        /// * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.<br/>
+        /// This value is null only in the `message_start` event of a streaming response.
         /// </param>
         /// <param name="stopSequence">
         /// Which custom stop sequence was generated, if any.<br/>
@@ -279,9 +290,10 @@ namespace Anthropic
             global::System.Collections.Generic.IList<global::Anthropic.BetaContentBlock> content,
             global::Anthropic.Model model,
             global::Anthropic.BetaUsage usage,
+            global::System.Collections.Generic.IList<global::Anthropic.BetaIncompleteContentBlock>? incompleteContent,
             global::Anthropic.BetaStopReason? stopReason,
             string? stopSequence,
-            global::Anthropic.BetaRefusalStopDetails? stopDetails,
+            global::Anthropic.BetaStopDetails? stopDetails,
             global::System.Collections.Generic.IList<global::Anthropic.BetaInputTransformation>? inputTransformations,
             global::Anthropic.BetaDiagnostics? diagnostics,
             global::Anthropic.BetaResponseContextManagement? contextManagement,
@@ -293,6 +305,7 @@ namespace Anthropic
             this.Type = type;
             this.Role = role;
             this.Content = content ?? throw new global::System.ArgumentNullException(nameof(content));
+            this.IncompleteContent = incompleteContent;
             this.Model = model;
             this.StopReason = stopReason;
             this.StopSequence = stopSequence;

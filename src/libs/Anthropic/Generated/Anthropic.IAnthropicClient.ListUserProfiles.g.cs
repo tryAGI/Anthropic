@@ -5,12 +5,11 @@ namespace Anthropic
     public partial interface IAnthropicClient
     {
         /// <summary>
-        /// List User Profiles
+        /// List User Profiles<br/>
+        /// List the user profiles in your organization, newest first by default.<br/>
+        /// See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/user-profiles) for how to set up and manage profiles.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
         /// <param name="order">
@@ -35,12 +34,11 @@ namespace Anthropic
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// List User Profiles
+        /// List User Profiles<br/>
+        /// List the user profiles in your organization, newest first by default.<br/>
+        /// See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/user-profiles) for how to set up and manage profiles.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
         /// <param name="order">
@@ -68,10 +66,7 @@ namespace Anthropic
         /// <summary>
         /// Wraps ListUserProfilesAsync as an IAsyncEnumerable&lt;global::Anthropic.UserProfile&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="limit"></param>
         /// <param name="order">
         /// The direction that a list of user profiles is sorted in.

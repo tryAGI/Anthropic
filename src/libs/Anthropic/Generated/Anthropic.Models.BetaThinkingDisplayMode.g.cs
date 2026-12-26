@@ -19,6 +19,10 @@ namespace Anthropic
         /// <summary>
         ///
         /// </summary>
+        Titles,
+        /// <summary>
+        ///
+        /// </summary>
         Updates,
     }
 
@@ -36,6 +40,7 @@ namespace Anthropic
             {
                 BetaThinkingDisplayMode.Omitted => "omitted",
                 BetaThinkingDisplayMode.Summarized => "summarized",
+                BetaThinkingDisplayMode.Titles => "titles",
                 BetaThinkingDisplayMode.Updates => "updates",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -49,6 +54,7 @@ namespace Anthropic
             {
                 "omitted" => BetaThinkingDisplayMode.Omitted,
                 "summarized" => BetaThinkingDisplayMode.Summarized,
+                "titles" => BetaThinkingDisplayMode.Titles,
                 "updates" => BetaThinkingDisplayMode.Updates,
                 _ => null,
             };

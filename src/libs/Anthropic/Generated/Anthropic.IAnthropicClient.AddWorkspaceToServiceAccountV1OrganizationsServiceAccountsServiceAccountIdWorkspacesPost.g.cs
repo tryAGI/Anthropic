@@ -15,13 +15,8 @@ namespace Anthropic
         /// workspaces return 400. Archived service accounts cannot be added and are<br/>
         /// rejected.
         /// </summary>
-        /// <param name="serviceAccountId">
-        /// ID of the service account.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -44,13 +39,8 @@ namespace Anthropic
         /// workspaces return 400. Archived service accounts cannot be added and are<br/>
         /// rejected.
         /// </summary>
-        /// <param name="serviceAccountId">
-        /// ID of the service account.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -73,13 +63,8 @@ namespace Anthropic
         /// workspaces return 400. Archived service accounts cannot be added and are<br/>
         /// rejected.
         /// </summary>
-        /// <param name="serviceAccountId">
-        /// ID of the service account.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="workspaceId">
         /// Tagged workspace ID to add the service account to.
         /// </param>

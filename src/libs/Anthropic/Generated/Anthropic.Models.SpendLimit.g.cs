@@ -15,6 +15,12 @@ namespace Anthropic
         public string? Amount { get; set; }
 
         /// <summary>
+        /// Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("auto_raise")]
+        public global::Anthropic.SpendLimitAutoRaise? AutoRaise { get; set; }
+
+        /// <summary>
         /// RFC 3339 datetime at which the spend limit was created.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
@@ -54,9 +60,9 @@ namespace Anthropic
         /// What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("scope")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.Scope6JsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.Scope2JsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.Scope6 Scope { get; set; }
+        public required global::Anthropic.Scope2 Scope { get; set; }
 
         /// <summary>
         /// Object type. Always `spend_limit`.<br/>
@@ -106,6 +112,9 @@ namespace Anthropic
         /// <param name="amount">
         /// Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
         /// </param>
+        /// <param name="autoRaise">
+        /// Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+        /// </param>
         /// <param name="type">
         /// Object type. Always `spend_limit`.<br/>
         /// Default Value: spend_limit
@@ -119,12 +128,14 @@ namespace Anthropic
             string id,
             bool isEnabled,
             global::Anthropic.SpendLimitPeriod period,
-            global::Anthropic.Scope6 scope,
+            global::Anthropic.Scope2 scope,
             global::System.DateTime updatedAt,
             string? amount,
+            global::Anthropic.SpendLimitAutoRaise? autoRaise,
             string type = "spend_limit")
         {
             this.Amount = amount;
+            this.AutoRaise = autoRaise;
             this.CreatedAt = createdAt;
             this.Currency = currency ?? throw new global::System.ArgumentNullException(nameof(currency));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

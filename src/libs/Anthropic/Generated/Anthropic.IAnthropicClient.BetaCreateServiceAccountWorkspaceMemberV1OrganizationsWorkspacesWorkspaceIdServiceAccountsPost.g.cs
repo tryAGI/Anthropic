@@ -17,16 +17,9 @@ namespace Anthropic
         /// value supplied here. Archived workspaces return 400. Archived service<br/>
         /// accounts cannot be added and are rejected.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -52,16 +45,9 @@ namespace Anthropic
         /// value supplied here. Archived workspaces return 400. Archived service<br/>
         /// accounts cannot be added and are rejected.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -87,16 +73,9 @@ namespace Anthropic
         /// value supplied here. Archived workspaces return 400. Archived service<br/>
         /// accounts cannot be added and are rejected.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="serviceAccountId">
         /// Tagged service account ID to add.
         /// </param>

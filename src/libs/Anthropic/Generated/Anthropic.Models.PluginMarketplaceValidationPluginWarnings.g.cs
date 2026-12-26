@@ -1,0 +1,59 @@
+
+#nullable enable
+
+namespace Anthropic
+{
+    /// <summary>
+    ///
+    /// </summary>
+    public sealed partial class PluginMarketplaceValidationPluginWarnings
+    {
+        /// <summary>
+        /// The plugin's name, as its entry in marketplace.json declares it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Name { get; set; }
+
+        /// <summary>
+        /// The plugin's warnings.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::System.Collections.Generic.IList<global::Anthropic.PluginMarketplaceValidationPluginWarning> Warnings { get; set; }
+
+        /// <summary>
+        /// Additional properties that are not explicitly defined in the schema
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PluginMarketplaceValidationPluginWarnings" /> class.
+        /// </summary>
+        /// <param name="name">
+        /// The plugin's name, as its entry in marketplace.json declares it.
+        /// </param>
+        /// <param name="warnings">
+        /// The plugin's warnings.
+        /// </param>
+#if NET7_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+#endif
+        public PluginMarketplaceValidationPluginWarnings(
+            string name,
+            global::System.Collections.Generic.IList<global::Anthropic.PluginMarketplaceValidationPluginWarning> warnings)
+        {
+            this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
+            this.Warnings = warnings ?? throw new global::System.ArgumentNullException(nameof(warnings));
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PluginMarketplaceValidationPluginWarnings" /> class.
+        /// </summary>
+        public PluginMarketplaceValidationPluginWarnings()
+        {
+        }
+
+    }
+}

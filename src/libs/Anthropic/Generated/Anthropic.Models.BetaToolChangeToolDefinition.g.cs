@@ -6,7 +6,7 @@ namespace Anthropic
     /// <summary>
     /// A tool defined by value: `definition` is a `tools` entry (any kind<br/>
     /// `tools` accepts, an MCP toolset included). An `mcp_toolset` given here<br/>
-    /// also requires the `mcp-client-2026-09-15` beta.
+    /// also requires `mcp-client-2026-09-15` or a later MCP beta.
     /// </summary>
     public sealed partial class BetaToolChangeToolDefinition
     {

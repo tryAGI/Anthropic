@@ -1,11 +1,13 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
 {
     /// <summary>
     /// Confirmation of resource deletion.<br/>
-    /// Example: {"type":"session_resource_deleted","id":"sesrsc_011CZkZBJq5dWxk9fVLNcPht"}
+    /// Example: {"type":"session_resource_deleted","session_resource_id":"sesrsc_011CZkZBJq5dWxk9fVLNcPht","id":"sesrsc_011CZkZBJq5dWxk9fVLNcPht"}
     /// </summary>
     public sealed partial class BetaManagedAgentsDeleteSessionResource
     {
@@ -15,6 +17,13 @@ namespace Anthropic
         /// <default>"session_resource_deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; } = "session_resource_deleted";
+
+        /// <summary>
+        /// ID of the deleted session resource.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("session_resource_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string SessionResourceId { get; set; }
 
         /// <summary>
         ///
@@ -32,16 +41,21 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaManagedAgentsDeleteSessionResource" /> class.
         /// </summary>
+        /// <param name="sessionResourceId">
+        /// ID of the deleted session resource.
+        /// </param>
         /// <param name="id"></param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaManagedAgentsDeleteSessionResource(
+            string sessionResourceId,
             string id,
             string type = "session_resource_deleted")
         {
             this.Type = type;
+            this.SessionResourceId = sessionResourceId ?? throw new global::System.ArgumentNullException(nameof(sessionResourceId));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
         }
 
@@ -50,18 +64,6 @@ namespace Anthropic
         /// </summary>
         public BetaManagedAgentsDeleteSessionResource()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaManagedAgentsDeleteSessionResource"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaManagedAgentsDeleteSessionResource FromId(string id)
-        {
-            return new BetaManagedAgentsDeleteSessionResource
-            {
-                Id = id,
-            };
         }
 
     }

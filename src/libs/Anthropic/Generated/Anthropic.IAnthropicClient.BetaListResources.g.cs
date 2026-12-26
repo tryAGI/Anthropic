@@ -7,13 +7,8 @@ namespace Anthropic
         /// <summary>
         /// List Session Resources
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="sessionId"></param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
@@ -33,13 +28,8 @@ namespace Anthropic
         /// <summary>
         /// List Session Resources
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="sessionId"></param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
@@ -60,13 +50,8 @@ namespace Anthropic
         /// <summary>
         /// Wraps BetaListResourcesAsync as an IAsyncEnumerable&lt;global::Anthropic.BetaManagedAgentsSessionResource&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="sessionId"></param>
         /// <param name="limit"></param>
         /// <param name="anthropicWorkspaceId"></param>

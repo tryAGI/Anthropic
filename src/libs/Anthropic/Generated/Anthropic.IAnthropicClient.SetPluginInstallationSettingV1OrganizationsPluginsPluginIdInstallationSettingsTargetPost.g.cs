@@ -1,0 +1,102 @@
+#nullable enable
+
+namespace Anthropic
+{
+    public partial interface IAnthropicClient
+    {
+        /// <summary>
+        /// Set Plugin Installation Setting<br/>
+        /// Set or change an organization-owned Plugin's installation setting for the whole<br/>
+        /// organization or for one RBAC Group.<br/>
+        /// Writing the value a target already holds of its own changes nothing.<br/>
+        /// A member-owned Plugin has shares instead of installation settings, so this path<br/>
+        /// returns 404 for one.<br/>
+        /// Send a Plugin's installation-setting writes one at a time. If several writes for the<br/>
+        /// same Plugin arrive at the same time, the server handles them one after another and<br/>
+        /// can answer some of them with `503` instead of applying them. That `503` carries<br/>
+        /// `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then<br/>
+        /// send it again.<br/>
+        /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="pluginId"></param>
+        /// <param name="target"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="request"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::Anthropic.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.PluginInstallationSetting> SetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostAsync(
+            string pluginId,
+            string target,
+
+            global::Anthropic.SetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequest request,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set Plugin Installation Setting<br/>
+        /// Set or change an organization-owned Plugin's installation setting for the whole<br/>
+        /// organization or for one RBAC Group.<br/>
+        /// Writing the value a target already holds of its own changes nothing.<br/>
+        /// A member-owned Plugin has shares instead of installation settings, so this path<br/>
+        /// returns 404 for one.<br/>
+        /// Send a Plugin's installation-setting writes one at a time. If several writes for the<br/>
+        /// same Plugin arrive at the same time, the server handles them one after another and<br/>
+        /// can answer some of them with `503` instead of applying them. That `503` carries<br/>
+        /// `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then<br/>
+        /// send it again.<br/>
+        /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="pluginId"></param>
+        /// <param name="target"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="request"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::Anthropic.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.AutoSDKHttpResponse<global::Anthropic.PluginInstallationSetting>> SetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostAsResponseAsync(
+            string pluginId,
+            string target,
+
+            global::Anthropic.SetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequest request,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set Plugin Installation Setting<br/>
+        /// Set or change an organization-owned Plugin's installation setting for the whole<br/>
+        /// organization or for one RBAC Group.<br/>
+        /// Writing the value a target already holds of its own changes nothing.<br/>
+        /// A member-owned Plugin has shares instead of installation settings, so this path<br/>
+        /// returns 404 for one.<br/>
+        /// Send a Plugin's installation-setting writes one at a time. If several writes for the<br/>
+        /// same Plugin arrive at the same time, the server handles them one after another and<br/>
+        /// can answer some of them with `503` instead of applying them. That `503` carries<br/>
+        /// `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then<br/>
+        /// send it again.<br/>
+        /// **Accepted credentials:** an Admin API key with the `write:plugins` scope.<br/>
+        /// **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.<br/>
+        /// The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+        /// </summary>
+        /// <param name="pluginId"></param>
+        /// <param name="target"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="installationPreference">
+        /// The installation setting the target is to hold for this Plugin: one of `required`, `auto_install`, `available`, `not_available`.
+        /// </param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::System.InvalidOperationException"></exception>
+        global::System.Threading.Tasks.Task<global::Anthropic.PluginInstallationSetting> SetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostAsync(
+            string pluginId,
+            string target,
+            global::Anthropic.PluginInstallationPreference installationPreference,
+            string? anthropicVersion = default,
+            global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+    }
+}

@@ -127,6 +127,41 @@ namespace Anthropic.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Anthropic.BetaManagedAgentsRepositoryCloneError)}");
                 repositoryCloneError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::Anthropic.BetaManagedAgentsMediaDownloadFailedError? mediaDownloadFailedError = default;
+            if (discriminator?.Type == global::Anthropic.BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaDownloadFailedError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsMediaDownloadFailedError> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError)}");
+                mediaDownloadFailedError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::Anthropic.BetaManagedAgentsMediaProcessingFailedError? mediaProcessingFailedError = default;
+            if (discriminator?.Type == global::Anthropic.BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaProcessingFailedError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsMediaProcessingFailedError> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError)}");
+                mediaProcessingFailedError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError? imageDimensionsTooLargeError = default;
+            if (discriminator?.Type == global::Anthropic.BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.ImageDimensionsTooLargeError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError)}");
+                imageDimensionsTooLargeError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::Anthropic.BetaManagedAgentsFileNotFoundError? fileNotFoundError = default;
+            if (discriminator?.Type == global::Anthropic.BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.FileNotFoundError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsFileNotFoundError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsFileNotFoundError> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Anthropic.BetaManagedAgentsFileNotFoundError)}");
+                fileNotFoundError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::Anthropic.BetaManagedAgentsMediaRejectedError? mediaRejectedError = default;
+            if (discriminator?.Type == global::Anthropic.BetaManagedAgentsSessionErrorEventErrorDiscriminatorType.MediaRejectedError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsMediaRejectedError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsMediaRejectedError> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Anthropic.BetaManagedAgentsMediaRejectedError)}");
+                mediaRejectedError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::Anthropic.BetaManagedAgentsSessionErrorEventError(
                 discriminator?.Type,
@@ -158,7 +193,17 @@ namespace Anthropic.JsonConverters
 
                 repositoryCheckoutError,
 
-                repositoryCloneError
+                repositoryCloneError,
+
+                mediaDownloadFailedError,
+
+                mediaProcessingFailedError,
+
+                imageDimensionsTooLargeError,
+
+                fileNotFoundError,
+
+                mediaRejectedError
                 );
 
             return __value;
@@ -263,6 +308,36 @@ namespace Anthropic.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsRepositoryCloneError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsRepositoryCloneError?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaManagedAgentsRepositoryCloneError).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickRepositoryCloneError(), typeInfo);
+            }
+            else if (value.IsMediaDownloadFailedError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsMediaDownloadFailedError?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMediaDownloadFailedError(), typeInfo);
+            }
+            else if (value.IsMediaProcessingFailedError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsMediaProcessingFailedError?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMediaProcessingFailedError(), typeInfo);
+            }
+            else if (value.IsImageDimensionsTooLargeError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickImageDimensionsTooLargeError(), typeInfo);
+            }
+            else if (value.IsFileNotFoundError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsFileNotFoundError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsFileNotFoundError?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaManagedAgentsFileNotFoundError).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickFileNotFoundError(), typeInfo);
+            }
+            else if (value.IsMediaRejectedError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaManagedAgentsMediaRejectedError), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaManagedAgentsMediaRejectedError?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaManagedAgentsMediaRejectedError).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMediaRejectedError(), typeInfo);
             }
         }
     }

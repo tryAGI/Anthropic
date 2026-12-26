@@ -8,13 +8,8 @@ namespace Anthropic
         /// Detach Bundle<br/>
         /// Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach returns 404.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="bundleId"></param>
         /// <param name="targetId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -31,13 +26,8 @@ namespace Anthropic
         /// Detach Bundle<br/>
         /// Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach returns 404.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="bundleId"></param>
         /// <param name="targetId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

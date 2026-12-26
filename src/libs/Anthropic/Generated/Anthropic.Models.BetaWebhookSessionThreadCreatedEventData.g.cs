@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -16,11 +18,18 @@ namespace Anthropic
         public string Type { get; set; } = "session.thread_created";
 
         /// <summary>
-        /// ID of the session that triggered the event.
+        /// ID of the resource named by the prefix of `type`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the session that triggered the event.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("session_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string SessionId { get; set; }
 
         /// <summary>
         ///
@@ -53,6 +62,9 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaWebhookSessionThreadCreatedEventData" /> class.
         /// </summary>
         /// <param name="id">
+        /// ID of the resource named by the prefix of `type`.
+        /// </param>
+        /// <param name="sessionId">
         /// ID of the session that triggered the event.
         /// </param>
         /// <param name="organizationId"></param>
@@ -66,6 +78,7 @@ namespace Anthropic
 #endif
         public BetaWebhookSessionThreadCreatedEventData(
             string id,
+            string sessionId,
             string organizationId,
             string workspaceId,
             string sessionThreadId,
@@ -73,6 +86,7 @@ namespace Anthropic
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));
             this.OrganizationId = organizationId ?? throw new global::System.ArgumentNullException(nameof(organizationId));
             this.WorkspaceId = workspaceId ?? throw new global::System.ArgumentNullException(nameof(workspaceId));
             this.SessionThreadId = sessionThreadId ?? throw new global::System.ArgumentNullException(nameof(sessionThreadId));

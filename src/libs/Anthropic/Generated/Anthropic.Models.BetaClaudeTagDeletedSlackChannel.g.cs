@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -16,6 +18,13 @@ namespace Anthropic
         public string Type { get; set; } = "slack_channel_deleted";
 
         /// <summary>
+        /// The removed channel's identifier, starting with `slch_`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("slack_channel_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string SlackChannelId { get; set; }
+
+        /// <summary>
         /// The removed channel's identifier.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -31,6 +40,9 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaClaudeTagDeletedSlackChannel" /> class.
         /// </summary>
+        /// <param name="slackChannelId">
+        /// The removed channel's identifier, starting with `slch_`.
+        /// </param>
         /// <param name="id">
         /// The removed channel's identifier.
         /// </param>
@@ -39,10 +51,12 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaClaudeTagDeletedSlackChannel(
+            string slackChannelId,
             string id,
             string type = "slack_channel_deleted")
         {
             this.Type = type;
+            this.SlackChannelId = slackChannelId ?? throw new global::System.ArgumentNullException(nameof(slackChannelId));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
         }
 
@@ -51,18 +65,6 @@ namespace Anthropic
         /// </summary>
         public BetaClaudeTagDeletedSlackChannel()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaClaudeTagDeletedSlackChannel"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaClaudeTagDeletedSlackChannel FromId(string id)
-        {
-            return new BetaClaudeTagDeletedSlackChannel
-            {
-                Id = id,
-            };
         }
 
     }

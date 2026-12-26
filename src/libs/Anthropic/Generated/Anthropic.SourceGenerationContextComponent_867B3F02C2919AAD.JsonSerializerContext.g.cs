@@ -31,7 +31,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.AllConnectorsPermissionResource))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0000.Create_AllConnectorsPermissionResource(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0001.Create_AllConnectorsPermissionResource(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);
