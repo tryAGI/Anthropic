@@ -9,20 +9,14 @@ namespace Anthropic
         /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](/docs/en/manage-claude/wif-admin-api).<br/>
         /// Create a service account.<br/>
         /// A service account is a named workload identity that federation rules<br/>
-        /// target. `organization_role` is `developer` (default) or `admin`; a rule<br/>
-        /// may only be created or retargeted to grant `org:admin` scope when the<br/>
-        /// target's `organization_role` is `admin`. Creating an `admin`-role service<br/>
-        /// account requires an interactive credential (a user OAuth token or a<br/>
-        /// Console session) — a workload may only create `developer`-role service<br/>
-        /// accounts.
+        /// target. `organization_role` is `developer` (default) or `admin`. A token<br/>
+        /// with `org:admin` scope can do only what the service account's roles allow.<br/>
+        /// Creating an `admin`-role service account requires an interactive<br/>
+        /// credential (a user OAuth token or a Console session) — a workload may only<br/>
+        /// create `developer`-role service accounts.
         /// </summary>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -39,20 +33,14 @@ namespace Anthropic
         /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](/docs/en/manage-claude/wif-admin-api).<br/>
         /// Create a service account.<br/>
         /// A service account is a named workload identity that federation rules<br/>
-        /// target. `organization_role` is `developer` (default) or `admin`; a rule<br/>
-        /// may only be created or retargeted to grant `org:admin` scope when the<br/>
-        /// target's `organization_role` is `admin`. Creating an `admin`-role service<br/>
-        /// account requires an interactive credential (a user OAuth token or a<br/>
-        /// Console session) — a workload may only create `developer`-role service<br/>
-        /// accounts.
+        /// target. `organization_role` is `developer` (default) or `admin`. A token<br/>
+        /// with `org:admin` scope can do only what the service account's roles allow.<br/>
+        /// Creating an `admin`-role service account requires an interactive<br/>
+        /// credential (a user OAuth token or a Console session) — a workload may only<br/>
+        /// create `developer`-role service accounts.
         /// </summary>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -69,20 +57,14 @@ namespace Anthropic
         /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](/docs/en/manage-claude/wif-admin-api).<br/>
         /// Create a service account.<br/>
         /// A service account is a named workload identity that federation rules<br/>
-        /// target. `organization_role` is `developer` (default) or `admin`; a rule<br/>
-        /// may only be created or retargeted to grant `org:admin` scope when the<br/>
-        /// target's `organization_role` is `admin`. Creating an `admin`-role service<br/>
-        /// account requires an interactive credential (a user OAuth token or a<br/>
-        /// Console session) — a workload may only create `developer`-role service<br/>
-        /// accounts.
+        /// target. `organization_role` is `developer` (default) or `admin`. A token<br/>
+        /// with `org:admin` scope can do only what the service account's roles allow.<br/>
+        /// Creating an `admin`-role service account requires an interactive<br/>
+        /// credential (a user OAuth token or a Console session) — a workload may only<br/>
+        /// create `developer`-role service accounts.
         /// </summary>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="description">
         /// Optional free-text description.
         /// </param>

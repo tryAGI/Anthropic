@@ -13,16 +13,9 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference`; other scopes require a<br/>
         /// Console session.
         /// </summary>
-        /// <param name="federationRuleId">
-        /// ID of the federation rule.
-        /// </param>
-        /// <param name="workspaceId">
-        /// ID of the workspace to disable for.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationRuleId"></param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -41,16 +34,9 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference`; other scopes require a<br/>
         /// Console session.
         /// </summary>
-        /// <param name="federationRuleId">
-        /// ID of the federation rule.
-        /// </param>
-        /// <param name="workspaceId">
-        /// ID of the workspace to disable for.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationRuleId"></param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>

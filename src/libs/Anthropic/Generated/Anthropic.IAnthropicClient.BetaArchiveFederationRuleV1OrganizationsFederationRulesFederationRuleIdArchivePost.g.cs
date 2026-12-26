@@ -16,16 +16,9 @@ namespace Anthropic
         /// whose `oauth_scope` is `workspace:developer` or `workspace:inference`;<br/>
         /// other scopes require a Console session.
         /// </summary>
-        /// <param name="federationRuleId">
-        /// ID of the federation rule to archive.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationRuleId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -47,16 +40,9 @@ namespace Anthropic
         /// whose `oauth_scope` is `workspace:developer` or `workspace:inference`;<br/>
         /// other scopes require a Console session.
         /// </summary>
-        /// <param name="federationRuleId">
-        /// ID of the federation rule to archive.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationRuleId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>

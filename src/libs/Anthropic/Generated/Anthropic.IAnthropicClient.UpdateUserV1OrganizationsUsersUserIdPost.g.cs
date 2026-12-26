@@ -8,13 +8,8 @@ namespace Anthropic
         /// Update User<br/>
         /// Update a member's organization role.
         /// </summary>
-        /// <param name="userId">
-        /// ID of the User.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="userId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -30,13 +25,8 @@ namespace Anthropic
         /// Update User<br/>
         /// Update a member's organization role.
         /// </summary>
-        /// <param name="userId">
-        /// ID of the User.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="userId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -52,13 +42,8 @@ namespace Anthropic
         /// Update User<br/>
         /// Update a member's organization role.
         /// </summary>
-        /// <param name="userId">
-        /// ID of the User.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="userId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="role">
         /// New role for the User.<br/>
         /// The accepted values depend on the organization type. Console and API organizations accept `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise organizations accept `user` and `managed`; changing a User's role to `managed` requires the `write:rbac_groups` scope in addition to `write:members`.

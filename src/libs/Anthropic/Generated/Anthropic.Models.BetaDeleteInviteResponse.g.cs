@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -14,6 +16,13 @@ namespace Anthropic
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the Invite.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("invite_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string InviteId { get; set; }
 
         /// <summary>
         /// Deleted object type.<br/>
@@ -36,6 +45,9 @@ namespace Anthropic
         /// <param name="id">
         /// ID of the Invite.
         /// </param>
+        /// <param name="inviteId">
+        /// ID of the Invite.
+        /// </param>
         /// <param name="type">
         /// Deleted object type.<br/>
         /// For Invites, this is always `"invite_deleted"`.<br/>
@@ -46,9 +58,11 @@ namespace Anthropic
 #endif
         public BetaDeleteInviteResponse(
             string id,
+            string inviteId,
             string type = "invite_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.InviteId = inviteId ?? throw new global::System.ArgumentNullException(nameof(inviteId));
             this.Type = type;
         }
 
@@ -57,18 +71,6 @@ namespace Anthropic
         /// </summary>
         public BetaDeleteInviteResponse()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaDeleteInviteResponse"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaDeleteInviteResponse FromId(string id)
-        {
-            return new BetaDeleteInviteResponse
-            {
-                Id = id,
-            };
         }
 
     }

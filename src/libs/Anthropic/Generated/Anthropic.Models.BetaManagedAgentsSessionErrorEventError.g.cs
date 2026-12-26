@@ -311,7 +311,7 @@ namespace Anthropic
             : throw new global::System.InvalidOperationException($"Expected union variant 'CredentialHostUnreachableError' but the value was {ToString()}.");
 
         /// <summary>
-        /// The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.<br/>
+        /// The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.<br/>
         /// Example: {"type":"tool_use_limit_reached_error","message":"This turn stopped because the agent loop reached its limit of 500 tool-use rounds since the turn started or last resumed. A round is one model response that calls tools, plus running those tools. Nothing failed. Send the session a new message to continue; nothing from the stopped turn is discarded.","retry_status":{"type":"exhausted"}}
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -349,7 +349,7 @@ namespace Anthropic
             : throw new global::System.InvalidOperationException($"Expected union variant 'ToolUseLimitReachedError' but the value was {ToString()}.");
 
         /// <summary>
-        /// The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.<br/>
+        /// The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.<br/>
         /// Example: {"type":"compaction_limit_reached_error","message":"This turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call. Nothing failed. This can happen when content sent with every request, such as a large system prompt, leaves too little room for the conversation. Send the session a new message to continue; nothing from the stopped turn is discarded.","retry_status":{"type":"exhausted"}}
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -575,6 +575,196 @@ namespace Anthropic
         public global::Anthropic.BetaManagedAgentsRepositoryCloneError PickRepositoryCloneError() => RepositoryCloneError is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'RepositoryCloneError' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The agent went on without an image or document, because its URL could not be downloaded.<br/>
+        /// Example: {"type":"media_download_failed_error","message":"The agent went on without an image or document that could not be downloaded.","retry_status":{"type":"retrying"},"event_id":"sevt_011CZkZXy8kGbPEW7fRoP1vU","content_index":1}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Anthropic.BetaManagedAgentsMediaDownloadFailedError? MediaDownloadFailedError { get; init; }
+#else
+        public global::Anthropic.BetaManagedAgentsMediaDownloadFailedError? MediaDownloadFailedError { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MediaDownloadFailedError))]
+#endif
+        public bool IsMediaDownloadFailedError => MediaDownloadFailedError != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickMediaDownloadFailedError(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Anthropic.BetaManagedAgentsMediaDownloadFailedError? value)
+        {
+            value = MediaDownloadFailedError;
+            return IsMediaDownloadFailedError;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Anthropic.BetaManagedAgentsMediaDownloadFailedError PickMediaDownloadFailedError() => MediaDownloadFailedError is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'MediaDownloadFailedError' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The agent went on without an image or document, because its content could not be read.<br/>
+        /// Example: {"type":"media_processing_failed_error","message":"The agent went on without an image or document that could not be read.","retry_status":{"type":"retrying"},"event_id":"sevt_011CZkZXy8kGbPEW7fRoP1vU","content_index":1}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Anthropic.BetaManagedAgentsMediaProcessingFailedError? MediaProcessingFailedError { get; init; }
+#else
+        public global::Anthropic.BetaManagedAgentsMediaProcessingFailedError? MediaProcessingFailedError { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MediaProcessingFailedError))]
+#endif
+        public bool IsMediaProcessingFailedError => MediaProcessingFailedError != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickMediaProcessingFailedError(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Anthropic.BetaManagedAgentsMediaProcessingFailedError? value)
+        {
+            value = MediaProcessingFailedError;
+            return IsMediaProcessingFailedError;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Anthropic.BetaManagedAgentsMediaProcessingFailedError PickMediaProcessingFailedError() => MediaProcessingFailedError is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'MediaProcessingFailedError' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images.<br/>
+        /// Example: {"type":"image_dimensions_too_large_error","message":"The agent went on without an image that is over the limit on its width or height.","retry_status":{"type":"retrying"},"event_id":"sevt_011CZkZXy8kGbPEW7fRoP1vU","content_index":1}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError? ImageDimensionsTooLargeError { get; init; }
+#else
+        public global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError? ImageDimensionsTooLargeError { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ImageDimensionsTooLargeError))]
+#endif
+        public bool IsImageDimensionsTooLargeError => ImageDimensionsTooLargeError != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickImageDimensionsTooLargeError(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError? value)
+        {
+            value = ImageDimensionsTooLargeError;
+            return IsImageDimensionsTooLargeError;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError PickImageDimensionsTooLargeError() => ImageDimensionsTooLargeError is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ImageDimensionsTooLargeError' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The agent went on without an image or document, because its File no longer exists or the session cannot access it.<br/>
+        /// Example: {"type":"file_not_found_error","message":"The agent went on without an image or document whose File no longer exists or cannot be accessed.","retry_status":{"type":"retrying"},"event_id":"sevt_011CZkZXy8kGbPEW7fRoP1vU","content_index":1}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Anthropic.BetaManagedAgentsFileNotFoundError? FileNotFoundError { get; init; }
+#else
+        public global::Anthropic.BetaManagedAgentsFileNotFoundError? FileNotFoundError { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(FileNotFoundError))]
+#endif
+        public bool IsFileNotFoundError => FileNotFoundError != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickFileNotFoundError(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Anthropic.BetaManagedAgentsFileNotFoundError? value)
+        {
+            value = FileNotFoundError;
+            return IsFileNotFoundError;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Anthropic.BetaManagedAgentsFileNotFoundError PickFileNotFoundError() => FileNotFoundError is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'FileNotFoundError' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.<br/>
+        /// Example: {"type":"media_rejected_error","message":"The agent went on without an image or document after a model request was rejected. The image or document may be fine.","retry_status":{"type":"retrying"},"event_id":"sevt_011CZkZXy8kGbPEW7fRoP1vU","content_index":1}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Anthropic.BetaManagedAgentsMediaRejectedError? MediaRejectedError { get; init; }
+#else
+        public global::Anthropic.BetaManagedAgentsMediaRejectedError? MediaRejectedError { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MediaRejectedError))]
+#endif
+        public bool IsMediaRejectedError => MediaRejectedError != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickMediaRejectedError(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Anthropic.BetaManagedAgentsMediaRejectedError? value)
+        {
+            value = MediaRejectedError;
+            return IsMediaRejectedError;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Anthropic.BetaManagedAgentsMediaRejectedError PickMediaRejectedError() => MediaRejectedError is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'MediaRejectedError' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -923,6 +1113,121 @@ namespace Anthropic
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError value) => new BetaManagedAgentsSessionErrorEventError((global::Anthropic.BetaManagedAgentsMediaDownloadFailedError?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Anthropic.BetaManagedAgentsMediaDownloadFailedError?(BetaManagedAgentsSessionErrorEventError @this) => @this.MediaDownloadFailedError;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError? value)
+        {
+            MediaDownloadFailedError = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaManagedAgentsSessionErrorEventError FromMediaDownloadFailedError(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError? value) => new BetaManagedAgentsSessionErrorEventError(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError value) => new BetaManagedAgentsSessionErrorEventError((global::Anthropic.BetaManagedAgentsMediaProcessingFailedError?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Anthropic.BetaManagedAgentsMediaProcessingFailedError?(BetaManagedAgentsSessionErrorEventError @this) => @this.MediaProcessingFailedError;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError? value)
+        {
+            MediaProcessingFailedError = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaManagedAgentsSessionErrorEventError FromMediaProcessingFailedError(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError? value) => new BetaManagedAgentsSessionErrorEventError(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError value) => new BetaManagedAgentsSessionErrorEventError((global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError?(BetaManagedAgentsSessionErrorEventError @this) => @this.ImageDimensionsTooLargeError;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError? value)
+        {
+            ImageDimensionsTooLargeError = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaManagedAgentsSessionErrorEventError FromImageDimensionsTooLargeError(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError? value) => new BetaManagedAgentsSessionErrorEventError(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsFileNotFoundError value) => new BetaManagedAgentsSessionErrorEventError((global::Anthropic.BetaManagedAgentsFileNotFoundError?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Anthropic.BetaManagedAgentsFileNotFoundError?(BetaManagedAgentsSessionErrorEventError @this) => @this.FileNotFoundError;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsFileNotFoundError? value)
+        {
+            FileNotFoundError = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaManagedAgentsSessionErrorEventError FromFileNotFoundError(global::Anthropic.BetaManagedAgentsFileNotFoundError? value) => new BetaManagedAgentsSessionErrorEventError(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsMediaRejectedError value) => new BetaManagedAgentsSessionErrorEventError((global::Anthropic.BetaManagedAgentsMediaRejectedError?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Anthropic.BetaManagedAgentsMediaRejectedError?(BetaManagedAgentsSessionErrorEventError @this) => @this.MediaRejectedError;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaManagedAgentsSessionErrorEventError(global::Anthropic.BetaManagedAgentsMediaRejectedError? value)
+        {
+            MediaRejectedError = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaManagedAgentsSessionErrorEventError FromMediaRejectedError(global::Anthropic.BetaManagedAgentsMediaRejectedError? value) => new BetaManagedAgentsSessionErrorEventError(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public BetaManagedAgentsSessionErrorEventError(
             global::Anthropic.BetaManagedAgentsSessionErrorEventErrorDiscriminatorType? type,
             global::Anthropic.BetaManagedAgentsUnknownError? unknownError,
@@ -939,7 +1244,12 @@ namespace Anthropic
             global::Anthropic.BetaManagedAgentsRepositoryForbiddenError? repositoryForbiddenError,
             global::Anthropic.BetaManagedAgentsRepositoryNotFoundError? repositoryNotFoundError,
             global::Anthropic.BetaManagedAgentsRepositoryCheckoutError? repositoryCheckoutError,
-            global::Anthropic.BetaManagedAgentsRepositoryCloneError? repositoryCloneError
+            global::Anthropic.BetaManagedAgentsRepositoryCloneError? repositoryCloneError,
+            global::Anthropic.BetaManagedAgentsMediaDownloadFailedError? mediaDownloadFailedError,
+            global::Anthropic.BetaManagedAgentsMediaProcessingFailedError? mediaProcessingFailedError,
+            global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError? imageDimensionsTooLargeError,
+            global::Anthropic.BetaManagedAgentsFileNotFoundError? fileNotFoundError,
+            global::Anthropic.BetaManagedAgentsMediaRejectedError? mediaRejectedError
             )
         {
             Type = type;
@@ -959,12 +1269,22 @@ namespace Anthropic
             RepositoryNotFoundError = repositoryNotFoundError;
             RepositoryCheckoutError = repositoryCheckoutError;
             RepositoryCloneError = repositoryCloneError;
+            MediaDownloadFailedError = mediaDownloadFailedError;
+            MediaProcessingFailedError = mediaProcessingFailedError;
+            ImageDimensionsTooLargeError = imageDimensionsTooLargeError;
+            FileNotFoundError = fileNotFoundError;
+            MediaRejectedError = mediaRejectedError;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            MediaRejectedError as object ??
+            FileNotFoundError as object ??
+            ImageDimensionsTooLargeError as object ??
+            MediaProcessingFailedError as object ??
+            MediaDownloadFailedError as object ??
             RepositoryCloneError as object ??
             RepositoryCheckoutError as object ??
             RepositoryNotFoundError as object ??
@@ -1000,7 +1320,12 @@ namespace Anthropic
             RepositoryForbiddenError?.ToString() ??
             RepositoryNotFoundError?.ToString() ??
             RepositoryCheckoutError?.ToString() ??
-            RepositoryCloneError?.ToString()
+            RepositoryCloneError?.ToString() ??
+            MediaDownloadFailedError?.ToString() ??
+            MediaProcessingFailedError?.ToString() ??
+            ImageDimensionsTooLargeError?.ToString() ??
+            FileNotFoundError?.ToString() ??
+            MediaRejectedError?.ToString()
             ;
 
         /// <summary>
@@ -1008,7 +1333,7 @@ namespace Anthropic
         /// </summary>
         public bool Validate()
         {
-            return IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && IsRepositoryCheckoutError && !IsRepositoryCloneError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && IsRepositoryCloneError;
+            return IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && IsImageDimensionsTooLargeError && !IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && IsFileNotFoundError && !IsMediaRejectedError || !IsUnknownError && !IsModelOverloadedError && !IsModelRateLimitedError && !IsModelRequestFailedError && !IsMcpConnectionFailedError && !IsMcpAuthenticationFailedError && !IsBillingError && !IsCredentialHostUnreachableError && !IsToolUseLimitReachedError && !IsCompactionLimitReachedError && !IsRepositoryAuthenticationError && !IsRepositoryForbiddenError && !IsRepositoryNotFoundError && !IsRepositoryCheckoutError && !IsRepositoryCloneError && !IsMediaDownloadFailedError && !IsMediaProcessingFailedError && !IsImageDimensionsTooLargeError && !IsFileNotFoundError && IsMediaRejectedError;
         }
 
         /// <summary>
@@ -1030,6 +1355,11 @@ namespace Anthropic
             global::System.Func<global::Anthropic.BetaManagedAgentsRepositoryNotFoundError, TResult>? repositoryNotFoundError = null,
             global::System.Func<global::Anthropic.BetaManagedAgentsRepositoryCheckoutError, TResult>? repositoryCheckoutError = null,
             global::System.Func<global::Anthropic.BetaManagedAgentsRepositoryCloneError, TResult>? repositoryCloneError = null,
+            global::System.Func<global::Anthropic.BetaManagedAgentsMediaDownloadFailedError, TResult>? mediaDownloadFailedError = null,
+            global::System.Func<global::Anthropic.BetaManagedAgentsMediaProcessingFailedError, TResult>? mediaProcessingFailedError = null,
+            global::System.Func<global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError, TResult>? imageDimensionsTooLargeError = null,
+            global::System.Func<global::Anthropic.BetaManagedAgentsFileNotFoundError, TResult>? fileNotFoundError = null,
+            global::System.Func<global::Anthropic.BetaManagedAgentsMediaRejectedError, TResult>? mediaRejectedError = null,
             bool validate = true)
         {
             if (validate)
@@ -1097,6 +1427,26 @@ namespace Anthropic
             {
                 return repositoryCloneError(__value14);
             }
+            else if (MediaDownloadFailedError is { } __value15 && mediaDownloadFailedError != null)
+            {
+                return mediaDownloadFailedError(__value15);
+            }
+            else if (MediaProcessingFailedError is { } __value16 && mediaProcessingFailedError != null)
+            {
+                return mediaProcessingFailedError(__value16);
+            }
+            else if (ImageDimensionsTooLargeError is { } __value17 && imageDimensionsTooLargeError != null)
+            {
+                return imageDimensionsTooLargeError(__value17);
+            }
+            else if (FileNotFoundError is { } __value18 && fileNotFoundError != null)
+            {
+                return fileNotFoundError(__value18);
+            }
+            else if (MediaRejectedError is { } __value19 && mediaRejectedError != null)
+            {
+                return mediaRejectedError(__value19);
+            }
 
             return default(TResult);
         }
@@ -1134,6 +1484,16 @@ namespace Anthropic
             global::System.Action<global::Anthropic.BetaManagedAgentsRepositoryCheckoutError>? repositoryCheckoutError = null,
 
             global::System.Action<global::Anthropic.BetaManagedAgentsRepositoryCloneError>? repositoryCloneError = null,
+
+            global::System.Action<global::Anthropic.BetaManagedAgentsMediaDownloadFailedError>? mediaDownloadFailedError = null,
+
+            global::System.Action<global::Anthropic.BetaManagedAgentsMediaProcessingFailedError>? mediaProcessingFailedError = null,
+
+            global::System.Action<global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError>? imageDimensionsTooLargeError = null,
+
+            global::System.Action<global::Anthropic.BetaManagedAgentsFileNotFoundError>? fileNotFoundError = null,
+
+            global::System.Action<global::Anthropic.BetaManagedAgentsMediaRejectedError>? mediaRejectedError = null,
             bool validate = true)
         {
             if (validate)
@@ -1200,6 +1560,26 @@ namespace Anthropic
             else if (RepositoryCloneError is { } __value14)
             {
                 repositoryCloneError?.Invoke(__value14);
+            }
+            else if (MediaDownloadFailedError is { } __value15)
+            {
+                mediaDownloadFailedError?.Invoke(__value15);
+            }
+            else if (MediaProcessingFailedError is { } __value16)
+            {
+                mediaProcessingFailedError?.Invoke(__value16);
+            }
+            else if (ImageDimensionsTooLargeError is { } __value17)
+            {
+                imageDimensionsTooLargeError?.Invoke(__value17);
+            }
+            else if (FileNotFoundError is { } __value18)
+            {
+                fileNotFoundError?.Invoke(__value18);
+            }
+            else if (MediaRejectedError is { } __value19)
+            {
+                mediaRejectedError?.Invoke(__value19);
             }
         }
 
@@ -1222,6 +1602,11 @@ namespace Anthropic
             global::System.Action<global::Anthropic.BetaManagedAgentsRepositoryNotFoundError>? repositoryNotFoundError = null,
             global::System.Action<global::Anthropic.BetaManagedAgentsRepositoryCheckoutError>? repositoryCheckoutError = null,
             global::System.Action<global::Anthropic.BetaManagedAgentsRepositoryCloneError>? repositoryCloneError = null,
+            global::System.Action<global::Anthropic.BetaManagedAgentsMediaDownloadFailedError>? mediaDownloadFailedError = null,
+            global::System.Action<global::Anthropic.BetaManagedAgentsMediaProcessingFailedError>? mediaProcessingFailedError = null,
+            global::System.Action<global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError>? imageDimensionsTooLargeError = null,
+            global::System.Action<global::Anthropic.BetaManagedAgentsFileNotFoundError>? fileNotFoundError = null,
+            global::System.Action<global::Anthropic.BetaManagedAgentsMediaRejectedError>? mediaRejectedError = null,
             bool validate = true)
         {
             if (validate)
@@ -1288,6 +1673,26 @@ namespace Anthropic
             else if (RepositoryCloneError is { } __value14)
             {
                 repositoryCloneError?.Invoke(__value14);
+            }
+            else if (MediaDownloadFailedError is { } __value15)
+            {
+                mediaDownloadFailedError?.Invoke(__value15);
+            }
+            else if (MediaProcessingFailedError is { } __value16)
+            {
+                mediaProcessingFailedError?.Invoke(__value16);
+            }
+            else if (ImageDimensionsTooLargeError is { } __value17)
+            {
+                imageDimensionsTooLargeError?.Invoke(__value17);
+            }
+            else if (FileNotFoundError is { } __value18)
+            {
+                fileNotFoundError?.Invoke(__value18);
+            }
+            else if (MediaRejectedError is { } __value19)
+            {
+                mediaRejectedError?.Invoke(__value19);
             }
         }
 
@@ -1328,6 +1733,16 @@ namespace Anthropic
                 typeof(global::Anthropic.BetaManagedAgentsRepositoryCheckoutError),
                 RepositoryCloneError,
                 typeof(global::Anthropic.BetaManagedAgentsRepositoryCloneError),
+                MediaDownloadFailedError,
+                typeof(global::Anthropic.BetaManagedAgentsMediaDownloadFailedError),
+                MediaProcessingFailedError,
+                typeof(global::Anthropic.BetaManagedAgentsMediaProcessingFailedError),
+                ImageDimensionsTooLargeError,
+                typeof(global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError),
+                FileNotFoundError,
+                typeof(global::Anthropic.BetaManagedAgentsFileNotFoundError),
+                MediaRejectedError,
+                typeof(global::Anthropic.BetaManagedAgentsMediaRejectedError),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1358,7 +1773,12 @@ namespace Anthropic
                 global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsRepositoryForbiddenError?>.Default.Equals(RepositoryForbiddenError, other.RepositoryForbiddenError) &&
                 global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsRepositoryNotFoundError?>.Default.Equals(RepositoryNotFoundError, other.RepositoryNotFoundError) &&
                 global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsRepositoryCheckoutError?>.Default.Equals(RepositoryCheckoutError, other.RepositoryCheckoutError) &&
-                global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsRepositoryCloneError?>.Default.Equals(RepositoryCloneError, other.RepositoryCloneError)
+                global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsRepositoryCloneError?>.Default.Equals(RepositoryCloneError, other.RepositoryCloneError) &&
+                global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsMediaDownloadFailedError?>.Default.Equals(MediaDownloadFailedError, other.MediaDownloadFailedError) &&
+                global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsMediaProcessingFailedError?>.Default.Equals(MediaProcessingFailedError, other.MediaProcessingFailedError) &&
+                global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsImageDimensionsTooLargeError?>.Default.Equals(ImageDimensionsTooLargeError, other.ImageDimensionsTooLargeError) &&
+                global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsFileNotFoundError?>.Default.Equals(FileNotFoundError, other.FileNotFoundError) &&
+                global::System.Collections.Generic.EqualityComparer<global::Anthropic.BetaManagedAgentsMediaRejectedError?>.Default.Equals(MediaRejectedError, other.MediaRejectedError)
                 ;
         }
 

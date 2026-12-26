@@ -12,14 +12,14 @@ namespace Anthropic
         /// Create a cache control breakpoint at this content block.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cache_control")]
-        public global::Anthropic.CacheControlVariant126? CacheControl { get; set; }
+        public global::Anthropic.CacheControlVariant169? CacheControl { get; set; }
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("content")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<global::Anthropic.BetaRequestTextBlock>>))]
-        public global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.BetaRequestTextBlock>>? Content { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<global::Anthropic.ContentBetaMcpToolResultBlockParamContentItem>>))]
+        public global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.ContentBetaMcpToolResultBlockParamContentItem>>? Content { get; set; }
 
         /// <summary>
         ///
@@ -62,8 +62,8 @@ namespace Anthropic
 #endif
         public BetaRequestMCPToolResultBlock(
             string toolUseId,
-            global::Anthropic.CacheControlVariant126? cacheControl,
-            global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.BetaRequestTextBlock>>? content,
+            global::Anthropic.CacheControlVariant169? cacheControl,
+            global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.ContentBetaMcpToolResultBlockParamContentItem>>? content,
             bool? isError,
             string type = "mcp_tool_result")
         {

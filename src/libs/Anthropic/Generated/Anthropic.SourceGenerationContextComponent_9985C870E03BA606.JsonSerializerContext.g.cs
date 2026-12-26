@@ -31,7 +31,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.ArchiveFederationRuleV1OrganizationsFederationRulesFederationRuleIdArchivePostResponseError))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0006.Create_ArchiveFederationRuleV1OrganizationsFederationRulesFederationRuleIdArchivePostResponseError(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0007.Create_ArchiveFederationRuleV1OrganizationsFederationRulesFederationRuleIdArchivePostResponseError(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

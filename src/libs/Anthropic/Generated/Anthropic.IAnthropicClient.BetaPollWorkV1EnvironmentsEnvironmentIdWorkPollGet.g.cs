@@ -10,22 +10,11 @@ namespace Anthropic
         /// Long poll for work items in the queue.
         /// </summary>
         /// <param name="environmentId"></param>
-        /// <param name="blockMs">
-        /// How long to wait for work to arrive before returning. Must be 1-999 in milliseconds. Defaults to non-blocking (returns immediately if no work is available).
-        /// </param>
-        /// <param name="reclaimOlderThanMs">
-        /// Reclaim unacknowledged work items older than this many milliseconds. If omitted, uses the default (5000ms).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicWorkerId">
-        /// Unique identifier for the specific worker polling, used to track aggregated environment-level work metrics in Console
-        /// </param>
+        /// <param name="blockMs"></param>
+        /// <param name="reclaimOlderThanMs"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicWorkerId"></param>
         /// <param name="authorization"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -46,22 +35,11 @@ namespace Anthropic
         /// Long poll for work items in the queue.
         /// </summary>
         /// <param name="environmentId"></param>
-        /// <param name="blockMs">
-        /// How long to wait for work to arrive before returning. Must be 1-999 in milliseconds. Defaults to non-blocking (returns immediately if no work is available).
-        /// </param>
-        /// <param name="reclaimOlderThanMs">
-        /// Reclaim unacknowledged work items older than this many milliseconds. If omitted, uses the default (5000ms).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicWorkerId">
-        /// Unique identifier for the specific worker polling, used to track aggregated environment-level work metrics in Console
-        /// </param>
+        /// <param name="blockMs"></param>
+        /// <param name="reclaimOlderThanMs"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicWorkerId"></param>
         /// <param name="authorization"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

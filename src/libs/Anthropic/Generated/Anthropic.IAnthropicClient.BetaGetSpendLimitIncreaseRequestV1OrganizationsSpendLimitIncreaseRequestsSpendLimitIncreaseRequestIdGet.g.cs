@@ -10,13 +10,8 @@ namespace Anthropic
         /// While `pending`, the response includes a live `spend_summary` for the<br/>
         /// requester at the request's period.
         /// </summary>
-        /// <param name="spendLimitIncreaseRequestId">
-        /// ID of the spend limit increase request.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="spendLimitIncreaseRequestId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -31,13 +26,8 @@ namespace Anthropic
         /// While `pending`, the response includes a live `spend_summary` for the<br/>
         /// requester at the request's period.
         /// </summary>
-        /// <param name="spendLimitIncreaseRequestId">
-        /// ID of the spend limit increase request.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="spendLimitIncreaseRequestId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>

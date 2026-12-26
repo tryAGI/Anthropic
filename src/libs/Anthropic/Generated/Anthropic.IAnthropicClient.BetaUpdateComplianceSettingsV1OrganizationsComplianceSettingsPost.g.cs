@@ -14,18 +14,14 @@ namespace Anthropic
         /// activity feed returns them once it is enabled again. `state` reflects<br/>
         /// whether the Compliance API is enabled.<br/>
         /// A request that sets `state` to its current value succeeds and leaves the<br/>
-        /// resource unchanged. A `disabled` request stays in effect until a later<br/>
-        /// `enabled` request or the organization's next provisioning action that<br/>
-        /// enables Access Transparency: enabling Access Transparency also enables<br/>
-        /// the Compliance API, which serves its activity events, so such<br/>
-        /// provisioning (including re-runs) re-enables the Compliance API even<br/>
-        /// after a `disabled` request. Automated provisioning never disables<br/>
-        /// compliance settings.
+        /// resource unchanged. Automated provisioning never disables compliance<br/>
+        /// settings.<br/>
+        /// A `disabled` request that would turn the Compliance API off can be refused<br/>
+        /// with a 400 error (`error_code` `compliance_api_in_use`) if the organization<br/>
+        /// has a feature that requires it. The error message says which feature.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -34,6 +30,7 @@ namespace Anthropic
 
             global::Anthropic.BetaComplianceSettingsUpdateParams request,
             string? anthropicVersion = default,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -46,18 +43,14 @@ namespace Anthropic
         /// activity feed returns them once it is enabled again. `state` reflects<br/>
         /// whether the Compliance API is enabled.<br/>
         /// A request that sets `state` to its current value succeeds and leaves the<br/>
-        /// resource unchanged. A `disabled` request stays in effect until a later<br/>
-        /// `enabled` request or the organization's next provisioning action that<br/>
-        /// enables Access Transparency: enabling Access Transparency also enables<br/>
-        /// the Compliance API, which serves its activity events, so such<br/>
-        /// provisioning (including re-runs) re-enables the Compliance API even<br/>
-        /// after a `disabled` request. Automated provisioning never disables<br/>
-        /// compliance settings.
+        /// resource unchanged. Automated provisioning never disables compliance<br/>
+        /// settings.<br/>
+        /// A `disabled` request that would turn the Compliance API off can be refused<br/>
+        /// with a 400 error (`error_code` `compliance_api_in_use`) if the organization<br/>
+        /// has a feature that requires it. The error message says which feature.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -66,6 +59,7 @@ namespace Anthropic
 
             global::Anthropic.BetaComplianceSettingsUpdateParams request,
             string? anthropicVersion = default,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -78,18 +72,14 @@ namespace Anthropic
         /// activity feed returns them once it is enabled again. `state` reflects<br/>
         /// whether the Compliance API is enabled.<br/>
         /// A request that sets `state` to its current value succeeds and leaves the<br/>
-        /// resource unchanged. A `disabled` request stays in effect until a later<br/>
-        /// `enabled` request or the organization's next provisioning action that<br/>
-        /// enables Access Transparency: enabling Access Transparency also enables<br/>
-        /// the Compliance API, which serves its activity events, so such<br/>
-        /// provisioning (including re-runs) re-enables the Compliance API even<br/>
-        /// after a `disabled` request. Automated provisioning never disables<br/>
-        /// compliance settings.
+        /// resource unchanged. Automated provisioning never disables compliance<br/>
+        /// settings.<br/>
+        /// A `disabled` request that would turn the Compliance API off can be refused<br/>
+        /// with a 400 error (`error_code` `compliance_api_in_use`) if the organization<br/>
+        /// has a feature that requires it. The error message says which feature.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="state">
         /// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
         /// </param>
@@ -99,6 +89,7 @@ namespace Anthropic
         global::System.Threading.Tasks.Task<global::Anthropic.BetaComplianceSettings> BetaUpdateComplianceSettingsV1OrganizationsComplianceSettingsPostAsync(
             global::Anthropic.BetaComplianceSettingsStateParams state,
             string? anthropicVersion = default,
+            global::System.Collections.Generic.IList<global::Anthropic.AnthropicBeta>? anthropicBeta = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

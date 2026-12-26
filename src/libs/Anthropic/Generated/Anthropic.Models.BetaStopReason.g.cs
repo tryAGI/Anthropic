@@ -35,6 +35,14 @@ namespace Anthropic
         /// <summary>
         ///
         /// </summary>
+        SchemaEnforcementFailed,
+        /// <summary>
+        ///
+        /// </summary>
+        ServerTimeout,
+        /// <summary>
+        ///
+        /// </summary>
         StopSequence,
         /// <summary>
         ///
@@ -60,6 +68,8 @@ namespace Anthropic
                 BetaStopReason.ModelContextWindowExceeded => "model_context_window_exceeded",
                 BetaStopReason.PauseTurn => "pause_turn",
                 BetaStopReason.Refusal => "refusal",
+                BetaStopReason.SchemaEnforcementFailed => "schema_enforcement_failed",
+                BetaStopReason.ServerTimeout => "server_timeout",
                 BetaStopReason.StopSequence => "stop_sequence",
                 BetaStopReason.ToolUse => "tool_use",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -78,6 +88,8 @@ namespace Anthropic
                 "model_context_window_exceeded" => BetaStopReason.ModelContextWindowExceeded,
                 "pause_turn" => BetaStopReason.PauseTurn,
                 "refusal" => BetaStopReason.Refusal,
+                "schema_enforcement_failed" => BetaStopReason.SchemaEnforcementFailed,
+                "server_timeout" => BetaStopReason.ServerTimeout,
                 "stop_sequence" => BetaStopReason.StopSequence,
                 "tool_use" => BetaStopReason.ToolUse,
                 _ => null,

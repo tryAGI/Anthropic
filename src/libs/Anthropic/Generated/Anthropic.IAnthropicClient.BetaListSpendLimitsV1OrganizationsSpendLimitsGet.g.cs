@@ -14,26 +14,14 @@ namespace Anthropic
         /// `seat_tier`, `rbac_group`, `organization_service`, `user`; within a type they<br/>
         /// come in a fixed order that is not creation order.
         /// </summary>
-        /// <param name="scopeType">
-        /// Return only limits with these scope types. Omit for all. A scope type that doesn't apply to the organization gets a 400 error.
-        /// </param>
+        /// <param name="scopeType"></param>
         /// <param name="limit">
-        /// Maximum number of limits per page. Defaults to `20`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page` field.
-        /// </param>
-        /// <param name="workspaceId">
-        /// Return only the limits whose `scope.workspace_id` is this workspace (`wrkspc_...`). Claude Console organizations only; other organizations get a 400 error.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `spend-limit-reads-2026-09-26` in this header.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="page"></param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -56,26 +44,14 @@ namespace Anthropic
         /// `seat_tier`, `rbac_group`, `organization_service`, `user`; within a type they<br/>
         /// come in a fixed order that is not creation order.
         /// </summary>
-        /// <param name="scopeType">
-        /// Return only limits with these scope types. Omit for all. A scope type that doesn't apply to the organization gets a 400 error.
-        /// </param>
+        /// <param name="scopeType"></param>
         /// <param name="limit">
-        /// Maximum number of limits per page. Defaults to `20`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page` field.
-        /// </param>
-        /// <param name="workspaceId">
-        /// Return only the limits whose `scope.workspace_id` is this workspace (`wrkspc_...`). Claude Console organizations only; other organizations get a 400 error.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `spend-limit-reads-2026-09-26` in this header.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="page"></param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -92,23 +68,13 @@ namespace Anthropic
         /// <summary>
         /// Wraps BetaListSpendLimitsV1OrganizationsSpendLimitsGetAsync as an IAsyncEnumerable&lt;global::Anthropic.BetaSpendLimit&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="scopeType">
-        /// Return only limits with these scope types. Omit for all. A scope type that doesn't apply to the organization gets a 400 error.
-        /// </param>
+        /// <param name="scopeType"></param>
         /// <param name="limit">
-        /// Maximum number of limits per page. Defaults to `20`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="workspaceId">
-        /// Return only the limits whose `scope.workspace_id` is this workspace (`wrkspc_...`). Claude Console organizations only; other organizations get a 400 error.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `spend-limit-reads-2026-09-26` in this header.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.BetaSpendLimit> BetaListSpendLimitsV1OrganizationsSpendLimitsGetAutoPagingAsync(

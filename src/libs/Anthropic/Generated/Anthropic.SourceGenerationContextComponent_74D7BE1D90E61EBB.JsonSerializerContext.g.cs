@@ -32,11 +32,11 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.AnalyticsOrder))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0002.Create_AnalyticsOrder2(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0003.Create_AnalyticsOrder2(options);
                 }
                 if (type == typeof(global::Anthropic.AnalyticsOrder?))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0208.Create_NullableAnalyticsOrder2(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0280.Create_NullableAnalyticsOrder2(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

@@ -18,10 +18,7 @@ namespace Anthropic
         /// document; for `explicit_url` and `inline` modes the issuer URL is only<br/>
         /// matched as the JWT's `iss` claim and is not fetched.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -46,10 +43,7 @@ namespace Anthropic
         /// document; for `explicit_url` and `inline` modes the issuer URL is only<br/>
         /// matched as the JWT's `iss` claim and is not fetched.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -74,10 +68,7 @@ namespace Anthropic
         /// document; for `explicit_url` and `inline` modes the issuer URL is only<br/>
         /// matched as the JWT's `iss` claim and is not fetched.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="checkJti">
         /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
         /// </param>
@@ -101,7 +92,7 @@ namespace Anthropic
             string name,
             string? anthropicVersion = default,
             bool? checkJti = default,
-            global::Anthropic.Jwks4? jwks = default,
+            global::Anthropic.Jwks3? jwks = default,
             int? maxJwtLifetimeSeconds = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

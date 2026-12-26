@@ -8,15 +8,10 @@ namespace Anthropic
         /// List Telemetry Destination Workspaces<br/>
         /// List the workspaces on a destination's workspace list, newest entry first.<br/>
         /// A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="destinationId"></param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
@@ -35,15 +30,10 @@ namespace Anthropic
         /// List Telemetry Destination Workspaces<br/>
         /// List the workspaces on a destination's workspace list, newest entry first.<br/>
         /// A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="destinationId"></param>
         /// <param name="limit"></param>
         /// <param name="page"></param>
@@ -62,13 +52,8 @@ namespace Anthropic
         /// <summary>
         /// Wraps BetaListTelemetryDestinationWorkspacesAsync as an IAsyncEnumerable&lt;global::Anthropic.BetaTelemetryDestinationWorkspace&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="destinationId"></param>
         /// <param name="limit"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>

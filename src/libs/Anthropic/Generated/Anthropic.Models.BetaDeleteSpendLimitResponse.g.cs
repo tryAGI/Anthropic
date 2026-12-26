@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -14,6 +16,13 @@ namespace Anthropic
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the deleted spend limit.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("spend_limit_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string SpendLimitId { get; set; }
 
         /// <summary>
         /// Default Value: spend_limit_deleted
@@ -32,6 +41,9 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaDeleteSpendLimitResponse" /> class.
         /// </summary>
         /// <param name="id"></param>
+        /// <param name="spendLimitId">
+        /// ID of the deleted spend limit.
+        /// </param>
         /// <param name="type">
         /// Default Value: spend_limit_deleted
         /// </param>
@@ -40,9 +52,11 @@ namespace Anthropic
 #endif
         public BetaDeleteSpendLimitResponse(
             string id,
+            string spendLimitId,
             string type = "spend_limit_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.SpendLimitId = spendLimitId ?? throw new global::System.ArgumentNullException(nameof(spendLimitId));
             this.Type = type;
         }
 
@@ -51,18 +65,6 @@ namespace Anthropic
         /// </summary>
         public BetaDeleteSpendLimitResponse()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaDeleteSpendLimitResponse"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaDeleteSpendLimitResponse FromId(string id)
-        {
-            return new BetaDeleteSpendLimitResponse
-            {
-                Id = id,
-            };
         }
 
     }

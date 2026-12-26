@@ -10,22 +10,13 @@ namespace Anthropic
         /// Pending requests include a live `spend_summary` for the requester.<br/>
         /// Requests whose requester is no longer a member are excluded.
         /// </summary>
-        /// <param name="status">
-        /// Filter by status. Omit to return all.
-        /// </param>
-        /// <param name="actorIds">
-        /// Filter by requester, as `user_...` tagged IDs.
-        /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
+        /// <param name="status"></param>
+        /// <param name="actorIds"></param>
+        /// <param name="page"></param>
         /// <param name="limit">
         /// Default Value: 20
         /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -43,22 +34,13 @@ namespace Anthropic
         /// Pending requests include a live `spend_summary` for the requester.<br/>
         /// Requests whose requester is no longer a member are excluded.
         /// </summary>
-        /// <param name="status">
-        /// Filter by status. Omit to return all.
-        /// </param>
-        /// <param name="actorIds">
-        /// Filter by requester, as `user_...` tagged IDs.
-        /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
+        /// <param name="status"></param>
+        /// <param name="actorIds"></param>
+        /// <param name="page"></param>
         /// <param name="limit">
         /// Default Value: 20
         /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -74,19 +56,12 @@ namespace Anthropic
         /// <summary>
         /// Wraps ListSpendLimitIncreaseRequestsV1OrganizationsSpendLimitIncreaseRequestsGetAsync as an IAsyncEnumerable&lt;global::Anthropic.SpendLimitIncreaseRequestSchema&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="status">
-        /// Filter by status. Omit to return all.
-        /// </param>
-        /// <param name="actorIds">
-        /// Filter by requester, as `user_...` tagged IDs.
-        /// </param>
+        /// <param name="status"></param>
+        /// <param name="actorIds"></param>
         /// <param name="limit">
         /// Default Value: 20
         /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.SpendLimitIncreaseRequestSchema> ListSpendLimitIncreaseRequestsV1OrganizationsSpendLimitIncreaseRequestsGetAutoPagingAsync(
