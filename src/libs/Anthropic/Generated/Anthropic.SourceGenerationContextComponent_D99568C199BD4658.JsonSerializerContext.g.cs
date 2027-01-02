@@ -9,7 +9,7 @@ namespace Anthropic
         internal static readonly global::Anthropic.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::Anthropic.SourceGenerationContextMetadataScope>[] {
-                    static () => global::Anthropic.SourceGenerationContextComponent_0041A85CC5E1EB7A.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_18D6D7AA11C9B31D.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_4EEC1F4DD167A67F.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_79A5F54982E107E6.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_F6C809613C4E9B68.MetadataScope,
+                    static () => global::Anthropic.SourceGenerationContextComponent_0041A85CC5E1EB7A.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_18D6D7AA11C9B31D.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_4EEC1F4DD167A67F.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_79A5F54982E107E6.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_E6F072DA5D6D5E2C.MetadataScope,                    static () => global::Anthropic.SourceGenerationContextComponent_F6C809613C4E9B68.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -31,7 +31,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.BetaApiKey))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0015.Create_BetaApiKey(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0019.Create_BetaApiKey(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

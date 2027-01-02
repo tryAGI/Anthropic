@@ -23,19 +23,19 @@ namespace Anthropic
         public required int DistinctArtifactsCreatedCount { get; set; }
 
         /// <summary>
-        /// Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_connectors_used_count")]
         public int? DistinctConnectorsUsedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct conversations the user participated in. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct conversations the user participated in. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_conversation_count")]
         public int? DistinctConversationCount { get; set; }
 
         /// <summary>
-        /// Number of distinct files uploaded. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_files_uploaded_count")]
         public int? DistinctFilesUploadedCount { get; set; }
@@ -48,19 +48,19 @@ namespace Anthropic
         public required int DistinctProjectsCreatedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct projects used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct projects used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_projects_used_count")]
         public int? DistinctProjectsUsedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct shared artifacts the user viewed. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_shared_artifacts_viewed_count")]
         public int? DistinctSharedArtifactsViewedCount { get; set; }
 
         /// <summary>
-        /// Number of distinct skills used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct skills used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_skills_used_count")]
         public int? DistinctSkillsUsedCount { get; set; }
@@ -114,22 +114,22 @@ namespace Anthropic
         /// Number of messages that used extended thinking
         /// </param>
         /// <param name="distinctConnectorsUsedCount">
-        /// Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctConversationCount">
-        /// Number of distinct conversations the user participated in. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct conversations the user participated in. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctFilesUploadedCount">
-        /// Number of distinct files uploaded. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctProjectsUsedCount">
-        /// Number of distinct projects used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct projects used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctSharedArtifactsViewedCount">
-        /// Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct shared artifacts the user viewed. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
         /// <param name="distinctSkillsUsedCount">
-        /// Number of distinct skills used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct skills used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

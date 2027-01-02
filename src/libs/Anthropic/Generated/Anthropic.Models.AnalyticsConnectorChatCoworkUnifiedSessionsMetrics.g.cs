@@ -10,7 +10,7 @@ namespace Anthropic
     public sealed partial class AnalyticsConnectorChatCoworkUnifiedSessionsMetrics
     {
         /// <summary>
-        /// Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_session_connector_used_count")]
         public int? DistinctSessionConnectorUsedCount { get; set; }
@@ -25,7 +25,7 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="AnalyticsConnectorChatCoworkUnifiedSessionsMetrics" /> class.
         /// </summary>
         /// <param name="distinctSessionConnectorUsedCount">
-        /// Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

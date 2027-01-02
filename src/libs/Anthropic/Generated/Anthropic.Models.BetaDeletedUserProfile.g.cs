@@ -1,13 +1,22 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
 {
     /// <summary>
-    /// Example: {"id":"uprof_011CZkZCu8hGbp5mYRQgUmz9","type":"user_profile_deleted"}
+    /// Example: {"user_profile_id":"uprof_011CZkZCu8hGbp5mYRQgUmz9","id":"uprof_011CZkZCu8hGbp5mYRQgUmz9","type":"user_profile_deleted"}
     /// </summary>
     public sealed partial class BetaDeletedUserProfile
     {
+        /// <summary>
+        /// Identifier of the deleted user profile, prefixed `uprof_`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("user_profile_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string UserProfileId { get; set; }
+
         /// <summary>
         /// Identifier of the deleted user profile, prefixed `uprof_`.
         /// </summary>
@@ -31,6 +40,9 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaDeletedUserProfile" /> class.
         /// </summary>
+        /// <param name="userProfileId">
+        /// Identifier of the deleted user profile, prefixed `uprof_`.
+        /// </param>
         /// <param name="id">
         /// Identifier of the deleted user profile, prefixed `uprof_`.
         /// </param>
@@ -41,9 +53,11 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaDeletedUserProfile(
+            string userProfileId,
             string id,
             string type = "user_profile_deleted")
         {
+            this.UserProfileId = userProfileId ?? throw new global::System.ArgumentNullException(nameof(userProfileId));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;
         }
@@ -53,18 +67,6 @@ namespace Anthropic
         /// </summary>
         public BetaDeletedUserProfile()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaDeletedUserProfile"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaDeletedUserProfile FromId(string id)
-        {
-            return new BetaDeletedUserProfile
-            {
-                Id = id,
-            };
         }
 
     }

@@ -9,16 +9,9 @@ namespace Anthropic
         /// This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a Message Batch, make a request to the `results_url` field in the response.<br/>
         /// Learn more about the Message Batches API in our [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
         /// </summary>
-        /// <param name="messageBatchId">
-        /// ID of the Message Batch.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="messageBatchId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -35,16 +28,9 @@ namespace Anthropic
         /// This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a Message Batch, make a request to the `results_url` field in the response.<br/>
         /// Learn more about the Message Batches API in our [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
         /// </summary>
-        /// <param name="messageBatchId">
-        /// ID of the Message Batch.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="messageBatchId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

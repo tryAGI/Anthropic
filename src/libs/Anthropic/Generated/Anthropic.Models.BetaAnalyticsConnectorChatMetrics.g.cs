@@ -9,7 +9,7 @@ namespace Anthropic
     public sealed partial class BetaAnalyticsConnectorChatMetrics
     {
         /// <summary>
-        /// Number of distinct conversations in which the connector was used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct conversations in which the connector was used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("distinct_conversation_connector_used_count")]
         public int? DistinctConversationConnectorUsedCount { get; set; }
@@ -24,7 +24,7 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaAnalyticsConnectorChatMetrics" /> class.
         /// </summary>
         /// <param name="distinctConversationConnectorUsedCount">
-        /// Number of distinct conversations in which the connector was used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        /// Number of distinct conversations in which the connector was used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

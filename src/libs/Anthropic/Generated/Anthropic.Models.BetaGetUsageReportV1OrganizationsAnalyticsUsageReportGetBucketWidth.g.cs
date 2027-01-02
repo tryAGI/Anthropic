@@ -4,7 +4,6 @@
 namespace Anthropic
 {
     /// <summary>
-    /// Time bucket granularity.<br/>
     /// Default Value: 1d
     /// </summary>
     public enum BetaGetUsageReportV1OrganizationsAnalyticsUsageReportGetBucketWidth

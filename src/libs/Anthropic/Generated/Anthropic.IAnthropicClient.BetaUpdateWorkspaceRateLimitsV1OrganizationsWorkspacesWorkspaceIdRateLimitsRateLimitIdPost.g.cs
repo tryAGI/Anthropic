@@ -16,16 +16,9 @@ namespace Anthropic
         /// `GET /v1/organizations/workspaces/{workspace_id}/rate_limits` returns.<br/>
         /// Changes take effect within about an hour.
         /// </summary>
-        /// <param name="rateLimitId">
-        /// The `id` of the organization's rate-limit entry to set overrides for.
-        /// </param>
-        /// <param name="workspaceId">
-        /// The ID of the workspace.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="rateLimitId"></param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -50,16 +43,9 @@ namespace Anthropic
         /// `GET /v1/organizations/workspaces/{workspace_id}/rate_limits` returns.<br/>
         /// Changes take effect within about an hour.
         /// </summary>
-        /// <param name="rateLimitId">
-        /// The `id` of the organization's rate-limit entry to set overrides for.
-        /// </param>
-        /// <param name="workspaceId">
-        /// The ID of the workspace.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="rateLimitId"></param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -84,16 +70,9 @@ namespace Anthropic
         /// `GET /v1/organizations/workspaces/{workspace_id}/rate_limits` returns.<br/>
         /// Changes take effect within about an hour.
         /// </summary>
-        /// <param name="rateLimitId">
-        /// The `id` of the organization's rate-limit entry to set overrides for.
-        /// </param>
-        /// <param name="workspaceId">
-        /// The ID of the workspace.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="rateLimitId"></param>
+        /// <param name="workspaceId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="limits">
         /// Limits to set or clear. Unspecified limit types are unchanged.
         /// </param>

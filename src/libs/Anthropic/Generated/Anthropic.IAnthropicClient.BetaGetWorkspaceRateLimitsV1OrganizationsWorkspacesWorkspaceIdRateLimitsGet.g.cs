@@ -16,27 +16,14 @@ namespace Anthropic
         /// page; when `limit` truncates the result, follow `next_page` to fetch<br/>
         /// the remaining entries.
         /// </summary>
-        /// <param name="workspaceId">
-        /// The ID of the workspace.
-        /// </param>
-        /// <param name="groupType">
-        /// Filter by group type.
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="groupType"></param>
         /// <param name="includeInherited">
-        /// Also list the limiter values the workspace inherits from the organization, including groups with no workspace-level override.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="limit">
-        /// Maximum number of items to return per page. Ranges from `1` to `1000`.<br/>
-        /// When omitted, every remaining entry is returned in a single page and `next_page` is `null`.
-        /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="limit"></param>
+        /// <param name="page"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -61,27 +48,14 @@ namespace Anthropic
         /// page; when `limit` truncates the result, follow `next_page` to fetch<br/>
         /// the remaining entries.
         /// </summary>
-        /// <param name="workspaceId">
-        /// The ID of the workspace.
-        /// </param>
-        /// <param name="groupType">
-        /// Filter by group type.
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="groupType"></param>
         /// <param name="includeInherited">
-        /// Also list the limiter values the workspace inherits from the organization, including groups with no workspace-level override.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="limit">
-        /// Maximum number of items to return per page. Ranges from `1` to `1000`.<br/>
-        /// When omitted, every remaining entry is returned in a single page and `next_page` is `null`.
-        /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="limit"></param>
+        /// <param name="page"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -98,24 +72,13 @@ namespace Anthropic
         /// <summary>
         /// Wraps BetaGetWorkspaceRateLimitsV1OrganizationsWorkspacesWorkspaceIdRateLimitsGetAsync as an IAsyncEnumerable&lt;global::Anthropic.BetaWorkspaceRateLimit&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="workspaceId">
-        /// The ID of the workspace.
-        /// </param>
-        /// <param name="groupType">
-        /// Filter by group type.
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="groupType"></param>
         /// <param name="includeInherited">
-        /// Also list the limiter values the workspace inherits from the organization, including groups with no workspace-level override.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="limit">
-        /// Maximum number of items to return per page. Ranges from `1` to `1000`.<br/>
-        /// When omitted, every remaining entry is returned in a single page and `next_page` is `null`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="limit"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.BetaWorkspaceRateLimit> BetaGetWorkspaceRateLimitsV1OrganizationsWorkspacesWorkspaceIdRateLimitsGetAutoPagingAsync(

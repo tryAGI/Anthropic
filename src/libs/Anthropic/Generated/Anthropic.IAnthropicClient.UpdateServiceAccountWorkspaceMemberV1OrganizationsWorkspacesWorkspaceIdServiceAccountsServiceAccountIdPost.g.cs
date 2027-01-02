@@ -15,16 +15,9 @@ namespace Anthropic
         /// return 400. Archived service accounts cannot be updated and are<br/>
         /// rejected.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
-        /// <param name="serviceAccountId">
-        /// ID of the service account.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -48,16 +41,9 @@ namespace Anthropic
         /// return 400. Archived service accounts cannot be updated and are<br/>
         /// rejected.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
-        /// <param name="serviceAccountId">
-        /// ID of the service account.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -81,16 +67,9 @@ namespace Anthropic
         /// return 400. Archived service accounts cannot be updated and are<br/>
         /// rejected.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
-        /// <param name="serviceAccountId">
-        /// ID of the service account.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="workspaceId"></param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="workspaceRole">
         /// New role for the service account in this workspace.
         /// </param>

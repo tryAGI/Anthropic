@@ -9,12 +9,6 @@ namespace Anthropic
     public sealed partial class BetaUpdateUserProfileRequestBody
     {
         /// <summary>
-        /// If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("external_id")]
-        public string? ExternalId { get; set; }
-
-        /// <summary>
         /// Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("metadata")]
@@ -33,10 +27,10 @@ namespace Anthropic
         public global::Anthropic.BetaUserProfileAccessType? AccessType { get; set; }
 
         /// <summary>
-        /// If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
+        /// Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("external_user_onboarded_at")]
-        public global::System.DateTime? ExternalUserOnboardedAt { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("policy_attestations")]
+        public object? PolicyAttestations { get; set; }
 
         /// <summary>
         /// Details about the entity this profile represents, as the platform states them. Each field sent replaces the stored value; omit a field to leave it unchanged. Once set, a value cannot be cleared and `null` is rejected. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers.
@@ -53,9 +47,6 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaUpdateUserProfileRequestBody" /> class.
         /// </summary>
-        /// <param name="externalId">
-        /// If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-        /// </param>
         /// <param name="metadata">
         /// Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters.
         /// </param>
@@ -65,8 +56,8 @@ namespace Anthropic
         /// <param name="accessType">
         /// If present, replaces the stored access type. Omit to leave unchanged.
         /// </param>
-        /// <param name="externalUserOnboardedAt">
-        /// If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
+        /// <param name="policyAttestations">
+        /// Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
         /// </param>
         /// <param name="externalUserDetails">
         /// Details about the entity this profile represents, as the platform states them. Each field sent replaces the stored value; omit a field to leave it unchanged. Once set, a value cannot be cleared and `null` is rejected. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers.
@@ -75,18 +66,16 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaUpdateUserProfileRequestBody(
-            string? externalId,
             global::System.Collections.Generic.Dictionary<string, string>? metadata,
             string? name,
             global::Anthropic.BetaUserProfileAccessType? accessType,
-            global::System.DateTime? externalUserOnboardedAt,
+            object? policyAttestations,
             global::Anthropic.BetaUserProfileExternalUserDetailsParams? externalUserDetails)
         {
-            this.ExternalId = externalId;
             this.Metadata = metadata;
             this.Name = name;
             this.AccessType = accessType;
-            this.ExternalUserOnboardedAt = externalUserOnboardedAt;
+            this.PolicyAttestations = policyAttestations;
             this.ExternalUserDetails = externalUserDetails;
         }
 

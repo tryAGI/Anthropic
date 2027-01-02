@@ -9,7 +9,7 @@ namespace Anthropic
     public sealed partial class ApiKeyOrganizationScope
     {
         /// <summary>
-        /// Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.<br/>
+        /// Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.<br/>
         /// Default Value: organization
         /// </summary>
         /// <default>"organization"</default>
@@ -26,7 +26,7 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="ApiKeyOrganizationScope" /> class.
         /// </summary>
         /// <param name="type">
-        /// Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.<br/>
+        /// Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.<br/>
         /// Default Value: organization
         /// </param>
 #if NET7_0_OR_GREATER

@@ -13,9 +13,9 @@ namespace Anthropic
         /// The installation setting the target is to hold for this Plugin: one of `required`, `auto_install`, `available`, `not_available`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("installation_preference")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequestInstallationPreferenceJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaPluginInstallationPreferenceJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequestInstallationPreference InstallationPreference { get; set; }
+        public required global::Anthropic.BetaPluginInstallationPreference InstallationPreference { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -33,7 +33,7 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequest(
-            global::Anthropic.BetaSetPluginInstallationSettingV1OrganizationsPluginsPluginIdInstallationSettingsTargetPostRequestInstallationPreference installationPreference)
+            global::Anthropic.BetaPluginInstallationPreference installationPreference)
         {
             this.InstallationPreference = installationPreference;
         }

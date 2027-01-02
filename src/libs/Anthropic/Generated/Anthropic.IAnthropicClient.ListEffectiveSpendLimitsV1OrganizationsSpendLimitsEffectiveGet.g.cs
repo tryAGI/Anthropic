@@ -13,23 +13,13 @@ namespace Anthropic
         /// Supported for Claude Enterprise organizations only, not for Claude Console<br/>
         /// organizations.
         /// </summary>
-        /// <param name="userIds">
-        /// Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
-        /// </param>
-        /// <param name="period">
-        /// Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
-        /// </param>
+        /// <param name="userIds"></param>
+        /// <param name="period"></param>
         /// <param name="limit">
-        /// Maximum number of members per page. A member's period rows never split across pages, so a page may carry more rows than this. Defaults to `20`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page` field.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="page"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -50,23 +40,13 @@ namespace Anthropic
         /// Supported for Claude Enterprise organizations only, not for Claude Console<br/>
         /// organizations.
         /// </summary>
-        /// <param name="userIds">
-        /// Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
-        /// </param>
-        /// <param name="period">
-        /// Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
-        /// </param>
+        /// <param name="userIds"></param>
+        /// <param name="period"></param>
         /// <param name="limit">
-        /// Maximum number of members per page. A member's period rows never split across pages, so a page may carry more rows than this. Defaults to `20`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page` field.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="page"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -82,20 +62,12 @@ namespace Anthropic
         /// <summary>
         /// Wraps ListEffectiveSpendLimitsV1OrganizationsSpendLimitsEffectiveGetAsync as an IAsyncEnumerable&lt;global::Anthropic.SpendSummary&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="userIds">
-        /// Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
-        /// </param>
-        /// <param name="period">
-        /// Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
-        /// </param>
+        /// <param name="userIds"></param>
+        /// <param name="period"></param>
         /// <param name="limit">
-        /// Maximum number of members per page. A member's period rows never split across pages, so a page may carry more rows than this. Defaults to `20`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.SpendSummary> ListEffectiveSpendLimitsV1OrganizationsSpendLimitsEffectiveGetAutoPagingAsync(

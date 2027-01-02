@@ -13,23 +13,14 @@ namespace Anthropic
         /// archived service accounts.
         /// </summary>
         /// <param name="limit">
-        /// Number of results per page.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
+        /// <param name="page"></param>
         /// <param name="includeArchived">
-        /// Include archived resources. Defaults to false.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -50,23 +41,14 @@ namespace Anthropic
         /// archived service accounts.
         /// </summary>
         /// <param name="limit">
-        /// Number of results per page.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
+        /// <param name="page"></param>
         /// <param name="includeArchived">
-        /// Include archived resources. Defaults to false.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -83,20 +65,13 @@ namespace Anthropic
         /// Wraps BetaListServiceAccountsV1OrganizationsServiceAccountsGetAsync as an IAsyncEnumerable&lt;global::Anthropic.BetaServiceAccount&gt; that auto-pages over the response.
         /// </summary>
         /// <param name="limit">
-        /// Number of results per page.<br/>
         /// Default Value: 20
         /// </param>
         /// <param name="includeArchived">
-        /// Include archived resources. Defaults to false.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.BetaServiceAccount> BetaListServiceAccountsV1OrganizationsServiceAccountsGetAutoPagingAsync(

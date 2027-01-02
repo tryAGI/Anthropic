@@ -46,7 +46,7 @@ namespace Anthropic
 
         /// <summary>
         /// The new workspace scope, in the same form as on create. The field can't be `null`.<br/>
-        /// The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again.
+        /// The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("workspaces")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaTelemetryDestinationWorkspacesParamsJsonConverter))]
@@ -83,7 +83,7 @@ namespace Anthropic
         /// </param>
         /// <param name="workspaces">
         /// The new workspace scope, in the same form as on create. The field can't be `null`.<br/>
-        /// The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again.
+        /// The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

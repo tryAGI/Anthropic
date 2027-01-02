@@ -9,64 +9,25 @@ namespace Anthropic
         /// [Legacy] Get a report of your organization's Messages API usage, aggregated into time buckets.<br/>
         /// This endpoint is part of the legacy Usage and Cost API. For new integrations, use [`GET /v1/organizations/analytics/usage`](/docs/en/api/beta/organization/analytics/usage/list) in the Usage and Cost Analytics API instead. To move an existing integration, see [Migrate from the Usage and Cost API](/docs/en/manage-claude/usage-cost-analytics-api#migrate-from-usage-cost-api).
         /// </summary>
-        /// <param name="limit">
-        /// Maximum number of time buckets to return in the response.<br/>
-        /// The default and max limits depend on `bucket_width`:<br/>
-        /// • `"1d"`: Default of 7 days, maximum of 31 days<br/>
-        /// • `"1h"`: Default of 24 hours, maximum of 168 hours<br/>
-        /// • `"1m"`: Default of 60 minutes, maximum of 1440 minutes
-        /// </param>
-        /// <param name="page">
-        /// Optionally set to the `next_page` token from the previous response.
-        /// </param>
-        /// <param name="startingAt">
-        /// Time buckets that start on or after this RFC 3339 timestamp will be returned.<br/>
-        /// Each time bucket will be snapped to the start of the minute/hour/day in UTC.
-        /// </param>
-        /// <param name="endingAt">
-        /// Time buckets that end before this RFC 3339 timestamp will be returned.
-        /// </param>
-        /// <param name="apiKeyIds">
-        /// Restrict usage returned to the specified API key ID(s).
-        /// </param>
-        /// <param name="workspaceIds">
-        /// Restrict usage returned to the specified workspace ID(s).
-        /// </param>
-        /// <param name="accountIds">
-        /// Restrict usage returned to the specified user account ID(s).
-        /// </param>
-        /// <param name="serviceAccountIds">
-        /// Restrict usage returned to the specified service account ID(s).
-        /// </param>
-        /// <param name="models">
-        /// Restrict usage returned to the specified model(s).
-        /// </param>
-        /// <param name="serviceTiers">
-        /// Restrict usage returned to the specified service tier(s).
-        /// </param>
-        /// <param name="contextWindow">
-        /// Restrict usage returned to the specified context window(s).
-        /// </param>
-        /// <param name="inferenceGeos">
-        /// Restrict usage returned to the specified inference geo(s). Use `not_available` for models that do not support specifying `inference_geo`.
-        /// </param>
-        /// <param name="speeds">
-        /// Restrict usage returned to the specified speed(s).
-        /// </param>
-        /// <param name="groupBy">
-        /// Group by any subset of the available options.
-        /// </param>
+        /// <param name="limit"></param>
+        /// <param name="page"></param>
+        /// <param name="startingAt"></param>
+        /// <param name="endingAt"></param>
+        /// <param name="apiKeyIds"></param>
+        /// <param name="workspaceIds"></param>
+        /// <param name="accountIds"></param>
+        /// <param name="serviceAccountIds"></param>
+        /// <param name="models"></param>
+        /// <param name="serviceTiers"></param>
+        /// <param name="contextWindow"></param>
+        /// <param name="inferenceGeos"></param>
+        /// <param name="speeds"></param>
+        /// <param name="groupBy"></param>
         /// <param name="bucketWidth">
-        /// Time granularity of the response data.<br/>
         /// Default Value: 1d
         /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -95,64 +56,25 @@ namespace Anthropic
         /// [Legacy] Get a report of your organization's Messages API usage, aggregated into time buckets.<br/>
         /// This endpoint is part of the legacy Usage and Cost API. For new integrations, use [`GET /v1/organizations/analytics/usage`](/docs/en/api/beta/organization/analytics/usage/list) in the Usage and Cost Analytics API instead. To move an existing integration, see [Migrate from the Usage and Cost API](/docs/en/manage-claude/usage-cost-analytics-api#migrate-from-usage-cost-api).
         /// </summary>
-        /// <param name="limit">
-        /// Maximum number of time buckets to return in the response.<br/>
-        /// The default and max limits depend on `bucket_width`:<br/>
-        /// • `"1d"`: Default of 7 days, maximum of 31 days<br/>
-        /// • `"1h"`: Default of 24 hours, maximum of 168 hours<br/>
-        /// • `"1m"`: Default of 60 minutes, maximum of 1440 minutes
-        /// </param>
-        /// <param name="page">
-        /// Optionally set to the `next_page` token from the previous response.
-        /// </param>
-        /// <param name="startingAt">
-        /// Time buckets that start on or after this RFC 3339 timestamp will be returned.<br/>
-        /// Each time bucket will be snapped to the start of the minute/hour/day in UTC.
-        /// </param>
-        /// <param name="endingAt">
-        /// Time buckets that end before this RFC 3339 timestamp will be returned.
-        /// </param>
-        /// <param name="apiKeyIds">
-        /// Restrict usage returned to the specified API key ID(s).
-        /// </param>
-        /// <param name="workspaceIds">
-        /// Restrict usage returned to the specified workspace ID(s).
-        /// </param>
-        /// <param name="accountIds">
-        /// Restrict usage returned to the specified user account ID(s).
-        /// </param>
-        /// <param name="serviceAccountIds">
-        /// Restrict usage returned to the specified service account ID(s).
-        /// </param>
-        /// <param name="models">
-        /// Restrict usage returned to the specified model(s).
-        /// </param>
-        /// <param name="serviceTiers">
-        /// Restrict usage returned to the specified service tier(s).
-        /// </param>
-        /// <param name="contextWindow">
-        /// Restrict usage returned to the specified context window(s).
-        /// </param>
-        /// <param name="inferenceGeos">
-        /// Restrict usage returned to the specified inference geo(s). Use `not_available` for models that do not support specifying `inference_geo`.
-        /// </param>
-        /// <param name="speeds">
-        /// Restrict usage returned to the specified speed(s).
-        /// </param>
-        /// <param name="groupBy">
-        /// Group by any subset of the available options.
-        /// </param>
+        /// <param name="limit"></param>
+        /// <param name="page"></param>
+        /// <param name="startingAt"></param>
+        /// <param name="endingAt"></param>
+        /// <param name="apiKeyIds"></param>
+        /// <param name="workspaceIds"></param>
+        /// <param name="accountIds"></param>
+        /// <param name="serviceAccountIds"></param>
+        /// <param name="models"></param>
+        /// <param name="serviceTiers"></param>
+        /// <param name="contextWindow"></param>
+        /// <param name="inferenceGeos"></param>
+        /// <param name="speeds"></param>
+        /// <param name="groupBy"></param>
         /// <param name="bucketWidth">
-        /// Time granularity of the response data.<br/>
         /// Default Value: 1d
         /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -180,61 +102,24 @@ namespace Anthropic
         /// <summary>
         /// Wraps BetaGetMessagesUsageReportV1OrganizationsUsageReportMessagesGetAsync as an IAsyncEnumerable&lt;global::Anthropic.BetaMessagesUsageReportTimeBucket&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="limit">
-        /// Maximum number of time buckets to return in the response.<br/>
-        /// The default and max limits depend on `bucket_width`:<br/>
-        /// • `"1d"`: Default of 7 days, maximum of 31 days<br/>
-        /// • `"1h"`: Default of 24 hours, maximum of 168 hours<br/>
-        /// • `"1m"`: Default of 60 minutes, maximum of 1440 minutes
-        /// </param>
-        /// <param name="startingAt">
-        /// Time buckets that start on or after this RFC 3339 timestamp will be returned.<br/>
-        /// Each time bucket will be snapped to the start of the minute/hour/day in UTC.
-        /// </param>
-        /// <param name="endingAt">
-        /// Time buckets that end before this RFC 3339 timestamp will be returned.
-        /// </param>
-        /// <param name="apiKeyIds">
-        /// Restrict usage returned to the specified API key ID(s).
-        /// </param>
-        /// <param name="workspaceIds">
-        /// Restrict usage returned to the specified workspace ID(s).
-        /// </param>
-        /// <param name="accountIds">
-        /// Restrict usage returned to the specified user account ID(s).
-        /// </param>
-        /// <param name="serviceAccountIds">
-        /// Restrict usage returned to the specified service account ID(s).
-        /// </param>
-        /// <param name="models">
-        /// Restrict usage returned to the specified model(s).
-        /// </param>
-        /// <param name="serviceTiers">
-        /// Restrict usage returned to the specified service tier(s).
-        /// </param>
-        /// <param name="contextWindow">
-        /// Restrict usage returned to the specified context window(s).
-        /// </param>
-        /// <param name="inferenceGeos">
-        /// Restrict usage returned to the specified inference geo(s). Use `not_available` for models that do not support specifying `inference_geo`.
-        /// </param>
-        /// <param name="speeds">
-        /// Restrict usage returned to the specified speed(s).
-        /// </param>
-        /// <param name="groupBy">
-        /// Group by any subset of the available options.
-        /// </param>
+        /// <param name="limit"></param>
+        /// <param name="startingAt"></param>
+        /// <param name="endingAt"></param>
+        /// <param name="apiKeyIds"></param>
+        /// <param name="workspaceIds"></param>
+        /// <param name="accountIds"></param>
+        /// <param name="serviceAccountIds"></param>
+        /// <param name="models"></param>
+        /// <param name="serviceTiers"></param>
+        /// <param name="contextWindow"></param>
+        /// <param name="inferenceGeos"></param>
+        /// <param name="speeds"></param>
+        /// <param name="groupBy"></param>
         /// <param name="bucketWidth">
-        /// Time granularity of the response data.<br/>
         /// Default Value: 1d
         /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.BetaMessagesUsageReportTimeBucket> BetaGetMessagesUsageReportV1OrganizationsUsageReportMessagesGetAutoPagingAsync(

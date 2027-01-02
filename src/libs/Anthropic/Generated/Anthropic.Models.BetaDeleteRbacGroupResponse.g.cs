@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -14,6 +16,13 @@ namespace Anthropic
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the RBAC Group.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("rbac_group_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string RbacGroupId { get; set; }
 
         /// <summary>
         /// Deleted object type.<br/>
@@ -36,6 +45,9 @@ namespace Anthropic
         /// <param name="id">
         /// ID of the RBAC Group.
         /// </param>
+        /// <param name="rbacGroupId">
+        /// ID of the RBAC Group.
+        /// </param>
         /// <param name="type">
         /// Deleted object type.<br/>
         /// For RBAC Groups, this is always `"rbac_group_deleted"`.<br/>
@@ -46,9 +58,11 @@ namespace Anthropic
 #endif
         public BetaDeleteRbacGroupResponse(
             string id,
+            string rbacGroupId,
             string type = "rbac_group_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.RbacGroupId = rbacGroupId ?? throw new global::System.ArgumentNullException(nameof(rbacGroupId));
             this.Type = type;
         }
 
@@ -57,18 +71,6 @@ namespace Anthropic
         /// </summary>
         public BetaDeleteRbacGroupResponse()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaDeleteRbacGroupResponse"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaDeleteRbacGroupResponse FromId(string id)
-        {
-            return new BetaDeleteRbacGroupResponse
-            {
-                Id = id,
-            };
         }
 
     }

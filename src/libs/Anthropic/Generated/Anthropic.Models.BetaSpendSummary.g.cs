@@ -23,6 +23,12 @@ namespace Anthropic
         public string? Amount { get; set; }
 
         /// <summary>
+        /// The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("auto_raise")]
+        public global::Anthropic.BetaSpendLimitAutoRaise? AutoRaise { get; set; }
+
+        /// <summary>
         /// ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("currency")]
@@ -48,17 +54,17 @@ namespace Anthropic
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("scope")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.Scope4JsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.Scope5JsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.Scope4 Scope { get; set; }
+        public required global::Anthropic.Scope5 Scope { get; set; }
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("source")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.Source7JsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.Source2JsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.Source7 Source { get; set; }
+        public required global::Anthropic.Source2 Source { get; set; }
 
         /// <summary>
         ///
@@ -92,6 +98,9 @@ namespace Anthropic
         /// <param name="amount">
         /// Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
         /// </param>
+        /// <param name="autoRaise">
+        /// The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -100,13 +109,15 @@ namespace Anthropic
             string currency,
             global::Anthropic.BetaSpendLimitPeriod period,
             string periodToDateSpend,
-            global::Anthropic.Scope4 scope,
-            global::Anthropic.Source7 source,
+            global::Anthropic.Scope5 scope,
+            global::Anthropic.Source2 source,
             string spendLimitId,
-            string? amount)
+            string? amount,
+            global::Anthropic.BetaSpendLimitAutoRaise? autoRaise)
         {
             this.Actor = actor;
             this.Amount = amount;
+            this.AutoRaise = autoRaise;
             this.Currency = currency ?? throw new global::System.ArgumentNullException(nameof(currency));
             this.Period = period;
             this.PeriodToDateSpend = periodToDateSpend ?? throw new global::System.ArgumentNullException(nameof(periodToDateSpend));

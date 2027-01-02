@@ -14,16 +14,9 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference` requires a Console<br/>
         /// session.
         /// </summary>
-        /// <param name="federationIssuerId">
-        /// ID of the federation issuer to update.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationIssuerId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -46,16 +39,9 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference` requires a Console<br/>
         /// session.
         /// </summary>
-        /// <param name="federationIssuerId">
-        /// ID of the federation issuer to update.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationIssuerId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -78,16 +64,9 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference` requires a Console<br/>
         /// session.
         /// </summary>
-        /// <param name="federationIssuerId">
-        /// ID of the federation issuer to update.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationIssuerId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="checkJti">
         /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
         /// </param>
@@ -115,7 +94,7 @@ namespace Anthropic
             string? anthropicVersion = default,
             bool? checkJti = default,
             string? issuerUrl = default,
-            global::Anthropic.JwksVariant1? jwks = default,
+            global::Anthropic.JwksVariant12? jwks = default,
             bool? jwksPollingDisabled = default,
             int? maxJwtLifetimeSeconds = default,
             string? name = default,

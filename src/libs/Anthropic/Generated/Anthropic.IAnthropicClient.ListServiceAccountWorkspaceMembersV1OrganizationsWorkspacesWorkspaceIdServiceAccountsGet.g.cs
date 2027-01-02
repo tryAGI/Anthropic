@@ -15,20 +15,12 @@ namespace Anthropic
         /// included in this list. Memberships of archived service accounts are<br/>
         /// omitted from the results.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
+        /// <param name="workspaceId"></param>
         /// <param name="limit">
-        /// Number of results per page.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="page"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -50,20 +42,12 @@ namespace Anthropic
         /// included in this list. Memberships of archived service accounts are<br/>
         /// omitted from the results.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
+        /// <param name="workspaceId"></param>
         /// <param name="limit">
-        /// Number of results per page.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="page"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -78,17 +62,11 @@ namespace Anthropic
         /// <summary>
         /// Wraps ListServiceAccountWorkspaceMembersV1OrganizationsWorkspacesWorkspaceIdServiceAccountsGetAsync as an IAsyncEnumerable&lt;global::Anthropic.ServiceAccountWorkspaceMember&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="workspaceId">
-        /// ID of the workspace.
-        /// </param>
+        /// <param name="workspaceId"></param>
         /// <param name="limit">
-        /// Number of results per page.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.ServiceAccountWorkspaceMember> ListServiceAccountWorkspaceMembersV1OrganizationsWorkspacesWorkspaceIdServiceAccountsGetAutoPagingAsync(

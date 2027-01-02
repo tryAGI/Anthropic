@@ -1,11 +1,13 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
 {
     /// <summary>
     /// Confirmation of a deleted vault.<br/>
-    /// Example: {"type":"vault_deleted","id":"vlt_011CZkZDLs7fYzm1hXNPeRjv"}
+    /// Example: {"type":"vault_deleted","vault_id":"vlt_011CZkZDLs7fYzm1hXNPeRjv","id":"vlt_011CZkZDLs7fYzm1hXNPeRjv"}
     /// </summary>
     public sealed partial class BetaManagedAgentsDeletedVault
     {
@@ -15,6 +17,13 @@ namespace Anthropic
         /// <default>"vault_deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; } = "vault_deleted";
+
+        /// <summary>
+        /// The unique ID of the deleted vault (`vlt_...`).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("vault_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string VaultId { get; set; }
 
         /// <summary>
         /// The unique ID of the deleted vault (`vlt_...`).
@@ -32,6 +41,9 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaManagedAgentsDeletedVault" /> class.
         /// </summary>
+        /// <param name="vaultId">
+        /// The unique ID of the deleted vault (`vlt_...`).
+        /// </param>
         /// <param name="id">
         /// The unique ID of the deleted vault (`vlt_...`).
         /// </param>
@@ -40,10 +52,12 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaManagedAgentsDeletedVault(
+            string vaultId,
             string id,
             string type = "vault_deleted")
         {
             this.Type = type;
+            this.VaultId = vaultId ?? throw new global::System.ArgumentNullException(nameof(vaultId));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
         }
 
@@ -52,18 +66,6 @@ namespace Anthropic
         /// </summary>
         public BetaManagedAgentsDeletedVault()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaManagedAgentsDeletedVault"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaManagedAgentsDeletedVault FromId(string id)
-        {
-            return new BetaManagedAgentsDeletedVault
-            {
-                Id = id,
-            };
         }
 
     }

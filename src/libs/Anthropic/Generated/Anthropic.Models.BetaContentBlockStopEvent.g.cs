@@ -9,6 +9,12 @@ namespace Anthropic
     public sealed partial class BetaContentBlockStopEvent
     {
         /// <summary>
+        /// `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("incomplete")]
+        public bool? Incomplete { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("index")]
@@ -32,6 +38,9 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaContentBlockStopEvent" /> class.
         /// </summary>
         /// <param name="index"></param>
+        /// <param name="incomplete">
+        /// `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`.
+        /// </param>
         /// <param name="type">
         /// Default Value: content_block_stop
         /// </param>
@@ -40,8 +49,10 @@ namespace Anthropic
 #endif
         public BetaContentBlockStopEvent(
             int index,
+            bool? incomplete,
             string type = "content_block_stop")
         {
+            this.Incomplete = incomplete;
             this.Index = index;
             this.Type = type;
         }

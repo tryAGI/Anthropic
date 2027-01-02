@@ -16,7 +16,7 @@ namespace Anthropic
         public string Type { get; set; } = "agent_toolset_20260401";
 
         /// <summary>
-        /// Resolved default configuration for agent tools.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("default_config")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -38,9 +38,7 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaManagedAgentsAgentToolset20260401" /> class.
         /// </summary>
-        /// <param name="defaultConfig">
-        /// Resolved default configuration for agent tools.
-        /// </param>
+        /// <param name="defaultConfig"></param>
         /// <param name="configs"></param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER

@@ -31,7 +31,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.ArchiveWorkspaceV1OrganizationsWorkspacesWorkspaceIdArchivePostResponse))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0006.Create_ArchiveWorkspaceV1OrganizationsWorkspacesWorkspaceIdArchivePostResponse(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0007.Create_ArchiveWorkspaceV1OrganizationsWorkspacesWorkspaceIdArchivePostResponse(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

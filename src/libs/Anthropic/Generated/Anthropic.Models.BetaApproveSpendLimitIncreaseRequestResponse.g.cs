@@ -39,6 +39,12 @@ namespace Anthropic
         public required global::Anthropic.BetaSpendLimitPeriod Period { get; set; }
 
         /// <summary>
+        /// How the request was resolved, or `null` while it is pending.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("resolution")]
+        public global::Anthropic.BetaSpendLimitIncreaseRequestResolution? Resolution { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("resolved_at")]
@@ -93,6 +99,9 @@ namespace Anthropic
         /// <param name="id"></param>
         /// <param name="period"></param>
         /// <param name="status"></param>
+        /// <param name="resolution">
+        /// How the request was resolved, or `null` while it is pending.
+        /// </param>
         /// <param name="resolvedAt"></param>
         /// <param name="resolvedBy"></param>
         /// <param name="spendLimit"></param>
@@ -109,6 +118,7 @@ namespace Anthropic
             string id,
             global::Anthropic.BetaSpendLimitPeriod period,
             global::Anthropic.BetaSpendLimitIncreaseRequestStatus status,
+            global::Anthropic.BetaSpendLimitIncreaseRequestResolution? resolution,
             global::System.DateTime? resolvedAt,
             global::Anthropic.BetaSpendLimitIncreaseRequestResolvedBy? resolvedBy,
             global::Anthropic.BetaSpendLimit? spendLimit,
@@ -119,6 +129,7 @@ namespace Anthropic
             this.CreatedAt = createdAt;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Period = period;
+            this.Resolution = resolution;
             this.ResolvedAt = resolvedAt;
             this.ResolvedBy = resolvedBy;
             this.SpendLimit = spendLimit;

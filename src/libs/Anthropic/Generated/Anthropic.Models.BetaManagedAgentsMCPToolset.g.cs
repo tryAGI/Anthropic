@@ -23,7 +23,7 @@ namespace Anthropic
         public required string McpServerName { get; set; }
 
         /// <summary>
-        /// Resolved default configuration for all tools from an MCP server.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("default_config")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -46,9 +46,7 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaManagedAgentsMCPToolset" /> class.
         /// </summary>
         /// <param name="mcpServerName"></param>
-        /// <param name="defaultConfig">
-        /// Resolved default configuration for all tools from an MCP server.
-        /// </param>
+        /// <param name="defaultConfig"></param>
         /// <param name="configs"></param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER

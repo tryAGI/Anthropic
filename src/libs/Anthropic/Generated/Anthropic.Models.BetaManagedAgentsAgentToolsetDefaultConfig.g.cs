@@ -16,7 +16,7 @@ namespace Anthropic
         public required bool Enabled { get; set; }
 
         /// <summary>
-        /// Permission policy for tool execution.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("permission_policy")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaManagedAgentsPermissionPolicyJsonConverter))]
@@ -33,9 +33,7 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaManagedAgentsAgentToolsetDefaultConfig" /> class.
         /// </summary>
         /// <param name="enabled"></param>
-        /// <param name="permissionPolicy">
-        /// Permission policy for tool execution.
-        /// </param>
+        /// <param name="permissionPolicy"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

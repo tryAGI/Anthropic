@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -25,6 +27,13 @@ namespace Anthropic
         public string Type { get; set; } = "user_deleted";
 
         /// <summary>
+        /// ID of the User.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("user_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string UserId { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -34,6 +43,9 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="DeleteUserResponse" /> class.
         /// </summary>
         /// <param name="id">
+        /// ID of the User.
+        /// </param>
+        /// <param name="userId">
         /// ID of the User.
         /// </param>
         /// <param name="type">
@@ -46,10 +58,12 @@ namespace Anthropic
 #endif
         public DeleteUserResponse(
             string id,
+            string userId,
             string type = "user_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;
+            this.UserId = userId ?? throw new global::System.ArgumentNullException(nameof(userId));
         }
 
         /// <summary>
@@ -57,18 +71,6 @@ namespace Anthropic
         /// </summary>
         public DeleteUserResponse()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="DeleteUserResponse"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static DeleteUserResponse FromId(string id)
-        {
-            return new DeleteUserResponse
-            {
-                Id = id,
-            };
         }
 
     }

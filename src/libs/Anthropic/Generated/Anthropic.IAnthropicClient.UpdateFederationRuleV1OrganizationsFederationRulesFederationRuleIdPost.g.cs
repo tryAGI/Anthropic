@@ -24,13 +24,8 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference`; other scopes require a<br/>
         /// Console session.
         /// </summary>
-        /// <param name="federationRuleId">
-        /// ID of the federation rule to update.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationRuleId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -62,13 +57,8 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference`; other scopes require a<br/>
         /// Console session.
         /// </summary>
-        /// <param name="federationRuleId">
-        /// ID of the federation rule to update.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationRuleId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -100,13 +90,8 @@ namespace Anthropic
         /// `workspace:developer` or `workspace:inference`; other scopes require a<br/>
         /// Console session.
         /// </summary>
-        /// <param name="federationRuleId">
-        /// ID of the federation rule to update.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="federationRuleId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="appliesToAllWorkspaces">
         /// When true, enables this rule for every workspace in the org (including workspaces created later). Setting `false` is rejected with 400 if no workspace would remain enabled; a rule with only a legacy `workspace_id` binding continues to mint.
         /// </param>

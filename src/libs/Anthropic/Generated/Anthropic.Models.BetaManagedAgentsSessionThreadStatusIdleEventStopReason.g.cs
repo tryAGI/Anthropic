@@ -52,7 +52,7 @@ namespace Anthropic
             : throw new global::System.InvalidOperationException($"Expected union variant 'EndTurn' but the value was {ToString()}.");
 
         /// <summary>
-        /// The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+        /// The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::Anthropic.BetaManagedAgentsSessionRequiresAction? RequiresAction { get; init; }

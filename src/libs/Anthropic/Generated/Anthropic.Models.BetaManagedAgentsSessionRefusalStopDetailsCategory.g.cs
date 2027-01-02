@@ -15,6 +15,10 @@ namespace Anthropic
         /// <summary>
         ///
         /// </summary>
+        Cryptanalysis,
+        /// <summary>
+        ///
+        /// </summary>
         Cyber,
         /// <summary>
         ///
@@ -43,6 +47,7 @@ namespace Anthropic
             return value switch
             {
                 BetaManagedAgentsSessionRefusalStopDetailsCategory.Bio => "bio",
+                BetaManagedAgentsSessionRefusalStopDetailsCategory.Cryptanalysis => "cryptanalysis",
                 BetaManagedAgentsSessionRefusalStopDetailsCategory.Cyber => "cyber",
                 BetaManagedAgentsSessionRefusalStopDetailsCategory.FrontierLlm => "frontier_llm",
                 BetaManagedAgentsSessionRefusalStopDetailsCategory.GeneralHarms => "general_harms",
@@ -58,6 +63,7 @@ namespace Anthropic
             return value switch
             {
                 "bio" => BetaManagedAgentsSessionRefusalStopDetailsCategory.Bio,
+                "cryptanalysis" => BetaManagedAgentsSessionRefusalStopDetailsCategory.Cryptanalysis,
                 "cyber" => BetaManagedAgentsSessionRefusalStopDetailsCategory.Cyber,
                 "frontier_llm" => BetaManagedAgentsSessionRefusalStopDetailsCategory.FrontierLlm,
                 "general_harms" => BetaManagedAgentsSessionRefusalStopDetailsCategory.GeneralHarms,

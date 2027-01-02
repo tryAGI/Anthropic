@@ -79,6 +79,13 @@ namespace Anthropic
         public string? RecommendedModel { get; set; }
 
         /// <summary>
+        /// Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("resumption")]
+        public global::Anthropic.ResumptionVariant1? Resumption { get; set; }
+
+        /// <summary>
         /// Default Value: refusal
         /// </summary>
         /// <default>"refusal"</default>
@@ -149,6 +156,10 @@ namespace Anthropic
         /// The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="resumption">
+        /// Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="type">
         /// Default Value: refusal
         /// </param>
@@ -161,6 +172,7 @@ namespace Anthropic
             string? fallbackCreditToken,
             bool? fallbackHasPrefillClaim,
             string? recommendedModel,
+            global::Anthropic.ResumptionVariant1? resumption,
             string type = "refusal")
         {
             this.Category = category;
@@ -168,6 +180,7 @@ namespace Anthropic
             this.FallbackCreditToken = fallbackCreditToken;
             this.FallbackHasPrefillClaim = fallbackHasPrefillClaim;
             this.RecommendedModel = recommendedModel;
+            this.Resumption = resumption;
             this.Type = type;
         }
 

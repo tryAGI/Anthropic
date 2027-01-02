@@ -570,10 +570,11 @@ namespace Anthropic
             : throw new global::System.InvalidOperationException($"Expected union variant 'ContainerUpload' but the value was {ToString()}.");
 
         /// <summary>
-        /// A compaction block returned when autocompact is triggered.<br/>
-        /// When content is None, it indicates the compaction failed to produce a valid<br/>
-        /// summary (e.g., malformed output from the model). Clients may round-trip<br/>
-        /// compaction blocks with null content; the server treats them as no-ops.
+        /// A summary that stands in for the messages it summarizes.<br/>
+        /// A block that carries a `signature` (the compact-2026-09-04 beta) never has<br/>
+        /// null content. A block without a `signature` has null content when no<br/>
+        /// summary was produced. A block with null content can be sent back as<br/>
+        /// returned, and the server ignores it.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::Anthropic.BetaResponseCompactionBlock? Compaction { get; init; }

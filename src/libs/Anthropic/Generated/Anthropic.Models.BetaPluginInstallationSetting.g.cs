@@ -21,9 +21,9 @@ namespace Anthropic
         /// The setting the target holds for this Plugin. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("installation_preference")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaPluginInstallationSettingInstallationPreferenceJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaPluginInstallationPreferenceJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.BetaPluginInstallationSettingInstallationPreference InstallationPreference { get; set; }
+        public required global::Anthropic.BetaPluginInstallationPreference InstallationPreference { get; set; }
 
         /// <summary>
         /// The Plugin's ID.
@@ -33,12 +33,12 @@ namespace Anthropic
         public required string PluginId { get; set; }
 
         /// <summary>
-        /// Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting); `organization_member` does not occur here.
+        /// Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("target")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.TargetJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaPluginInstallationTargetJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Anthropic.Target Target { get; set; }
+        public required global::Anthropic.BetaPluginInstallationTarget Target { get; set; }
 
         /// <summary>
         /// Always `plugin_installation_setting`.<br/>
@@ -74,7 +74,7 @@ namespace Anthropic
         /// The Plugin's ID.
         /// </param>
         /// <param name="target">
-        /// Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting); `organization_member` does not occur here.
+        /// Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting).
         /// </param>
         /// <param name="updatedAt">
         /// When its setting last changed.
@@ -88,9 +88,9 @@ namespace Anthropic
 #endif
         public BetaPluginInstallationSetting(
             global::System.DateTime createdAt,
-            global::Anthropic.BetaPluginInstallationSettingInstallationPreference installationPreference,
+            global::Anthropic.BetaPluginInstallationPreference installationPreference,
             string pluginId,
-            global::Anthropic.Target target,
+            global::Anthropic.BetaPluginInstallationTarget target,
             global::System.DateTime updatedAt,
             string type = "plugin_installation_setting")
         {

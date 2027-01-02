@@ -4,7 +4,7 @@
 namespace Anthropic
 {
     /// <summary>
-    /// Frontier intelligence for cybersecurity and life sciences research, available through verification programs
+    /// Efficient model for coding and agents
     /// </summary>
     public sealed partial class ModelVariant2
     {

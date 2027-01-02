@@ -296,6 +296,11 @@ namespace Anthropic.JsonConverters
             if (__jsonProps.Contains("mcp_server_name")) __score27++;
             if (__jsonProps.Contains("tools")) __score27++;
             if (__jsonProps.Contains("type")) __score27++;
+            var __score28 = 0;
+            if (__jsonProps.Contains("cache_control")) __score28++;
+            if (__jsonProps.Contains("max_wait_seconds")) __score28++;
+            if (__jsonProps.Contains("name")) __score28++;
+            if (__jsonProps.Contains("type")) __score28++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -326,6 +331,7 @@ namespace Anthropic.JsonConverters
             if (__score25 > __bestScore) { __bestScore = __score25; __bestIndex = 25; }
             if (__score26 > __bestScore) { __bestScore = __score26; __bestIndex = 26; }
             if (__score27 > __bestScore) { __bestScore = __score27; __bestIndex = 27; }
+            if (__score28 > __bestScore) { __bestScore = __score28; __bestIndex = 28; }
 
             global::Anthropic.BetaTool? tool = default;
             global::Anthropic.BetaBashTool20241022? bashTool20241022 = default;
@@ -355,6 +361,7 @@ namespace Anthropic.JsonConverters
             global::Anthropic.BetaToolSearchToolBM2520251119? toolSearchToolBM2520251119 = default;
             global::Anthropic.BetaToolSearchToolRegex20251119? toolSearchToolRegex20251119 = default;
             global::Anthropic.BetaMCPToolset? mCPToolset = default;
+            global::Anthropic.BetaWaitTool20261101? waitTool20261101 = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -889,9 +896,28 @@ namespace Anthropic.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+                else if (__bestIndex == 28)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaWaitTool20261101), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaWaitTool20261101> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaWaitTool20261101).Name}");
+                        waitTool20261101 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -912,7 +938,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -933,7 +959,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -954,7 +980,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -975,7 +1001,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -996,7 +1022,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1017,7 +1043,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1038,7 +1064,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1059,7 +1085,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1080,7 +1106,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1101,7 +1127,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1122,7 +1148,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1143,7 +1169,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1164,7 +1190,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1185,7 +1211,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1206,7 +1232,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1227,7 +1253,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1248,7 +1274,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1269,7 +1295,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1290,7 +1316,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1311,7 +1337,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1332,7 +1358,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1353,7 +1379,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1374,7 +1400,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1395,7 +1421,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1416,7 +1442,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1437,7 +1463,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1458,7 +1484,7 @@ namespace Anthropic.JsonConverters
                 }
             }
 
-            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null)
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
             {
                 try
                 {
@@ -1466,6 +1492,27 @@ namespace Anthropic.JsonConverters
                     var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaMCPToolset), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaMCPToolset> ??
                                    throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaMCPToolset).Name}");
                     mCPToolset = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (tool == null && bashTool20241022 == null && bashTool20250124 == null && codeExecutionTool20250522 == null && codeExecutionTool20250825 == null && codeExecutionTool20260120 == null && codeExecutionTool20260521 == null && browserToolset20260801 == null && computerUseTool20241022 == null && memoryTool20250818 == null && computerUseTool20250124 == null && textEditor20241022 == null && computerUseTool20251124 == null && computerToolset20260801 == null && textEditor20250124 == null && textEditor20250429 == null && textEditor20250728 == null && webSearchTool20250305 == null && webFetchTool20250910 == null && webSearchTool20260209 == null && webFetchTool20260209 == null && webFetchTool20260309 == null && webSearchTool20260318 == null && webFetchTool20260318 == null && advisorTool20260301 == null && toolSearchToolBM2520251119 == null && toolSearchToolRegex20251119 == null && mCPToolset == null && waitTool20261101 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaWaitTool20261101), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaWaitTool20261101> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaWaitTool20261101).Name}");
+                    waitTool20261101 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                 }
                 catch (global::System.Text.Json.JsonException)
                 {
@@ -1534,7 +1581,9 @@ namespace Anthropic.JsonConverters
 
                 toolSearchToolRegex20251119,
 
-                mCPToolset
+                mCPToolset,
+
+                waitTool20261101
                 );
 
             return __value;
@@ -1717,6 +1766,12 @@ namespace Anthropic.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaMCPToolset), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaMCPToolset?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaMCPToolset).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMCPToolset(), typeInfo);
+            }
+            else if (value.IsWaitTool20261101)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Anthropic.BetaWaitTool20261101), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Anthropic.BetaWaitTool20261101?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Anthropic.BetaWaitTool20261101).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWaitTool20261101(), typeInfo);
             }
         }
     }
