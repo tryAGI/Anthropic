@@ -12,13 +12,8 @@ namespace Anthropic
         /// the member was blocked on. Anthropic emails the requester unless<br/>
         /// `suppress_notification` is set.
         /// </summary>
-        /// <param name="spendLimitIncreaseRequestId">
-        /// ID of the spend limit increase request.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="spendLimitIncreaseRequestId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -38,13 +33,8 @@ namespace Anthropic
         /// the member was blocked on. Anthropic emails the requester unless<br/>
         /// `suppress_notification` is set.
         /// </summary>
-        /// <param name="spendLimitIncreaseRequestId">
-        /// ID of the spend limit increase request.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="spendLimitIncreaseRequestId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -64,13 +54,8 @@ namespace Anthropic
         /// the member was blocked on. Anthropic emails the requester unless<br/>
         /// `suppress_notification` is set.
         /// </summary>
-        /// <param name="spendLimitIncreaseRequestId">
-        /// ID of the spend limit increase request.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="spendLimitIncreaseRequestId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="amount">
         /// New per-user spend limit as a non-negative integer decimal string (minor units).
         /// </param>

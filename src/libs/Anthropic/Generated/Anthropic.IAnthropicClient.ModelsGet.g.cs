@@ -9,13 +9,8 @@ namespace Anthropic
         /// Get a specific model.<br/>
         /// The Models API response can be used to determine information about a specific model or resolve a model alias to a model ID.
         /// </summary>
-        /// <param name="modelId">
-        /// Model identifier or alias.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="modelId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -31,13 +26,8 @@ namespace Anthropic
         /// Get a specific model.<br/>
         /// The Models API response can be used to determine information about a specific model or resolve a model alias to a model ID.
         /// </summary>
-        /// <param name="modelId">
-        /// Model identifier or alias.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="modelId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

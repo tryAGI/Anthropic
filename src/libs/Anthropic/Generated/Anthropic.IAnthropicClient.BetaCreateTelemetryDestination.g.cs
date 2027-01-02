@@ -8,15 +8,10 @@ namespace Anthropic
         /// Create a Telemetry Destination<br/>
         /// Register an OpenTelemetry destination for the organization.<br/>
         /// The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -32,15 +27,10 @@ namespace Anthropic
         /// Create a Telemetry Destination<br/>
         /// Register an OpenTelemetry destination for the organization.<br/>
         /// The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -56,15 +46,10 @@ namespace Anthropic
         /// Create a Telemetry Destination<br/>
         /// Register an OpenTelemetry destination for the organization.<br/>
         /// The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="displayName">
         /// Human-readable name for the destination. Optional. 1 to 255 characters.
         /// </param>

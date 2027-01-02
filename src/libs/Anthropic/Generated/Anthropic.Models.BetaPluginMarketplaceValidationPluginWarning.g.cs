@@ -9,14 +9,14 @@ namespace Anthropic
     public sealed partial class BetaPluginMarketplaceValidationPluginWarning
     {
         /// <summary>
-        /// A stable identifier for the kind of warning.
+        /// A stable identifier for the kind of warning. `message` says what to do, if anything. More codes may be added.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("error_code")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string ErrorCode { get; set; }
 
         /// <summary>
-        /// What would be left out, and why.
+        /// What the warning is about, such as what would be left out and why.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("message")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -32,10 +32,10 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaPluginMarketplaceValidationPluginWarning" /> class.
         /// </summary>
         /// <param name="errorCode">
-        /// A stable identifier for the kind of warning.
+        /// A stable identifier for the kind of warning. `message` says what to do, if anything. More codes may be added.
         /// </param>
         /// <param name="message">
-        /// What would be left out, and why.
+        /// What the warning is about, such as what would be left out and why.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

@@ -4,7 +4,7 @@
 namespace Anthropic
 {
     /// <summary>
-    /// Frontier intelligence for ambitious work in coding, enterprise workflows, and the sciences
+    /// Powerful intelligence for coding, knowledge work, and long-running agents
     /// </summary>
     public sealed partial class BetaManagedAgentsModelVariant1
     {

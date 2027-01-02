@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -14,6 +16,13 @@ namespace Anthropic
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// The deleted Plugin's ID.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("plugin_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string PluginId { get; set; }
 
         /// <summary>
         /// Always `plugin_deleted`.<br/>
@@ -35,6 +44,9 @@ namespace Anthropic
         /// <param name="id">
         /// The deleted Plugin's ID.
         /// </param>
+        /// <param name="pluginId">
+        /// The deleted Plugin's ID.
+        /// </param>
         /// <param name="type">
         /// Always `plugin_deleted`.<br/>
         /// Default Value: plugin_deleted
@@ -44,9 +56,11 @@ namespace Anthropic
 #endif
         public BetaPluginDeleted(
             string id,
+            string pluginId,
             string type = "plugin_deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.PluginId = pluginId ?? throw new global::System.ArgumentNullException(nameof(pluginId));
             this.Type = type;
         }
 
@@ -55,18 +69,6 @@ namespace Anthropic
         /// </summary>
         public BetaPluginDeleted()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaPluginDeleted"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaPluginDeleted FromId(string id)
-        {
-            return new BetaPluginDeleted
-            {
-                Id = id,
-            };
         }
 
     }

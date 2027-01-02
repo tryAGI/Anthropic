@@ -31,7 +31,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.AddRbacGroupMemberV1OrganizationsRbacGroupsGroupIdMembersPostResponse))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0000.Create_AddRbacGroupMemberV1OrganizationsRbacGroupsGroupIdMembersPostResponse(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0001.Create_AddRbacGroupMemberV1OrganizationsRbacGroupsGroupIdMembersPostResponse(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

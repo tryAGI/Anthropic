@@ -14,13 +14,8 @@ namespace Anthropic
         /// workspace limits, but not its `usage_tier` limit. Deleting organization and<br/>
         /// workspace limits through the API is in an early access preview.
         /// </summary>
-        /// <param name="spendLimitId">
-        /// ID of the Spend Limit.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="spendLimitId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -39,13 +34,8 @@ namespace Anthropic
         /// workspace limits, but not its `usage_tier` limit. Deleting organization and<br/>
         /// workspace limits through the API is in an early access preview.
         /// </summary>
-        /// <param name="spendLimitId">
-        /// ID of the Spend Limit.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="spendLimitId"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>

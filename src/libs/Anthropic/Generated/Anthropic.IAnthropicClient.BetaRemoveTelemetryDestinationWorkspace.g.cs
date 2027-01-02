@@ -9,15 +9,10 @@ namespace Anthropic
         /// Remove one workspace from a destination's workspace list.<br/>
         /// Under `include` the workspace's spans stop going to the destination. Under `exclude` they start. An archived workspace can be removed too.<br/>
         /// The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="destinationId"></param>
         /// <param name="workspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -35,15 +30,10 @@ namespace Anthropic
         /// Remove one workspace from a destination's workspace list.<br/>
         /// Under `include` the workspace's spans stop going to the destination. Under `exclude` they start. An archived workspace can be removed too.<br/>
         /// The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.<br/>
-        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
-        /// </param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="destinationId"></param>
         /// <param name="workspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

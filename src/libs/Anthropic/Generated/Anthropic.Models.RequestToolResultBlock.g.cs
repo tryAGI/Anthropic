@@ -12,20 +12,27 @@ namespace Anthropic
         /// Create a cache control breakpoint at this content block.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cache_control")]
-        public global::Anthropic.CacheControlVariant174? CacheControl { get; set; }
+        public global::Anthropic.CacheControlVariant122? CacheControl { get; set; }
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("content")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<global::Anthropic.ContentVariant2Item2>>))]
-        public global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.ContentVariant2Item2>>? Content { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<global::Anthropic.ContentVariant2Item>>))]
+        public global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.ContentVariant2Item>>? Content { get; set; }
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("is_error")]
         public bool? IsError { get; set; }
+
+        /// <summary>
+        /// The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("status")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.ToolResultBlockParamStatusJsonConverter))]
+        public global::Anthropic.ToolResultBlockParamStatus? Status { get; set; }
 
         /// <summary>
         ///
@@ -62,6 +69,9 @@ namespace Anthropic
         /// </param>
         /// <param name="content"></param>
         /// <param name="isError"></param>
+        /// <param name="status">
+        /// The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+        /// </param>
         /// <param name="toolsetName">
         /// For a toolset member tool_result, the toolset family of the paired tool_use.
         /// </param>
@@ -71,15 +81,17 @@ namespace Anthropic
 #endif
         public RequestToolResultBlock(
             string toolUseId,
-            global::Anthropic.CacheControlVariant174? cacheControl,
-            global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.ContentVariant2Item2>>? content,
+            global::Anthropic.CacheControlVariant122? cacheControl,
+            global::Anthropic.AnyOf<string, global::System.Collections.Generic.IList<global::Anthropic.ContentVariant2Item>>? content,
             bool? isError,
+            global::Anthropic.ToolResultBlockParamStatus? status,
             string? toolsetName,
             string type = "tool_result")
         {
             this.CacheControl = cacheControl;
             this.Content = content;
             this.IsError = isError;
+            this.Status = status;
             this.ToolUseId = toolUseId ?? throw new global::System.ArgumentNullException(nameof(toolUseId));
             this.ToolsetName = toolsetName;
             this.Type = type;

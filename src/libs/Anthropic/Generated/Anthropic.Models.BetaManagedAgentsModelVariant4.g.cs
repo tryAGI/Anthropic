@@ -4,7 +4,7 @@
 namespace Anthropic
 {
     /// <summary>
-    /// Powerful intelligence for coding, knowledge work, and long-running agents
+    /// Fastest model for high-volume, real-time tasks
     /// </summary>
     public sealed partial class BetaManagedAgentsModelVariant4
     {

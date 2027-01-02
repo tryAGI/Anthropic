@@ -4,7 +4,8 @@
 namespace Anthropic
 {
     /// <summary>
-    /// Request parameters for creating a `deployment`.
+    /// Request parameters for creating a `deployment`.<br/>
+    /// Example: {"name":"Daily order report","agent":{"type":"agent","id":"agent_011CZkYpogX7uDKUyvBTophP"},"environment_id":"env_011CZkZ9X2dpNyB7HsEFoRfW","initial_events":[{"type":"user.message","content":[{"type":"text","text":"Compile yesterday\u0027s orders into report.md."}]}]}
     /// </summary>
     public sealed partial class BetaManagedAgentsCreateDeploymentParams
     {
@@ -74,6 +75,13 @@ namespace Anthropic
         public global::Anthropic.BetaManagedAgentsBudget? Budget { get; set; }
 
         /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to `{"type": "disabled"}`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("async_tools")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaManagedAgentsSessionAsyncToolsParamsJsonConverter))]
+        public global::Anthropic.BetaManagedAgentsSessionAsyncToolsParams? AsyncTools { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -112,6 +120,9 @@ namespace Anthropic
         /// <param name="budget">
         /// Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
         /// </param>
+        /// <param name="asyncTools">
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to `{"type": "disabled"}`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -125,7 +136,8 @@ namespace Anthropic
             global::System.Collections.Generic.IList<global::Anthropic.BetaManagedAgentsSessionResourceParams>? resources,
             global::System.Collections.Generic.Dictionary<string, string>? metadata,
             global::Anthropic.BetaManagedAgentsScheduleParams? schedule,
-            global::Anthropic.BetaManagedAgentsBudget? budget)
+            global::Anthropic.BetaManagedAgentsBudget? budget,
+            global::Anthropic.BetaManagedAgentsSessionAsyncToolsParams? asyncTools)
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description;
@@ -137,6 +149,7 @@ namespace Anthropic
             this.Metadata = metadata;
             this.Schedule = schedule;
             this.Budget = budget;
+            this.AsyncTools = asyncTools;
         }
 
         /// <summary>

@@ -8,31 +8,15 @@ namespace Anthropic
         /// List Invites<br/>
         /// List the organization's invites.
         /// </summary>
-        /// <param name="beforeId">
-        /// ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
-        /// </param>
-        /// <param name="afterId">
-        /// ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.
-        /// </param>
+        /// <param name="beforeId"></param>
+        /// <param name="afterId"></param>
         /// <param name="limit">
-        /// Number of items to return per page.<br/>
-        /// Defaults to `20`. Ranges from `1` to `1000`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="statuses">
-        /// Filter by Invite status. Repeatable; values are OR'ed together. Omit to return `pending`, `accepted`, and `expired` Invites alike.
-        /// </param>
-        /// <param name="email">
-        /// Filter by the email address the Invite was sent to. Matches the same way as the Users list's `email` filter (normalized, case-insensitive).
-        /// </param>
-        /// <param name="roles">
-        /// Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.<br/>
-        /// Accepted values depend on the organization type: Console and API organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="statuses"></param>
+        /// <param name="email"></param>
+        /// <param name="roles"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -50,31 +34,15 @@ namespace Anthropic
         /// List Invites<br/>
         /// List the organization's invites.
         /// </summary>
-        /// <param name="beforeId">
-        /// ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
-        /// </param>
-        /// <param name="afterId">
-        /// ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.
-        /// </param>
+        /// <param name="beforeId"></param>
+        /// <param name="afterId"></param>
         /// <param name="limit">
-        /// Number of items to return per page.<br/>
-        /// Defaults to `20`. Ranges from `1` to `1000`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="statuses">
-        /// Filter by Invite status. Repeatable; values are OR'ed together. Omit to return `pending`, `accepted`, and `expired` Invites alike.
-        /// </param>
-        /// <param name="email">
-        /// Filter by the email address the Invite was sent to. Matches the same way as the Users list's `email` filter (normalized, case-insensitive).
-        /// </param>
-        /// <param name="roles">
-        /// Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.<br/>
-        /// Accepted values depend on the organization type: Console and API organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="statuses"></param>
+        /// <param name="email"></param>
+        /// <param name="roles"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -92,28 +60,14 @@ namespace Anthropic
         /// <summary>
         /// Wraps ListInvitesV1OrganizationsInvitesGetAsync as an IAsyncEnumerable&lt;global::Anthropic.InviteSchema&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="beforeId">
-        /// ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
-        /// </param>
+        /// <param name="beforeId"></param>
         /// <param name="limit">
-        /// Number of items to return per page.<br/>
-        /// Defaults to `20`. Ranges from `1` to `1000`.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="statuses">
-        /// Filter by Invite status. Repeatable; values are OR'ed together. Omit to return `pending`, `accepted`, and `expired` Invites alike.
-        /// </param>
-        /// <param name="email">
-        /// Filter by the email address the Invite was sent to. Matches the same way as the Users list's `email` filter (normalized, case-insensitive).
-        /// </param>
-        /// <param name="roles">
-        /// Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.<br/>
-        /// Accepted values depend on the organization type: Console and API organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="statuses"></param>
+        /// <param name="email"></param>
+        /// <param name="roles"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="afterId">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.InviteSchema> ListInvitesV1OrganizationsInvitesGetAutoPagingAsync(

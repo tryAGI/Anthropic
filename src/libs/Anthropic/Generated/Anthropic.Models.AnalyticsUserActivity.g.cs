@@ -22,11 +22,35 @@ namespace Anthropic
         public required global::Anthropic.AnalyticsChatMetrics ChatMetrics { get; set; }
 
         /// <summary>
+        /// Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can't be read.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("claude_apps_tagged_request_count")]
+        public int? ClaudeAppsTaggedRequestCount { get; set; }
+
+        /// <summary>
         /// Claude Code activity metrics for a single user on a given day.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("claude_code_metrics")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::Anthropic.AnalyticsClaudeCodeMetrics ClaudeCodeMetrics { get; set; }
+
+        /// <summary>
+        /// Claude Tag activity in Slack by a user who has linked a Claude account. Activity by Slack users who have not linked an account appears only in the `/summaries` Claude Tag counts, so these rows do not add up to those counts. Omitted from the response on deployments that do not offer Claude Tag reporting.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("claude_tag_metrics")]
+        public global::Anthropic.AnalyticsClaudeTagMetrics? ClaudeTagMetrics { get; set; }
+
+        /// <summary>
+        /// Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("connector_file_download_count")]
+        public int? ConnectorFileDownloadCount { get; set; }
+
+        /// <summary>
+        /// Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("connector_file_upload_count")]
+        public int? ConnectorFileUploadCount { get; set; }
 
         /// <summary>
         /// Cowork activity metrics for a single user on a given day.
@@ -126,6 +150,18 @@ namespace Anthropic
         /// <param name="chatCoworkUnifiedMetrics">
         /// Activity recorded while the member had Chat and Cowork unified (Cowork's features inside claude.ai chat) turned on, split into `chat` (chat activity) and `sessions` (Cowork activity). Omitted from the response where Chat and Cowork unified is not available.
         /// </param>
+        /// <param name="claudeAppsTaggedRequestCount">
+        /// Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can't be read.
+        /// </param>
+        /// <param name="claudeTagMetrics">
+        /// Claude Tag activity in Slack by a user who has linked a Claude account. Activity by Slack users who have not linked an account appears only in the `/summaries` Claude Tag counts, so these rows do not add up to those counts. Omitted from the response on deployments that do not offer Claude Tag reporting.
+        /// </param>
+        /// <param name="connectorFileDownloadCount">
+        /// Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+        /// </param>
+        /// <param name="connectorFileUploadCount">
+        /// Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+        /// </param>
         /// <param name="distinctUserCount">
         /// Number of distinct active users represented by this row. Only set for grouped rollups (`group_by[]`); null for per-user rows. In date-range mode, recomputed as an exact distinct count of the group's active members over the requested window, never a sum of per-day values.
         /// </param>
@@ -153,6 +189,10 @@ namespace Anthropic
             global::Anthropic.AnalyticsScienceMetrics scienceMetrics,
             int webSearchCount,
             global::Anthropic.AnalyticsChatCoworkUnifiedMetrics? chatCoworkUnifiedMetrics,
+            int? claudeAppsTaggedRequestCount,
+            global::Anthropic.AnalyticsClaudeTagMetrics? claudeTagMetrics,
+            int? connectorFileDownloadCount,
+            int? connectorFileUploadCount,
             int? distinctUserCount,
             global::System.DateTime? lastActivityDate,
             string? rbacGroupId,
@@ -161,7 +201,11 @@ namespace Anthropic
         {
             this.ChatCoworkUnifiedMetrics = chatCoworkUnifiedMetrics;
             this.ChatMetrics = chatMetrics ?? throw new global::System.ArgumentNullException(nameof(chatMetrics));
+            this.ClaudeAppsTaggedRequestCount = claudeAppsTaggedRequestCount;
             this.ClaudeCodeMetrics = claudeCodeMetrics ?? throw new global::System.ArgumentNullException(nameof(claudeCodeMetrics));
+            this.ClaudeTagMetrics = claudeTagMetrics;
+            this.ConnectorFileDownloadCount = connectorFileDownloadCount;
+            this.ConnectorFileUploadCount = connectorFileUploadCount;
             this.CoworkMetrics = coworkMetrics ?? throw new global::System.ArgumentNullException(nameof(coworkMetrics));
             this.DesignMetrics = designMetrics ?? throw new global::System.ArgumentNullException(nameof(designMetrics));
             this.DistinctUserCount = distinctUserCount;

@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -16,11 +18,18 @@ namespace Anthropic
         public string Type { get; set; } = "user_profile.program_status_updated";
 
         /// <summary>
-        /// ID of the user profile that triggered the event.
+        /// ID of the resource named by the prefix of `type`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// ID of the user profile that triggered the event.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("user_profile_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string UserProfileId { get; set; }
 
         /// <summary>
         ///
@@ -39,6 +48,9 @@ namespace Anthropic
         /// Initializes a new instance of the <see cref="BetaWebhookUserProfileProgramStatusUpdatedEventData" /> class.
         /// </summary>
         /// <param name="id">
+        /// ID of the resource named by the prefix of `type`.
+        /// </param>
+        /// <param name="userProfileId">
         /// ID of the user profile that triggered the event.
         /// </param>
         /// <param name="organizationId"></param>
@@ -48,11 +60,13 @@ namespace Anthropic
 #endif
         public BetaWebhookUserProfileProgramStatusUpdatedEventData(
             string id,
+            string userProfileId,
             string organizationId,
             string type = "user_profile.program_status_updated")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.UserProfileId = userProfileId ?? throw new global::System.ArgumentNullException(nameof(userProfileId));
             this.OrganizationId = organizationId ?? throw new global::System.ArgumentNullException(nameof(organizationId));
         }
 

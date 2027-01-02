@@ -58,7 +58,7 @@ namespace Anthropic
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("content")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::Anthropic.ContentBlock2> Content { get; set; }
+        public required global::System.Collections.Generic.IList<global::Anthropic.ContentBlock> Content { get; set; }
 
         /// <summary>
         /// The model that will complete your prompt.<br/>
@@ -70,16 +70,17 @@ namespace Anthropic
         public required global::Anthropic.Model Model { get; set; }
 
         /// <summary>
-        /// The reason that we stopped.<br/>
-        /// This may be one the following values:<br/>
-        /// * `"end_turn"`: the model reached a natural stopping point<br/>
-        /// * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum<br/>
-        /// * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated<br/>
-        /// * `"tool_use"`: the model invoked one or more tools<br/>
-        /// * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.<br/>
-        /// * `"refusal"`: when streaming classifiers intervene to handle potential policy violations<br/>
-        /// * `"model_context_window_exceeded"`: we exceeded the model's context window<br/>
-        /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+        /// The reason the response stopped.<br/>
+        /// Possible values:<br/>
+        /// * `"end_turn"`: The model reached a natural stopping point.<br/>
+        /// * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.<br/>
+        /// * `"stop_sequence"`: The model generated one of your `stop_sequences`.<br/>
+        /// * `"tool_use"`: The model called one or more tools.<br/>
+        /// * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.<br/>
+        /// * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.<br/>
+        /// * `"model_context_window_exceeded"`: The model reached its context window limit.<br/>
+        /// * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.<br/>
+        /// This value is null only in the `message_start` event of a streaming response.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stop_reason")]
         public global::Anthropic.StopReason? StopReason { get; set; }
@@ -98,7 +99,7 @@ namespace Anthropic
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stop_details")]
-        public global::Anthropic.RefusalStopDetails? StopDetails { get; set; }
+        public global::Anthropic.StopDetails? StopDetails { get; set; }
 
         /// <summary>
         /// Billing and rate-limit usage.<br/>
@@ -124,7 +125,7 @@ namespace Anthropic
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("container")]
-        public global::Anthropic.Container2? Container { get; set; }
+        public global::Anthropic.Container? Container { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -171,16 +172,17 @@ namespace Anthropic
         /// Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
         /// </param>
         /// <param name="stopReason">
-        /// The reason that we stopped.<br/>
-        /// This may be one the following values:<br/>
-        /// * `"end_turn"`: the model reached a natural stopping point<br/>
-        /// * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum<br/>
-        /// * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated<br/>
-        /// * `"tool_use"`: the model invoked one or more tools<br/>
-        /// * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.<br/>
-        /// * `"refusal"`: when streaming classifiers intervene to handle potential policy violations<br/>
-        /// * `"model_context_window_exceeded"`: we exceeded the model's context window<br/>
-        /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+        /// The reason the response stopped.<br/>
+        /// Possible values:<br/>
+        /// * `"end_turn"`: The model reached a natural stopping point.<br/>
+        /// * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.<br/>
+        /// * `"stop_sequence"`: The model generated one of your `stop_sequences`.<br/>
+        /// * `"tool_use"`: The model called one or more tools.<br/>
+        /// * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.<br/>
+        /// * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.<br/>
+        /// * `"model_context_window_exceeded"`: The model reached its context window limit.<br/>
+        /// * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.<br/>
+        /// This value is null only in the `message_start` event of a streaming response.
         /// </param>
         /// <param name="stopSequence">
         /// Which custom stop sequence was generated, if any.<br/>
@@ -216,14 +218,14 @@ namespace Anthropic
 #endif
         public Message(
             string id,
-            global::System.Collections.Generic.IList<global::Anthropic.ContentBlock2> content,
+            global::System.Collections.Generic.IList<global::Anthropic.ContentBlock> content,
             global::Anthropic.Model model,
             global::Anthropic.Usage usage,
             global::Anthropic.StopReason? stopReason,
             string? stopSequence,
-            global::Anthropic.RefusalStopDetails? stopDetails,
+            global::Anthropic.StopDetails? stopDetails,
             global::Anthropic.Diagnostics? diagnostics,
-            global::Anthropic.Container2? container,
+            global::Anthropic.Container? container,
             string type = "message",
             string role = "assistant")
         {

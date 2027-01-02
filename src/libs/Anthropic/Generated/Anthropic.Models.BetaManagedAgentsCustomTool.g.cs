@@ -37,6 +37,13 @@ namespace Anthropic
         public required global::Anthropic.BetaManagedAgentsCustomToolInputSchema InputSchema { get; set; }
 
         /// <summary>
+        /// Permission policy for this tool. Can be absent when none was set, which means always_allow.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("permission_policy")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaManagedAgentsPermissionPolicyJsonConverter))]
+        public global::Anthropic.BetaManagedAgentsPermissionPolicy? PermissionPolicy { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -50,6 +57,9 @@ namespace Anthropic
         /// <param name="inputSchema">
         /// JSON Schema for custom tool input parameters.
         /// </param>
+        /// <param name="permissionPolicy">
+        /// Permission policy for this tool. Can be absent when none was set, which means always_allow.
+        /// </param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -58,12 +68,14 @@ namespace Anthropic
             string name,
             string description,
             global::Anthropic.BetaManagedAgentsCustomToolInputSchema inputSchema,
+            global::Anthropic.BetaManagedAgentsPermissionPolicy? permissionPolicy,
             string type = "custom")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description ?? throw new global::System.ArgumentNullException(nameof(description));
             this.InputSchema = inputSchema ?? throw new global::System.ArgumentNullException(nameof(inputSchema));
+            this.PermissionPolicy = permissionPolicy;
         }
 
         /// <summary>

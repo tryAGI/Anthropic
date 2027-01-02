@@ -13,16 +13,9 @@ namespace Anthropic
         /// Setting `organization_role` to `admin` (even when unchanged) requires an<br/>
         /// interactive credential (a user OAuth token or a Console session).
         /// </summary>
-        /// <param name="serviceAccountId">
-        /// ID of the service account to update.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -44,16 +37,9 @@ namespace Anthropic
         /// Setting `organization_role` to `admin` (even when unchanged) requires an<br/>
         /// interactive credential (a user OAuth token or a Console session).
         /// </summary>
-        /// <param name="serviceAccountId">
-        /// ID of the service account to update.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -75,16 +61,9 @@ namespace Anthropic
         /// Setting `organization_role` to `admin` (even when unchanged) requires an<br/>
         /// interactive credential (a user OAuth token or a Console session).
         /// </summary>
-        /// <param name="serviceAccountId">
-        /// ID of the service account to update.
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
+        /// <param name="serviceAccountId"></param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
         /// <param name="description">
         /// Replaces the description. Omit to leave unchanged; send `null` to clear (the field is stored as an empty string).
         /// </param>

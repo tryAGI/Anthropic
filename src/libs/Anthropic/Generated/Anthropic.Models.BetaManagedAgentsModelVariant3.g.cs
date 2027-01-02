@@ -4,7 +4,7 @@
 namespace Anthropic
 {
     /// <summary>
-    /// Efficient model for coding and agents
+    /// Built for the most ambitious work in coding, enterprise workflows, and the sciences
     /// </summary>
     public sealed partial class BetaManagedAgentsModelVariant3
     {

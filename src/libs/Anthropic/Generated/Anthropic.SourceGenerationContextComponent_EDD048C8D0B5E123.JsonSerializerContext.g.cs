@@ -31,7 +31,7 @@ namespace Anthropic
             {
                 if (type == typeof(global::Anthropic.AnalyticsChatCoworkUnifiedMetrics))
                 {
-                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0001.Create_AnalyticsChatCoworkUnifiedMetrics(options);
+                    return global::Anthropic.SourceGenerationContextMetadata0FactoryBatch0002.Create_AnalyticsChatCoworkUnifiedMetrics(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

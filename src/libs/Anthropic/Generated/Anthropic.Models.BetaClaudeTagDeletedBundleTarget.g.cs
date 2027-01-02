@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Anthropic
@@ -18,6 +20,13 @@ namespace Anthropic
         /// <summary>
         /// The identifier the Bundle Target had.
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("bundle_target_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string BundleTargetId { get; set; }
+
+        /// <summary>
+        /// The identifier the Bundle Target had.
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
@@ -31,6 +40,9 @@ namespace Anthropic
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaClaudeTagDeletedBundleTarget" /> class.
         /// </summary>
+        /// <param name="bundleTargetId">
+        /// The identifier the Bundle Target had.
+        /// </param>
         /// <param name="id">
         /// The identifier the Bundle Target had.
         /// </param>
@@ -39,10 +51,12 @@ namespace Anthropic
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaClaudeTagDeletedBundleTarget(
+            string bundleTargetId,
             string id,
             string type = "bundle_target_deleted")
         {
             this.Type = type;
+            this.BundleTargetId = bundleTargetId ?? throw new global::System.ArgumentNullException(nameof(bundleTargetId));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
         }
 
@@ -51,18 +65,6 @@ namespace Anthropic
         /// </summary>
         public BetaClaudeTagDeletedBundleTarget()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="BetaClaudeTagDeletedBundleTarget"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static BetaClaudeTagDeletedBundleTarget FromId(string id)
-        {
-            return new BetaClaudeTagDeletedBundleTarget
-            {
-                Id = id,
-            };
         }
 
     }

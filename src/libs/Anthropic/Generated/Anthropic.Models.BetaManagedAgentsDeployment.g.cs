@@ -5,7 +5,7 @@ namespace Anthropic
 {
     /// <summary>
     /// A deployment is a configured instance of an agent — it binds the agent to everything needed to run it autonomously: an environment, credentials, initial events, and an optional schedule.<br/>
-    /// Example: {"type":"deployment","id":"depl_011CZkZcDH3vPqd7xnEfwTai","name":"Daily order report","description":"Compiles yesterday\u0027s orders into a report every weekday morning.","agent":{"type":"agent","id":"agent_011CZkYpogX7uDKUyvBTophP","version":1},"environment_id":"env_011CZkZ9X2dpNyB7HsEFoRfW","vault_ids":["vlt_011CZkZDLs7fYzm1hXNPeRjv"],"initial_events":[{"type":"user.message","content":[{"type":"text","text":"Compile yesterday\u0027s orders into report.md."}]}],"resources":[],"metadata":{},"schedule":{"type":"cron","expression":"0 9 * * 1-5","timezone":"America/Los_Angeles","last_run_at":"2026-03-16T16:00:09Z","upcoming_runs_at":["2026-03-17T16:00:00Z","2026-03-18T16:00:00Z"]},"status":"active","paused_reason":null,"created_at":"2026-03-15T10:00:00Z","updated_at":"2026-03-15T10:00:00Z","archived_at":null}
+    /// Example: {"type":"deployment","id":"depl_011CZkZcDH3vPqd7xnEfwTai","name":"Daily order report","description":"Compiles yesterday\u0027s orders into a report every weekday morning.","agent":{"type":"agent","id":"agent_011CZkYpogX7uDKUyvBTophP","version":1},"environment_id":"env_011CZkZ9X2dpNyB7HsEFoRfW","vault_ids":["vlt_011CZkZDLs7fYzm1hXNPeRjv"],"initial_events":[{"type":"user.message","content":[{"type":"text","text":"Compile yesterday\u0027s orders into report.md."}]}],"resources":[],"metadata":{},"schedule":{"type":"cron","expression":"0 9 * * 1-5","timezone":"America/Los_Angeles","last_run_at":"2026-03-16T16:00:09Z","upcoming_runs_at":["2026-03-17T16:00:00Z","2026-03-18T16:00:00Z"]},"status":"active","paused_reason":null,"async_tools":{"type":"disabled"},"created_at":"2026-03-15T10:00:00Z","updated_at":"2026-03-15T10:00:00Z","archived_at":null}
     /// </summary>
     public sealed partial class BetaManagedAgentsDeployment
     {
@@ -105,6 +105,14 @@ namespace Anthropic
         public global::Anthropic.BetaManagedAgentsBudget? Budget { get; set; }
 
         /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("async_tools")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Anthropic.JsonConverters.BetaManagedAgentsSessionAsyncToolsJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::Anthropic.BetaManagedAgentsSessionAsyncTools AsyncTools { get; set; }
+
+        /// <summary>
         /// Time the deployment was created.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
@@ -160,6 +168,9 @@ namespace Anthropic
         /// <param name="status">
         /// Computed status of the deployment: `active` or `paused`. Archived deployments report `active` with `archived_at` set.
         /// </param>
+        /// <param name="asyncTools">
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+        /// </param>
         /// <param name="createdAt">
         /// Time the deployment was created.
         /// </param>
@@ -195,6 +206,7 @@ namespace Anthropic
             global::System.Collections.Generic.IList<global::Anthropic.BetaManagedAgentsSessionResourceConfig> resources,
             global::System.Collections.Generic.Dictionary<string, string> metadata,
             global::Anthropic.BetaManagedAgentsDeploymentStatus status,
+            global::Anthropic.BetaManagedAgentsSessionAsyncTools asyncTools,
             global::System.DateTime createdAt,
             global::System.DateTime updatedAt,
             string? description,
@@ -218,6 +230,7 @@ namespace Anthropic
             this.Status = status;
             this.PausedReason = pausedReason;
             this.Budget = budget;
+            this.AsyncTools = asyncTools;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
             this.ArchivedAt = archivedAt;

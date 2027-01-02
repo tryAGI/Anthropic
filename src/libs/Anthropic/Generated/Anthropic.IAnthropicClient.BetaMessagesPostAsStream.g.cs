@@ -12,16 +12,9 @@ namespace Anthropic
         /// The Messages API can be used for either single queries or stateless multi-turn conversations.<br/>
         /// Learn more about the Messages API in our [user guide](https://platform.claude.com/docs/en/get-started)
         /// </summary>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicUserProfileId">
-        /// The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicUserProfileId"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -42,16 +35,9 @@ namespace Anthropic
         /// The Messages API can be used for either single queries or stateless multi-turn conversations.<br/>
         /// Learn more about the Messages API in our [user guide](https://platform.claude.com/docs/en/get-started)
         /// </summary>
-        /// <param name="anthropicBeta">
-        /// Optional header to specify the beta version(s) you want to use.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicUserProfileId">
-        /// The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
-        /// </param>
+        /// <param name="anthropicBeta"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="anthropicUserProfileId"></param>
         /// <param name="anthropicWorkspaceId"></param>
         /// <param name="model">
         /// The model that will complete your prompt.<br/>
@@ -91,6 +77,10 @@ namespace Anthropic
         /// See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).<br/>
         /// Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter.<br/>
         /// There is a limit of 100,000 messages in a single request.
+        /// </param>
+        /// <param name="billingPolicy">
+        /// Declares which organization is billed for this request. `{"type": "billing_policy", "bill_to": "user_profile"}` bills the customer behind the user profile named in the `anthropic-user-profile-id` header, instead of your organization. If that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you. Omit the field, or send `"bill_to": "self"` (the default), to be billed as usual.<br/>
+        /// Message Batches does not currently support billing the customer behind a user profile. In a batch, omit the field or send `"bill_to": "self"`. A request in a batch that sets `"bill_to": "user_profile"` gets an `errored` result with an `invalid_request_error`, nobody is billed for it, and the batch's other requests run as usual.
         /// </param>
         /// <param name="cacheControl">
         /// Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
@@ -137,7 +127,7 @@ namespace Anthropic
         /// </param>
         /// <param name="maxTokens">
         /// The maximum number of tokens to generate before stopping.<br/>
-        /// Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.<br/>
+        /// Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.<br/>
         /// Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response.<br/>
         /// Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details.
         /// </param>
@@ -150,13 +140,19 @@ namespace Anthropic
         /// <param name="outputConfig">
         /// Configuration options for the model's output, such as the output format.
         /// </param>
+        /// <param name="resumption">
+        /// With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+        /// </param>
+        /// <param name="serverTimeoutMinutes">
+        /// How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
+        /// </param>
         /// <param name="serviceTier">
         /// Determines whether to use priority capacity (if available) or standard capacity for this request.<br/>
         /// Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.
         /// </param>
         /// <param name="speed">
         /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.<br/>
-        /// Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.
+        /// Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.
         /// </param>
         /// <param name="stopSequences">
         /// Custom text sequences that will cause the model to stop generating.<br/>
@@ -242,7 +238,8 @@ namespace Anthropic
             string? anthropicVersion = default,
             string? anthropicUserProfileId = default,
             string? anthropicWorkspaceId = default,
-            global::Anthropic.CacheControlVariant115? cacheControl = default,
+            global::Anthropic.BetaBillingPolicy? billingPolicy = default,
+            global::Anthropic.CacheControlVariant126? cacheControl = default,
             global::Anthropic.BetaCompactionConfig? compaction = default,
             global::Anthropic.AnyOf<global::Anthropic.BetaContainerParams, string>? container = default,
             global::Anthropic.BetaContextManagementConfig? contextManagement = default,
@@ -253,6 +250,8 @@ namespace Anthropic
             global::System.Collections.Generic.IList<global::Anthropic.BetaRequestMCPServerURLDefinition>? mcpServers = default,
             global::Anthropic.BetaMetadata? metadata = default,
             global::Anthropic.BetaOutputConfig? outputConfig = default,
+            global::Anthropic.BetaResumptionParam? resumption = default,
+            int? serverTimeoutMinutes = default,
             global::Anthropic.BetaCreateMessageParamsServiceTier? serviceTier = default,
             global::Anthropic.BetaSpeed? speed = default,
             global::System.Collections.Generic.IList<string>? stopSequences = default,

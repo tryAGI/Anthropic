@@ -16,7 +16,7 @@ namespace Anthropic
         public required string Error { get; set; }
 
         /// <summary>
-        /// A stable identifier for the reason — the value to branch on.
+        /// A stable identifier for the reason — the value to branch on. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually means something to fix, which `error` describes. More codes may be added.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("error_code")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -42,7 +42,7 @@ namespace Anthropic
         /// Why the plugin would be skipped by a synchronization.
         /// </param>
         /// <param name="errorCode">
-        /// A stable identifier for the reason — the value to branch on.
+        /// A stable identifier for the reason — the value to branch on. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually means something to fix, which `error` describes. More codes may be added.
         /// </param>
         /// <param name="name">
         /// The plugin's name, as its entry in marketplace.json declares it.

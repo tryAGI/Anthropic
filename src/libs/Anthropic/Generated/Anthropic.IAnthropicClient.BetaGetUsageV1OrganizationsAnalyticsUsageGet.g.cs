@@ -13,106 +13,55 @@ namespace Anthropic
         /// bucket; every combination is returned across pages. With no `group_by[]`<br/>
         /// and no `time_bucket_width`, a single row aggregates the whole range.<br/>
         /// Includes all usage, whether or not it is attributable to a seat user.<br/>
-        /// Requires an API key with the `read:analytics` scope, or an Admin API key.
+        /// Requires an API key with the `read:analytics` scope, or an Admin API key.<br/>
+        /// This endpoint is in beta and is not available to organizations with HIPAA<br/>
+        /// readiness enabled: their API requests return a 400 error. A parent<br/>
+        /// organization's report across its child organizations leaves out the child<br/>
+        /// organizations that have HIPAA readiness enabled. If the parent has child<br/>
+        /// organizations and all of them have HIPAA readiness enabled, the request<br/>
+        /// returns a 400 error.
         /// </summary>
-        /// <param name="startingAt">
-        /// Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
-        /// </param>
-        /// <param name="endingAt">
-        /// End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
-        /// </param>
-        /// <param name="products">
-        /// Product surfaces to include. Defaults to all products.
-        /// </param>
-        /// <param name="models">
-        /// Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
-        /// </param>
-        /// <param name="contextWindows">
-        /// Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
-        /// </param>
-        /// <param name="inferenceGeos">
-        /// Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
-        /// </param>
-        /// <param name="speeds">
-        /// Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
-        /// </param>
-        /// <param name="slackChannelIds">
-        /// Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
-        /// </param>
-        /// <param name="claudeTagCategories">
-        /// Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
-        /// </param>
-        /// <param name="claudeTagUserIds">
-        /// Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
-        /// </param>
-        /// <param name="workspaceIds">
-        /// Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
-        /// </param>
-        /// <param name="serviceTiers">
-        /// Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
-        /// </param>
-        /// <param name="rbacGroupIds">
-        /// Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
-        /// </param>
-        /// <param name="userProfileIds">
-        /// Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="agentIds">
-        /// Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="environmentIds">
-        /// Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="deploymentIds">
-        /// Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="sessionIds">
-        /// Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="actorIds">
-        /// Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values.
-        /// </param>
-        /// <param name="actorTypes">
-        /// Filter to usage attributed to specific kinds of identity. Use `group_by[]=actor_type` to break out per-kind values.
-        /// </param>
-        /// <param name="apiKeyIds">
-        /// Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. Claude Platform organizations only.
-        /// </param>
-        /// <param name="organizationIds">
-        /// Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
-        /// </param>
-        /// <param name="timeBucketWidth">
-        /// Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
-        /// </param>
+        /// <param name="startingAt"></param>
+        /// <param name="endingAt"></param>
+        /// <param name="products"></param>
+        /// <param name="models"></param>
+        /// <param name="contextWindows"></param>
+        /// <param name="inferenceGeos"></param>
+        /// <param name="speeds"></param>
+        /// <param name="slackChannelIds"></param>
+        /// <param name="claudeTagCategories"></param>
+        /// <param name="claudeTagUserIds"></param>
+        /// <param name="workspaceIds"></param>
+        /// <param name="serviceTiers"></param>
+        /// <param name="rbacGroupIds"></param>
+        /// <param name="userProfileIds"></param>
+        /// <param name="agentIds"></param>
+        /// <param name="environmentIds"></param>
+        /// <param name="deploymentIds"></param>
+        /// <param name="sessionIds"></param>
+        /// <param name="actorIds"></param>
+        /// <param name="actorTypes"></param>
+        /// <param name="apiKeyIds"></param>
+        /// <param name="claudeProjectIds"></param>
+        /// <param name="organizationIds"></param>
+        /// <param name="timeBucketWidth"></param>
         /// <param name="order">
-        /// Sort direction of the `order_by` metric, or of the time buckets when `order_by` is `time` and `time_bucket_width` is set. Defaults to `desc`.<br/>
         /// Default Value: desc
         /// </param>
         /// <param name="excludeDeletedUsers">
-        /// If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="limit">
-        /// Number of rows per page (1-1000, default 20). `cost_type`/`token_type` fan-out rows (cost endpoint only) do not count toward this limit, so `data` can exceed it.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page` field.
-        /// </param>
+        /// <param name="page"></param>
         /// <param name="orderBy">
-        /// Row order. A metric ranks rows by that metric in the `order` direction. `time` orders rows by time bucket in the `order` direction (newest first by default) and, within a bucket, by `total_tokens`, highest first. `time` takes effect only with `time_bucket_width`; without it, `time` is the same as `total_tokens`. Defaults to `total_tokens`.<br/>
         /// Default Value: total_tokens
         /// </param>
-        /// <param name="groupBy">
-        /// Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `analytics-usage-cost-2026-08-24` in this header.
-        /// </param>
+        /// <param name="groupBy"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="tags"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -139,6 +88,7 @@ namespace Anthropic
             global::System.Collections.Generic.IList<string>? actorIds = default,
             global::System.Collections.Generic.IList<global::Anthropic.BetaAnalyticsActorType>? actorTypes = default,
             global::System.Collections.Generic.IList<string>? apiKeyIds = default,
+            global::System.Collections.Generic.IList<string>? claudeProjectIds = default,
             global::System.Collections.Generic.IList<string>? organizationIds = default,
             global::Anthropic.BetaAnalyticsTimeBucketWidth? timeBucketWidth = default,
             global::Anthropic.BetaAnalyticsUsageCostSortOrder? order = default,
@@ -146,8 +96,9 @@ namespace Anthropic
             int? limit = default,
             string? page = default,
             global::Anthropic.BetaAnalyticsFlatUsageOrderBy? orderBy = default,
-            global::System.Collections.Generic.IList<global::Anthropic.BetaAnalyticsUsageGroupBy>? groupBy = default,
+            global::System.Collections.Generic.IList<global::Anthropic.AnyOf<global::Anthropic.BetaAnalyticsUsageGroupBy?, string>>? groupBy = default,
             string? anthropicVersion = default,
+            global::Anthropic.BetaGetUsageV1OrganizationsAnalyticsUsageGetTags? tags = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -159,106 +110,55 @@ namespace Anthropic
         /// bucket; every combination is returned across pages. With no `group_by[]`<br/>
         /// and no `time_bucket_width`, a single row aggregates the whole range.<br/>
         /// Includes all usage, whether or not it is attributable to a seat user.<br/>
-        /// Requires an API key with the `read:analytics` scope, or an Admin API key.
+        /// Requires an API key with the `read:analytics` scope, or an Admin API key.<br/>
+        /// This endpoint is in beta and is not available to organizations with HIPAA<br/>
+        /// readiness enabled: their API requests return a 400 error. A parent<br/>
+        /// organization's report across its child organizations leaves out the child<br/>
+        /// organizations that have HIPAA readiness enabled. If the parent has child<br/>
+        /// organizations and all of them have HIPAA readiness enabled, the request<br/>
+        /// returns a 400 error.
         /// </summary>
-        /// <param name="startingAt">
-        /// Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
-        /// </param>
-        /// <param name="endingAt">
-        /// End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
-        /// </param>
-        /// <param name="products">
-        /// Product surfaces to include. Defaults to all products.
-        /// </param>
-        /// <param name="models">
-        /// Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
-        /// </param>
-        /// <param name="contextWindows">
-        /// Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
-        /// </param>
-        /// <param name="inferenceGeos">
-        /// Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
-        /// </param>
-        /// <param name="speeds">
-        /// Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
-        /// </param>
-        /// <param name="slackChannelIds">
-        /// Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
-        /// </param>
-        /// <param name="claudeTagCategories">
-        /// Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
-        /// </param>
-        /// <param name="claudeTagUserIds">
-        /// Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
-        /// </param>
-        /// <param name="workspaceIds">
-        /// Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
-        /// </param>
-        /// <param name="serviceTiers">
-        /// Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
-        /// </param>
-        /// <param name="rbacGroupIds">
-        /// Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
-        /// </param>
-        /// <param name="userProfileIds">
-        /// Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="agentIds">
-        /// Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="environmentIds">
-        /// Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="deploymentIds">
-        /// Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="sessionIds">
-        /// Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="actorIds">
-        /// Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values.
-        /// </param>
-        /// <param name="actorTypes">
-        /// Filter to usage attributed to specific kinds of identity. Use `group_by[]=actor_type` to break out per-kind values.
-        /// </param>
-        /// <param name="apiKeyIds">
-        /// Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. Claude Platform organizations only.
-        /// </param>
-        /// <param name="organizationIds">
-        /// Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
-        /// </param>
-        /// <param name="timeBucketWidth">
-        /// Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
-        /// </param>
+        /// <param name="startingAt"></param>
+        /// <param name="endingAt"></param>
+        /// <param name="products"></param>
+        /// <param name="models"></param>
+        /// <param name="contextWindows"></param>
+        /// <param name="inferenceGeos"></param>
+        /// <param name="speeds"></param>
+        /// <param name="slackChannelIds"></param>
+        /// <param name="claudeTagCategories"></param>
+        /// <param name="claudeTagUserIds"></param>
+        /// <param name="workspaceIds"></param>
+        /// <param name="serviceTiers"></param>
+        /// <param name="rbacGroupIds"></param>
+        /// <param name="userProfileIds"></param>
+        /// <param name="agentIds"></param>
+        /// <param name="environmentIds"></param>
+        /// <param name="deploymentIds"></param>
+        /// <param name="sessionIds"></param>
+        /// <param name="actorIds"></param>
+        /// <param name="actorTypes"></param>
+        /// <param name="apiKeyIds"></param>
+        /// <param name="claudeProjectIds"></param>
+        /// <param name="organizationIds"></param>
+        /// <param name="timeBucketWidth"></param>
         /// <param name="order">
-        /// Sort direction of the `order_by` metric, or of the time buckets when `order_by` is `time` and `time_bucket_width` is set. Defaults to `desc`.<br/>
         /// Default Value: desc
         /// </param>
         /// <param name="excludeDeletedUsers">
-        /// If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="limit">
-        /// Number of rows per page (1-1000, default 20). `cost_type`/`token_type` fan-out rows (cost endpoint only) do not count toward this limit, so `data` can exceed it.<br/>
         /// Default Value: 20
         /// </param>
-        /// <param name="page">
-        /// Opaque cursor from a previous response's `next_page` field.
-        /// </param>
+        /// <param name="page"></param>
         /// <param name="orderBy">
-        /// Row order. A metric ranks rows by that metric in the `order` direction. `time` orders rows by time bucket in the `order` direction (newest first by default) and, within a bucket, by `total_tokens`, highest first. `time` takes effect only with `time_bucket_width`; without it, `time` is the same as `total_tokens`. Defaults to `total_tokens`.<br/>
         /// Default Value: total_tokens
         /// </param>
-        /// <param name="groupBy">
-        /// Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `analytics-usage-cost-2026-08-24` in this header.
-        /// </param>
+        /// <param name="groupBy"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="tags"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Anthropic.ApiException"></exception>
@@ -285,6 +185,7 @@ namespace Anthropic
             global::System.Collections.Generic.IList<string>? actorIds = default,
             global::System.Collections.Generic.IList<global::Anthropic.BetaAnalyticsActorType>? actorTypes = default,
             global::System.Collections.Generic.IList<string>? apiKeyIds = default,
+            global::System.Collections.Generic.IList<string>? claudeProjectIds = default,
             global::System.Collections.Generic.IList<string>? organizationIds = default,
             global::Anthropic.BetaAnalyticsTimeBucketWidth? timeBucketWidth = default,
             global::Anthropic.BetaAnalyticsUsageCostSortOrder? order = default,
@@ -292,109 +193,55 @@ namespace Anthropic
             int? limit = default,
             string? page = default,
             global::Anthropic.BetaAnalyticsFlatUsageOrderBy? orderBy = default,
-            global::System.Collections.Generic.IList<global::Anthropic.BetaAnalyticsUsageGroupBy>? groupBy = default,
+            global::System.Collections.Generic.IList<global::Anthropic.AnyOf<global::Anthropic.BetaAnalyticsUsageGroupBy?, string>>? groupBy = default,
             string? anthropicVersion = default,
+            global::Anthropic.BetaGetUsageV1OrganizationsAnalyticsUsageGetTags? tags = default,
             global::Anthropic.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Wraps BetaGetUsageV1OrganizationsAnalyticsUsageGetAsync as an IAsyncEnumerable&lt;global::Anthropic.BetaAnalyticsFlatUsageItem&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="startingAt">
-        /// Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
-        /// </param>
-        /// <param name="endingAt">
-        /// End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
-        /// </param>
-        /// <param name="products">
-        /// Product surfaces to include. Defaults to all products.
-        /// </param>
-        /// <param name="models">
-        /// Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
-        /// </param>
-        /// <param name="contextWindows">
-        /// Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
-        /// </param>
-        /// <param name="inferenceGeos">
-        /// Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
-        /// </param>
-        /// <param name="speeds">
-        /// Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
-        /// </param>
-        /// <param name="slackChannelIds">
-        /// Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
-        /// </param>
-        /// <param name="claudeTagCategories">
-        /// Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
-        /// </param>
-        /// <param name="claudeTagUserIds">
-        /// Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
-        /// </param>
-        /// <param name="workspaceIds">
-        /// Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
-        /// </param>
-        /// <param name="serviceTiers">
-        /// Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
-        /// </param>
-        /// <param name="rbacGroupIds">
-        /// Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
-        /// </param>
-        /// <param name="userProfileIds">
-        /// Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="agentIds">
-        /// Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="environmentIds">
-        /// Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="deploymentIds">
-        /// Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="sessionIds">
-        /// Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values. Claude Platform organizations only.
-        /// </param>
-        /// <param name="actorIds">
-        /// Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values.
-        /// </param>
-        /// <param name="actorTypes">
-        /// Filter to usage attributed to specific kinds of identity. Use `group_by[]=actor_type` to break out per-kind values.
-        /// </param>
-        /// <param name="apiKeyIds">
-        /// Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. Claude Platform organizations only.
-        /// </param>
-        /// <param name="organizationIds">
-        /// Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
-        /// </param>
-        /// <param name="timeBucketWidth">
-        /// Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
-        /// </param>
+        /// <param name="startingAt"></param>
+        /// <param name="endingAt"></param>
+        /// <param name="products"></param>
+        /// <param name="models"></param>
+        /// <param name="contextWindows"></param>
+        /// <param name="inferenceGeos"></param>
+        /// <param name="speeds"></param>
+        /// <param name="slackChannelIds"></param>
+        /// <param name="claudeTagCategories"></param>
+        /// <param name="claudeTagUserIds"></param>
+        /// <param name="workspaceIds"></param>
+        /// <param name="serviceTiers"></param>
+        /// <param name="rbacGroupIds"></param>
+        /// <param name="userProfileIds"></param>
+        /// <param name="agentIds"></param>
+        /// <param name="environmentIds"></param>
+        /// <param name="deploymentIds"></param>
+        /// <param name="sessionIds"></param>
+        /// <param name="actorIds"></param>
+        /// <param name="actorTypes"></param>
+        /// <param name="apiKeyIds"></param>
+        /// <param name="claudeProjectIds"></param>
+        /// <param name="organizationIds"></param>
+        /// <param name="timeBucketWidth"></param>
         /// <param name="order">
-        /// Sort direction of the `order_by` metric, or of the time buckets when `order_by` is `time` and `time_bucket_width` is set. Defaults to `desc`.<br/>
         /// Default Value: desc
         /// </param>
         /// <param name="excludeDeletedUsers">
-        /// If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="limit">
-        /// Number of rows per page (1-1000, default 20). `cost_type`/`token_type` fan-out rows (cost endpoint only) do not count toward this limit, so `data` can exceed it.<br/>
         /// Default Value: 20
         /// </param>
         /// <param name="orderBy">
-        /// Row order. A metric ranks rows by that metric in the `order` direction. `time` orders rows by time bucket in the `order` direction (newest first by default) and, within a bucket, by `total_tokens`, highest first. `time` takes effect only with `time_bucket_width`; without it, `time` is the same as `total_tokens`. Defaults to `total_tokens`.<br/>
         /// Default Value: total_tokens
         /// </param>
-        /// <param name="groupBy">
-        /// Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.
-        /// </param>
-        /// <param name="anthropicVersion">
-        /// The version of the Claude API you want to use.<br/>
-        /// Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
-        /// </param>
-        /// <param name="anthropicBeta">
-        /// This endpoint is in beta: requests must send `analytics-usage-cost-2026-08-24` in this header.
-        /// </param>
+        /// <param name="groupBy"></param>
+        /// <param name="anthropicVersion"></param>
+        /// <param name="tags"></param>
+        /// <param name="anthropicBeta"></param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         global::System.Collections.Generic.IAsyncEnumerable<global::Anthropic.BetaAnalyticsFlatUsageItem> BetaGetUsageV1OrganizationsAnalyticsUsageGetAutoPagingAsync(
@@ -419,14 +266,16 @@ namespace Anthropic
             global::System.Collections.Generic.IList<string>? actorIds = default,
             global::System.Collections.Generic.IList<global::Anthropic.BetaAnalyticsActorType>? actorTypes = default,
             global::System.Collections.Generic.IList<string>? apiKeyIds = default,
+            global::System.Collections.Generic.IList<string>? claudeProjectIds = default,
             global::System.Collections.Generic.IList<string>? organizationIds = default,
             global::Anthropic.BetaAnalyticsTimeBucketWidth? timeBucketWidth = default,
             global::Anthropic.BetaAnalyticsUsageCostSortOrder? order = default,
             bool? excludeDeletedUsers = default,
             int? limit = default,
             global::Anthropic.BetaAnalyticsFlatUsageOrderBy? orderBy = default,
-            global::System.Collections.Generic.IList<global::Anthropic.BetaAnalyticsUsageGroupBy>? groupBy = default,
+            global::System.Collections.Generic.IList<global::Anthropic.AnyOf<global::Anthropic.BetaAnalyticsUsageGroupBy?, string>>? groupBy = default,
             string? anthropicVersion = default,
+            global::Anthropic.BetaGetUsageV1OrganizationsAnalyticsUsageGetTags? tags = default,
             string? page = null,
             global::System.Threading.CancellationToken cancellationToken = default);
 
